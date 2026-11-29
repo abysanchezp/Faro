@@ -1,12 +1,35 @@
 # Auditoría del design system Faro
 
-Revisión de los componentes de `src/components/` tal y como están en `main`, después de la PR #6.
+Revisión de los componentes de `src/components/` tal y como están en `main`, después de añadir los primeros tokens de color (PR #8).
 
 Resumen rápido:
 
 - Hay **4 componentes**: Button, Input, Card y Badge.
-- **Todavía no hay tokens.** Todos los colores, medidas y radios se escriben directamente en cada componente, usando la paleta de Tailwind y un color hexadecimal (#DB1A47 y sus dos tonos).
-- `src/index.css` no define ningún valor propio de Faro con `@theme`: solo carga Tailwind y fuerza las clases de la página de muestra.
+- **Hay 7 tokens de color**, todos definidos en `src/index.css`: `brand`, `primary` (con sus estados `hover` y `active`) y `danger` (con sus estados `hover` y `active`). Ver la sección «Tokens de Faro».
+- **Solo Button usa tokens**, y únicamente en las variantes `solid` y `danger`. Todo lo demás (colores, medidas y radios) se escribe directamente con la paleta de Tailwind.
+- **Ningún componente tiene ya colores hexadecimales escritos a mano.** Los hex viven solo en los tokens.
+
+---
+
+## Tokens de Faro
+
+Definidos en `src/index.css`. Cada token crea sus clases de Tailwind: `--color-primary` permite escribir `bg-primary`, `text-primary`, `border-primary`, etc.
+
+| Token | Línea | Valor | Para qué | Contraste con texto blanco | Lo usa |
+|---|---|---|---|---|---|
+| `brand` | 10 | `#ff2052` | Color de marca. Sin texto encima | 3,76 (no apto para texto) | Nadie todavía |
+| `primary` | 17 | `#d81a5f` | Acción principal | 4,96 ✅ | Button `solid` |
+| `primary-hover` | 18 | `#c21755` | Acción principal con el ratón encima | 5,92 ✅ | Button `solid` |
+| `primary-active` | 19 | `#ad144b` | Acción principal al pulsar | 7,05 ✅ | Button `solid` |
+| `danger` | 28 | `var(--color-red-800)` | Acción peligrosa | 8,36 ✅ | Button `danger` |
+| `danger-hover` | 29 | `var(--color-red-900)` | Acción peligrosa con el ratón encima | 10,03 ✅ | Button `danger` |
+| `danger-active` | 30 | `var(--color-red-950)` | Acción peligrosa al pulsar | 16,17 ✅ | Button `danger` |
+
+**Observaciones:**
+
+- **Los tokens `danger` usan `@theme inline`** porque apuntan a colores de Tailwind. Así la clase `bg-danger` usa directamente el rojo de Tailwind y ese rojo siempre se incluye en el CSS final.
+- **`brand` no aparece en el CSS final** hasta que algún componente use una clase como `bg-brand`. Tailwind solo incluye los tokens que se usan.
+- **No hay tokens de espaciado, radios, tipografía ni sombras.** Todos se toman directamente de la escala de Tailwind.
 
 ---
 
@@ -38,7 +61,8 @@ Las medidas de Tailwind van en pasos de 0,25rem (4 px): `2` = 8 px, `4` = 16 px,
 
 | Tipo | Valores |
 |---|---|
-| **Colores** | Fondo: `teal-50`, `teal-100`, `teal-200`, `red-700`, `red-800`, `red-900` y los hex #DB1A47, #C51740, #AF1539 (ver sección 3). Texto: `white`, `teal-800`. Borde: `teal-700`. Foco: `teal-600` |
+| **Tokens de Faro** | `solid`: `primary`, `primary-hover`, `primary-active`. `danger`: `danger`, `danger-hover`, `danger-active` |
+| **Colores de Tailwind** | Fondo: `teal-50`, `teal-100`, `teal-200` (`soft`, `outline`, `ghost`). Texto: `white`, `teal-800`. Borde: `teal-700`. Foco: `teal-600` |
 | **Alto** | `h-8` (32 px), `h-10` (40 px), `h-12` (48 px) |
 | **Cuadrado (solo icono)** | `size-8`, `size-10`, `size-12` |
 | **Relleno lateral** | `px-3.5` (14 px), `px-5` (20 px), `px-6` (24 px) |
@@ -92,24 +116,20 @@ Las medidas de Tailwind van en pasos de 0,25rem (4 px): `2` = 8 px, `4` = 16 px,
 | **Radio** | `rounded-full` | `rounded-lg` | `rounded-2xl` / `rounded-xl` | `rounded-full` |
 | **Alto sm / md / lg** | 32 / 40 / 48 px | 32 / 40 / 48 px | — | 20 / 24 px (solo sm / md) |
 | **Color de foco** | `teal-600` | `teal-600` | — | — |
-| **Color principal** | #DB1A47 | `teal-600` (foco) | `teal-50` / `teal-100` | según `color` |
+| **Color principal** | token `primary` | `teal-600` (foco) | `teal-50` / `teal-100` | según `color` |
+| **Usa tokens** | ✅ (`solid` y `danger`) | ❌ | ❌ | ❌ |
 
-**Observación:** Button y Input comparten alturas, así que pueden ir en la misma línea. En cambio, el color principal del botón (rosa) ya no coincide con el del resto de componentes (`teal`).
+**Observación:** Button y Input comparten alturas, así que pueden ir en la misma línea. En cambio, el color principal del botón (token `primary`, frambuesa) no coincide con el del resto de componentes (`teal`).
 
 ---
 
 ## 3. Valores escritos a mano dentro de los componentes
 
-Son valores puestos directamente en el código en lugar de salir de un token con nombre (como `primary`). Cuando existan tokens, son los primeros candidatos a sustituirse.
+Son valores puestos directamente en el código en lugar de salir de un token de Faro. Son los candidatos a convertirse en tokens.
 
 ### 3.1 Colores hexadecimales
 
-| Archivo | Línea | Valor | Uso |
-|---|---|---|---|
-| `src/components/Button.tsx` | 47 | `#DB1A47` | Fondo de `solid` |
-| `src/components/Button.tsx` | 47 | `#C51740` | Fondo de `solid` con el ratón encima |
-| `src/components/Button.tsx` | 47 | `#AF1539` | Fondo de `solid` al pulsar |
-| `src/components/Button.tsx` | 4–5 | `#DB1A47`, `#FF2052` | Solo en el comentario que explica el color. No se aplica |
+**Ninguno.** Desde la PR #8, los componentes no tienen colores hexadecimales. Los únicos hex del proyecto están en las definiciones de los tokens de `src/index.css` (líneas 10 y 17–19), que es donde deben estar.
 
 ### 3.2 Medidas en píxeles (tamaño y grosor de los iconos)
 
@@ -117,10 +137,10 @@ Los iconos de Tabler reciben su tamaño como un número de píxeles, no como una
 
 | Archivo | Línea | Valor | Uso |
 |---|---|---|---|
-| `src/components/Button.tsx` | 55 | `icono: 16` | Icono del botón `sm` |
-| `src/components/Button.tsx` | 56 | `icono: 18` | Icono del botón `md` |
-| `src/components/Button.tsx` | 57 | `icono: 20` | Icono del botón `lg` |
-| `src/components/Button.tsx` | 80 | `stroke={2}` | Grosor del trazo del icono |
+| `src/components/Button.tsx` | 53 | `icono: 16` | Icono del botón `sm` |
+| `src/components/Button.tsx` | 54 | `icono: 18` | Icono del botón `md` |
+| `src/components/Button.tsx` | 55 | `icono: 20` | Icono del botón `lg` |
+| `src/components/Button.tsx` | 78 | `stroke={2}` | Grosor del trazo del icono |
 | `src/components/Input.tsx` | 22 | `icono: 16` | Icono del campo `sm` |
 | `src/components/Input.tsx` | 23 | `icono: 18` | Icono del campo `md` |
 | `src/components/Input.tsx` | 24 | `icono: 20` | Icono del campo `lg` |
@@ -137,12 +157,12 @@ Los iconos de Tabler reciben su tamaño como un número de píxeles, no como una
 
 | Archivo | Línea | Colores |
 |---|---|---|
-| `src/components/Button.tsx` | 48 | `teal-50`, `teal-800`, `teal-100`, `teal-200` (`soft`) |
-| `src/components/Button.tsx` | 49 | `teal-700`, `teal-800`, `teal-50`, `teal-100` (`outline`) |
-| `src/components/Button.tsx` | 50 | `teal-800`, `teal-50`, `teal-100` (`ghost`) |
-| `src/components/Button.tsx` | 51 | `red-700`, `white`, `red-800`, `red-900` (`danger`) |
-| `src/components/Button.tsx` | 47 | `white` (texto de `solid`) |
-| `src/components/Button.tsx` | 94 | `teal-600` (contorno de foco) |
+| `src/components/Button.tsx` | 45 | `white` (texto de `solid`) |
+| `src/components/Button.tsx` | 46 | `teal-50`, `teal-800`, `teal-100`, `teal-200` (`soft`) |
+| `src/components/Button.tsx` | 47 | `teal-700`, `teal-800`, `teal-50`, `teal-100` (`outline`) |
+| `src/components/Button.tsx` | 48 | `teal-800`, `teal-50`, `teal-100` (`ghost`) |
+| `src/components/Button.tsx` | 49 | `white` (texto de `danger`) |
+| `src/components/Button.tsx` | 92 | `teal-600` (contorno de foco) |
 | `src/components/Input.tsx` | 45 | `gray-900` (etiqueta) |
 | `src/components/Input.tsx` | 55 | `gray-500` (icono) |
 | `src/components/Input.tsx` | 63 | `white`, `gray-900`, `gray-400` (fondo, texto, placeholder) |
@@ -166,8 +186,8 @@ Los iconos de Tabler reciben su tamaño como un número de píxeles, no como una
 
 **Observaciones:**
 
-- **El rojo de error no es el mismo en todos los sitios.** Input usa `red-600` para el borde y `red-700` para el texto, Button `danger` usa `red-700` y Badge `red` usa `red-100`, `red-600`, `red-700`, `red-800` y `red-900`.
-- **El color de foco (`teal-600`) se repite** en Button e Input. Ya no encaja con el color principal del botón.
+- **Ya existe el token `danger`, pero solo lo usa Button.** El error de Input sigue usando `red-600` (borde) y `red-700` (texto), y Badge `red` usa `red-100`, `red-600`, `red-700`, `red-800` y `red-900`. Hay tres rojos distintos para «error» o «peligro».
+- **El color de foco (`teal-600`) se repite** en Button e Input. No encaja con el token `primary`.
 - **Los grises varían entre componentes:** el texto secundario es `gray-600` en Input y Card, pero los bordes neutros usan `gray-200` (Card), `gray-300` (Input) y `gray-400` (Badge `outline`).
 
 ---
@@ -180,7 +200,9 @@ Son nombres o comportamientos que alguien (una persona o un agente de IA) podrí
 
 | Lo que alguien esperaría | Lo que hay en Faro | Dónde |
 |---|---|---|
-| `variant="primary"` | El botón principal es `variant="solid"`, que además es el valor por defecto. No existe `primary` | Button |
+| `variant="primary"` | El botón principal es `variant="solid"`, que además es el valor por defecto. **`primary` es el nombre del token de color, no de la variante.** `<Button variant="primary">` no existe | Button |
+| `variant="danger"` usa el token `danger` y `variant="solid"` usa el token `primary` | Correcto, pero los nombres no coinciden: la variante `danger` y el token `danger` se llaman igual, mientras que la variante `solid` y el token `primary` no | Button |
+| Clases de Tailwind como `bg-primary` o `bg-danger` | **Sí existen**, gracias a los tokens. También `bg-brand`, aunque `brand` no debe llevar texto encima por su bajo contraste | Todos |
 | `variant="secondary"` | No existe. Lo más parecido es `soft` u `outline` | Button |
 | `outline` en todos los componentes | Button y Badge usan **`outline`**, pero Card usa **`outlined`** (con «-ed») | Card |
 | `solid` en todos los componentes | Button y Badge usan **`solid`** para «relleno», pero Card usa **`filled`** | Card |
@@ -230,9 +252,10 @@ Son nombres o comportamientos que alguien (una persona o un agente de IA) podrí
 
 ## Recomendaciones (para decidir, no aplicadas)
 
-1. **Crear tokens** en `src/index.css` con `@theme` para el color principal (#DB1A47 y sus tonos), el rojo de error, los grises y el color de foco. Después, sustituir en los componentes los valores de la sección 3.
-2. **Unificar los nombres de variantes:** decidir entre `outline` y `outlined`, y entre `solid` y `filled`, y usar el mismo en todos los componentes.
-3. **Pasar Badge a colores con significado** (`success`, `warning`, `danger`, `info`, `neutral`) cuando estén definidos los tokens.
-4. **Alinear el color de foco** con el color principal o con un color de foco propio de Faro.
-5. **Fijar una escala de iconos:** un tamaño por tamaño de componente y un único grosor de trazo.
-6. **Documentar los nombres de la sección 4** en las historias de Storybook o en `AGENTS.md`, para que personas y agentes los encuentren sin tener que leer el código.
+1. **Completar los tokens.** Ya existen `brand`, `primary` y `danger`. Faltan los grises (texto, bordes, fondos), el color de foco y el color de las variantes `soft`, `outline` y `ghost`. Después, sustituir en los componentes los valores de la sección 3.
+2. **Usar el token `danger` en todos los rojos de error o peligro:** el error de Input y Badge `red`.
+3. **Unificar los nombres de variantes:** decidir entre `outline` y `outlined`, y entre `solid` y `filled`, y usar el mismo en todos los componentes.
+4. **Pasar Badge a colores con significado** (`success`, `warning`, `danger`, `info`, `neutral`) cuando estén definidos los tokens.
+5. **Alinear el color de foco** con el color principal o con un color de foco propio de Faro.
+6. **Fijar una escala de iconos:** un tamaño por tamaño de componente y un único grosor de trazo.
+7. **Documentar los nombres de la sección 4** en las historias de Storybook o en `AGENTS.md`, para que personas y agentes los encuentren sin tener que leer el código.

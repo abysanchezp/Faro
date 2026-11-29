@@ -1,19 +1,18 @@
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
 import type { ButtonHTMLAttributes } from 'react'
 
-// Colores provisionales de la paleta de Tailwind: todavía no son tokens de Faro.
+// El color principal (#FF2052) es el elegido para Faro. El resto de colores
+// siguen siendo provisionales de la paleta de Tailwind.
 
 type Variante = 'solid' | 'soft' | 'outline' | 'ghost' | 'danger'
 type Tamano = 'sm' | 'md' | 'lg'
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface PropsComunes extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Aspecto del botón. Por defecto, 'solid'. */
   variant?: Variante
   /** Tamaño del botón. Por defecto, 'md'. */
   size?: Tamano
-  /** Icono de Tabler opcional, por ejemplo IconPlus. */
-  icon?: TablerIcon
-  /** Lado en el que va el icono. Por defecto, 'left'. */
+  /** Lado en el que va el icono. Por defecto, 'left'. No se usa con iconOnly. */
   iconPosition?: 'left' | 'right'
   /** Si es true, el botón ocupa todo el ancho disponible. */
   fullWidth?: boolean
@@ -21,18 +20,39 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean
 }
 
+interface ConTexto {
+  /** Si es true, el botón muestra solo el icono, sin texto. */
+  iconOnly?: false
+  /** Icono de Tabler opcional, por ejemplo IconPlus. */
+  icon?: TablerIcon
+}
+
+interface SoloIcono {
+  /** Si es true, el botón muestra solo el icono, sin texto. */
+  iconOnly: true
+  /** Icono de Tabler. Obligatorio cuando el botón es solo icono. */
+  icon: TablerIcon
+  /**
+   * Texto que leen los lectores de pantalla y que aparece al pasar el ratón.
+   * Obligatorio cuando el botón es solo icono, porque no tiene texto visible.
+   */
+  'aria-label': string
+}
+
+export type ButtonProps = PropsComunes & (ConTexto | SoloIcono)
+
 const variantes: Record<Variante, string> = {
-  solid: 'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900',
+  solid: 'bg-[#FF2052] text-white hover:bg-[#E61D4A] active:bg-[#CC1A42]',
   soft: 'bg-teal-50 text-teal-800 hover:bg-teal-100 active:bg-teal-200',
   outline: 'border border-teal-700 text-teal-800 hover:bg-teal-50 active:bg-teal-100',
   ghost: 'text-teal-800 hover:bg-teal-50 active:bg-teal-100',
   danger: 'bg-red-700 text-white hover:bg-red-800 active:bg-red-900',
 }
 
-const tamanos: Record<Tamano, { boton: string; icono: number }> = {
-  sm: { boton: 'h-8 gap-1.5 px-3 text-sm', icono: 16 },
-  md: { boton: 'h-10 gap-2 px-4 text-base', icono: 18 },
-  lg: { boton: 'h-12 gap-2 px-5 text-lg', icono: 20 },
+const tamanos: Record<Tamano, { conTexto: string; soloIcono: string; icono: number }> = {
+  sm: { conTexto: 'h-8 gap-1.5 px-3.5 text-sm', soloIcono: 'size-8', icono: 16 },
+  md: { conTexto: 'h-10 gap-2 px-5 text-base', soloIcono: 'size-10', icono: 18 },
+  lg: { conTexto: 'h-12 gap-2 px-6 text-lg', soloIcono: 'size-12', icono: 20 },
 }
 
 export function Button({
@@ -40,6 +60,7 @@ export function Button({
   size = 'md',
   icon: Icono,
   iconPosition = 'left',
+  iconOnly = false,
   fullWidth = false,
   loading = false,
   disabled,
@@ -48,7 +69,7 @@ export function Button({
   children,
   ...resto
 }: ButtonProps) {
-  const { boton, icono } = tamanos[size]
+  const { conTexto, soloIcono, icono } = tamanos[size]
   const IconoVisible = loading ? IconLoader2 : Icono
 
   const icon = IconoVisible && (
@@ -65,20 +86,27 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      title={iconOnly ? resto['aria-label'] : undefined}
       className={[
-        'inline-flex items-center justify-center rounded-lg font-medium transition-colors',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-medium transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
         'disabled:cursor-not-allowed disabled:opacity-50',
         variantes[variant],
-        boton,
-        fullWidth ? 'w-full' : '',
+        iconOnly ? soloIcono : conTexto,
+        fullWidth && !iconOnly ? 'w-full' : '',
         className,
       ].join(' ')}
       {...resto}
     >
-      {iconPosition === 'left' && icon}
-      {children}
-      {iconPosition === 'right' && icon}
+      {iconOnly ? (
+        icon
+      ) : (
+        <>
+          {iconPosition === 'left' && icon}
+          {children}
+          {iconPosition === 'right' && icon}
+        </>
+      )}
     </button>
   )
 }

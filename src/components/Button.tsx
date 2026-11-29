@@ -1,8 +1,10 @@
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
 import type { ButtonHTMLAttributes } from 'react'
 
-// El color principal (#FF2052) es el elegido para Faro. El resto de colores
-// siguen siendo provisionales de la paleta de Tailwind.
+// Color principal del botón: #DB1A47, una versión algo más oscura del color de
+// marca #FF2052 para que el texto blanco cumpla el contraste mínimo de
+// accesibilidad (WCAG AA, 4,5 a 1). Normal: 4,94 · Ratón encima: 5,88 · Pulsado: 7,03.
+// El resto de colores siguen siendo provisionales de la paleta de Tailwind.
 
 type Variante = 'solid' | 'soft' | 'outline' | 'ghost' | 'danger'
 type Tamano = 'sm' | 'md' | 'lg'
@@ -42,7 +44,7 @@ interface SoloIcono {
 export type ButtonProps = PropsComunes & (ConTexto | SoloIcono)
 
 const variantes: Record<Variante, string> = {
-  solid: 'bg-[#FF2052] text-white hover:bg-[#E61D4A] active:bg-[#CC1A42]',
+  solid: 'bg-[#DB1A47] text-white hover:bg-[#C51740] active:bg-[#AF1539]',
   soft: 'bg-teal-50 text-teal-800 hover:bg-teal-100 active:bg-teal-200',
   outline: 'border border-teal-700 text-teal-800 hover:bg-teal-50 active:bg-teal-100',
   ghost: 'text-teal-800 hover:bg-teal-50 active:bg-teal-100',

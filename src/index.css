@@ -1,6 +1,36 @@
 @import 'tailwindcss';
 
 /*
+  Tokens de color de Faro.
+  Cada token crea sus clases de Tailwind: --color-primary da bg-primary,
+  text-primary, border-primary, etc.
+*/
+@theme {
+  /* Color de marca. No lleva texto encima: su contraste con blanco es 3,76. */
+  --color-brand: #ff2052;
+
+  /*
+    Color principal de las acciones (botón solid). Es un poco más rosado que la
+    marca para distinguirse del rojo de danger.
+    Contraste con texto blanco: 4,96 · 5,92 · 7,05 (mínimo WCAG AA: 4,5).
+  */
+  --color-primary: #d81a5f;
+  --color-primary-hover: #c21755;
+  --color-primary-active: #ad144b;
+}
+
+/*
+  Color de las acciones peligrosas (botón danger). Es un rojo más oscuro que
+  primary para no confundirse con él. Usa los rojos de Tailwind.
+  Contraste con texto blanco: 8,36 · 10,03 · 16,17.
+*/
+@theme inline {
+  --color-danger: var(--color-red-800);
+  --color-danger-hover: var(--color-red-900);
+  --color-danger-active: var(--color-red-950);
+}
+
+/*
   La página "Tailwind" construye algunas clases a partir de listas
   (por ejemplo bg-red-500 o w-4). Tailwind solo genera las clases que
   encuentra escritas tal cual en el código, así que aquí le indicamos

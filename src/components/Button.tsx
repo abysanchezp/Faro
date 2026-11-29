@@ -1,10 +1,8 @@
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
 import type { ButtonHTMLAttributes } from 'react'
 
-// Color principal del botón: #DB1A47, una versión algo más oscura del color de
-// marca #FF2052 para que el texto blanco cumpla el contraste mínimo de
-// accesibilidad (WCAG AA, 4,5 a 1). Normal: 4,94 · Ratón encima: 5,88 · Pulsado: 7,03.
-// El resto de colores siguen siendo provisionales de la paleta de Tailwind.
+// Los colores de solid y danger son tokens de Faro definidos en src/index.css
+// (primary y danger). El resto siguen siendo provisionales de la paleta de Tailwind.
 
 type Variante = 'solid' | 'soft' | 'outline' | 'ghost' | 'danger'
 type Tamano = 'sm' | 'md' | 'lg'
@@ -44,11 +42,11 @@ interface SoloIcono {
 export type ButtonProps = PropsComunes & (ConTexto | SoloIcono)
 
 const variantes: Record<Variante, string> = {
-  solid: 'bg-[#DB1A47] text-white hover:bg-[#C51740] active:bg-[#AF1539]',
+  solid: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
   soft: 'bg-teal-50 text-teal-800 hover:bg-teal-100 active:bg-teal-200',
   outline: 'border border-teal-700 text-teal-800 hover:bg-teal-50 active:bg-teal-100',
   ghost: 'text-teal-800 hover:bg-teal-50 active:bg-teal-100',
-  danger: 'bg-red-700 text-white hover:bg-red-800 active:bg-red-900',
+  danger: 'bg-danger text-white hover:bg-danger-hover active:bg-danger-active',
 }
 
 const tamanos: Record<Tamano, { conTexto: string; soloIcono: string; icono: number }> = {

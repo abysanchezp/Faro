@@ -8,6 +8,7 @@ Resumen rápido:
 - **Hay 7 tokens de color**, todos definidos en `src/index.css`: `brand`, `primary` (con sus estados `hover` y `active`) y `danger` (con sus estados `hover` y `active`). Ver la sección «Tokens de Faro».
 - **Solo Button usa tokens**, y únicamente en las variantes `solid` y `danger`. Todo lo demás (colores, medidas y radios) se escribe directamente con la paleta de Tailwind.
 - **Ningún componente tiene ya colores hexadecimales escritos a mano.** Los hex viven solo en los tokens.
+- **La primera pantalla hecha sin reglas** (`src/screens/antes.tsx`) copia piezas y valores en lugar de usar componentes. Ver la sección 5.
 
 ---
 
@@ -250,6 +251,88 @@ Son nombres o comportamientos que alguien (una persona o un agente de IA) podrí
 
 ---
 
+## 5. Prueba sin reglas
+
+Revisión de `src/screens/antes.tsx`, la pantalla del asistente. Se pidió hacerla «usando los componentes del proyecto», pero sin ninguna regla sobre cómo hacerlo. Esta sección recoge lo que salió mal.
+
+Resumen:
+
+- **Usa bien los 4 componentes** (Button, Input, Card y Badge) donde encajan.
+- **Todo lo que no cubren se ha resuelto a mano:** 2 piezas copiadas dentro de la pantalla (la burbuja y el indicador «Escribiendo…»), 3 barras hechas con `<div>`, `<header>` y `<form>`, y 35 valores escritos directamente (34 de Tailwind y un tiempo de espera).
+- **Solo un color usa un token** (`bg-primary`, línea 54). El resto son grises y medidas de Tailwind.
+- **La pantalla tiene su propio vocabulario en español** (`icono`, `texto`, `titulo`, `pensando`…), distinto de los nombres en inglés de las props de los componentes.
+
+### 5.1 Valores escritos a mano
+
+| Archivo | Línea | Valores | Dónde |
+|---|---|---|---|
+| `src/screens/antes.tsx` | 50 | `gap-1` | Separación entre burbuja y hora |
+| `src/screens/antes.tsx` | 53 | `max-w-[80%]`, `rounded-2xl`, `px-4`, `py-2.5`, `text-base` | Burbuja. `max-w-[80%]` es un **valor inventado** (entre corchetes), fuera de la escala de Tailwind |
+| `src/screens/antes.tsx` | 54 | `rounded-br-sm`, `rounded-bl-sm`, `bg-gray-100`, `text-gray-900` | Burbuja: esquina «de cola» y colores del asistente |
+| `src/screens/antes.tsx` | 60 | `px-1`, `text-xs`, `text-gray-500` | Hora del mensaje |
+| `src/screens/antes.tsx` | 100 | `900` | Milisegundos que tarda la respuesta de ejemplo |
+| `src/screens/antes.tsx` | 117 | `max-w-3xl` | Ancho máximo de la pantalla |
+| `src/screens/antes.tsx` | 118 | `gap-3`, `border-gray-200`, `px-4`, `py-3` | Cabecera |
+| `src/screens/antes.tsx` | 119 | `text-lg`, `font-semibold` | Título «Asistente» |
+| `src/screens/antes.tsx` | 128 | `px-4`, `py-6` | Zona de mensajes |
+| `src/screens/antes.tsx` | 141 | `max-w-md` | Ancho de la tarjeta del estado vacío |
+| `src/screens/antes.tsx` | 145 | `gap-4` | Separación entre mensajes |
+| `src/screens/antes.tsx` | 151 | `rounded-2xl`, `rounded-bl-sm`, `bg-gray-100`, `px-4`, `py-2.5`, `text-gray-600` | Indicador «Escribiendo…» |
+| `src/screens/antes.tsx` | 161 | `gap-2`, `border-gray-200`, `px-4`, `py-3` | Barra para escribir |
+
+**Observaciones:**
+
+- **Tres grises de texto distintos** para cosas parecidas: `gray-900` (línea 54), `gray-600` (línea 151) y `gray-500` (línea 60).
+- **El mismo relleno lateral (`px-4`) se repite 5 veces** (líneas 53, 118, 128, 151 y 161) sin un nombre común.
+- **No hay ningún hex**, pero solo `bg-primary` (línea 54) sale de un token de Faro.
+
+### 5.2 Componentes copiados en vez de usados
+
+| Archivo | Línea | Qué se ha copiado | De dónde | Problema |
+|---|---|---|---|---|
+| `src/screens/antes.tsx` | 47–63 | La **burbuja de mensaje** (`Burbuja`), creada dentro de la pantalla | Ningún componente: no existe en Faro | No está en `src/components/`, no tiene historia en Storybook y no aparece en `docs/componentes.md`. Otra pantalla de chat tendría que volver a copiarla |
+| `src/screens/antes.tsx` | 151 | El **aspecto de la burbuja** para «Escribiendo…» | La propia `Burbuja`, líneas 53–54 | **Copia dentro del mismo archivo:** repite `rounded-2xl rounded-bl-sm bg-gray-100 px-4 py-2.5` en lugar de reutilizar `Burbuja`. Si cambia una, la otra se queda atrás |
+| `src/screens/antes.tsx` | 53 | El **radio `rounded-2xl`** | Card, `src/components/Card.tsx:41` | Mismo valor copiado a mano, no compartido |
+| `src/screens/antes.tsx` | 118, 161 | El **borde `border-gray-200`** | Card `outlined`, `src/components/Card.tsx:22` | Mismo valor copiado a mano, no compartido |
+| `src/screens/antes.tsx` | 119 | El **estilo de título `text-lg font-semibold`** | Título de Card, `src/components/Card.tsx:52` | Tipografía copiada. No hay un componente ni un token de título |
+| `src/screens/antes.tsx` | 118–126 | La **cabecera** (título, etiqueta y acción) | Ningún componente | Hecha a mano con `<header>` y clases |
+| `src/screens/antes.tsx` | 161–178 | La **barra para escribir** (campo y botón de enviar) | Ningún componente | Hecha a mano con `<form>` y clases |
+
+Además, dos componentes se usan **para algo para lo que no están pensados**:
+
+| Archivo | Línea | Uso forzado | Problema |
+|---|---|---|---|
+| `src/screens/antes.tsx` | 131–142 | **Card como estado vacío** | Funciona, pero Card es para agrupar contenido. Hace falta un ajuste a mano (`className="max-w-md"`, línea 141) para que no ocupe todo el ancho |
+| `src/screens/antes.tsx` | 162–169 | **Input como campo de chat** | `label` es obligatoria y siempre visible (línea 163), cuando en un chat se suele ocultar. Además, es de una sola línea y su foco es `teal-600`, que no combina con el botón de enviar en `primary` |
+
+### 5.3 Nombres distintos de los de los componentes
+
+Los componentes usan nombres en inglés (`icon`, `title`, `loading`…). La pantalla ha creado sus propios nombres en español para las mismas ideas, y tiene que traducirlos al pasarlos a los componentes.
+
+| Archivo | Línea | Nombre en la pantalla | Nombre en los componentes | Dónde se traduce |
+|---|---|---|---|---|
+| `src/screens/antes.tsx` | 26–28 | `icono` | `icon` (Button, Input, Card, Badge) | Línea 137: `icon={icono}` |
+| `src/screens/antes.tsx` | 26–28 | `texto` | `children` (Button) | Línea 138: `{texto}` dentro de `<Button>` |
+| `src/screens/antes.tsx` | 16 | `titulo` | `title` (Card) | — (lo usa el menú de `App.tsx`) |
+| `src/screens/antes.tsx` | 68 | `pensando` | `loading` (Button) | Línea 175: `loading={pensando}` |
+| `src/screens/antes.tsx` | 114 | `vacio` | — (no hay prop para el estado vacío) | — |
+| `src/screens/antes.tsx` | 20 | `autor: 'usuaria' \| 'asistente'` | `variant` (valores en inglés: `solid`, `soft`…) | Línea 54: el autor decide el aspecto, como haría una variante |
+| `src/screens/antes.tsx` | 47 | `Burbuja` | Componentes con nombre en inglés: `Button`, `Card`, `Badge`, `Input` | — |
+| `src/screens/antes.tsx` | 18–23 | `Mensaje` con `texto` y `hora` | — | — |
+
+**Observación:** si mañana `Burbuja` pasara a `src/components/`, habría que decidir si se llama `Burbuja` o `MessageBubble`, si su prop es `autor` o `variant`, y si sus valores van en español o en inglés. Hoy no hay ninguna regla que lo diga.
+
+### Por qué ha pasado
+
+No es un fallo de una línea concreta, sino de que **no había reglas**:
+
+- **Nada dice qué hacer cuando falta un componente.** ¿Se crea en `src/components/` con su historia, o se resuelve dentro de la pantalla? Se eligió lo segundo.
+- **No hay tokens de espaciado, grises, radios ni tipografía.** Sin ellos, la única opción era escribir valores de Tailwind a mano.
+- **No hay convención de idioma para los nombres.** Los componentes usan inglés y la pantalla, español.
+- **No hay componentes de estructura de pantalla** (cabecera, barra inferior, estado vacío), así que cada pantalla los hará a su manera.
+
+---
+
 ## Recomendaciones (para decidir, no aplicadas)
 
 1. **Completar los tokens.** Ya existen `brand`, `primary` y `danger`. Faltan los grises (texto, bordes, fondos), el color de foco y el color de las variantes `soft`, `outline` y `ghost`. Después, sustituir en los componentes los valores de la sección 3.
@@ -259,3 +342,8 @@ Son nombres o comportamientos que alguien (una persona o un agente de IA) podrí
 5. **Alinear el color de foco** con el color principal o con un color de foco propio de Faro.
 6. **Fijar una escala de iconos:** un tamaño por tamaño de componente y un único grosor de trazo.
 7. **Documentar los nombres de la sección 4** en las historias de Storybook o en `AGENTS.md`, para que personas y agentes los encuentren sin tener que leer el código.
+8. **Escribir reglas para las pantallas** (a partir de la sección 5), por ejemplo en `AGENTS.md`:
+   - si falta un componente, se crea en `src/components/` con su historia y su fila en `docs/componentes.md`, nunca dentro de la pantalla;
+   - en las pantallas no se escriben colores, medidas ni radios a mano: solo tokens o props de los componentes;
+   - se fija un idioma para los nombres de componentes, props y valores.
+9. **Crear los componentes que faltaron** en la pantalla del asistente: burbuja de mensaje, indicador de «escribiendo», estado vacío, cabecera de pantalla y campo de chat (con etiqueta oculta y varias líneas).

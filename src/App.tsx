@@ -1,14 +1,22 @@
 import {
+  IconAlertTriangle,
   IconApple,
   IconBarbell,
   IconCalendarEvent,
   IconChartLine,
+  IconCheck,
+  IconDroplet,
   IconHeartbeat,
+  IconMail,
   IconMessageChatbot,
+  IconPlayerPlay,
+  IconPlus,
   IconRun,
   IconScale,
+  IconTrash,
 } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
+import { Badge, Button, Card, Input } from './components'
 
 // Valores que trae Tailwind por defecto. No son los de Faro.
 
@@ -155,6 +163,75 @@ function App() {
               <span className="text-xs">{nombre}</span>
             </div>
           ))}
+        </div>
+      </Seccion>
+      <Seccion titulo="Componentes (borrador)">
+        <p className="mb-6 text-sm text-gray-600">
+          Primeros componentes de Faro. Sus colores y tamaños son provisionales y salen de la paleta de Tailwind.
+        </p>
+
+        <h3 className="mb-3 text-lg font-semibold">Button</h3>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button icon={IconPlus}>Solid</Button>
+          <Button variant="soft">Soft</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="danger" icon={IconTrash}>Danger</Button>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <Button size="sm">Pequeño</Button>
+          <Button size="md">Mediano</Button>
+          <Button size="lg" icon={IconPlayerPlay} iconPosition="right">Grande</Button>
+          <Button loading>Guardando</Button>
+          <Button disabled>Desactivado</Button>
+        </div>
+
+        <h3 className="mt-10 mb-3 text-lg font-semibold">Input</h3>
+        <div className="grid max-w-3xl gap-6 md:grid-cols-2">
+          <Input label="Nombre" placeholder="Escribe tu nombre" />
+          <Input label="Correo" type="email" icon={IconMail} placeholder="nombre@correo.com" hint="No lo compartiremos con nadie." />
+          <Input label="Peso (kg)" type="number" icon={IconScale} defaultValue="0" error="Escribe un peso válido." />
+          <Input label="Desactivado" disabled defaultValue="No se puede editar" />
+        </div>
+
+        <h3 className="mt-10 mb-3 text-lg font-semibold">Card</h3>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card
+            icon={IconBarbell}
+            title="Fuerza: tren inferior"
+            description="45 minutos · 6 ejercicios"
+            footer={<Button size="sm" icon={IconPlayerPlay}>Empezar</Button>}
+          >
+            <p className="text-sm">Sentadillas, zancadas y puente de glúteo para cuidar la densidad ósea.</p>
+          </Card>
+          <Card
+            variant="elevated"
+            icon={IconApple}
+            title="Comida"
+            description="Rica en hierro"
+            footer={<Badge color="red" icon={IconDroplet}>Hierro</Badge>}
+          >
+            <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>
+          </Card>
+          <Card variant="filled" title="Revisión mensual" description="Peso, volumen y análisis">
+            <p className="text-sm">Próxima revisión dentro de 12 días.</p>
+          </Card>
+        </div>
+
+        <h3 className="mt-10 mb-3 text-lg font-semibold">Badge</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge>Gris</Badge>
+          <Badge color="teal">Teal</Badge>
+          <Badge color="green" icon={IconCheck}>Completado</Badge>
+          <Badge color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
+          <Badge color="red">Rojo</Badge>
+          <Badge color="blue">Azul</Badge>
+          <Badge color="violet">Violeta</Badge>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Badge color="teal" variant="solid">Solid</Badge>
+          <Badge color="teal" variant="outline">Outline</Badge>
+          <Badge color="teal" size="sm">Pequeño</Badge>
         </div>
       </Seccion>
     </main>

@@ -1,11 +1,24 @@
 @import 'tailwindcss';
 
 /*
-  Tokens de color de Faro.
+  Fuente de la marca: Nunito, instalada con Fontsource (@fontsource-variable/nunito).
+  Los archivos van dentro del proyecto: no se pide nada a servidores externos.
+  Un solo archivo variable cubre todos los pesos (de 400 a 700 en los tokens).
+*/
+@import '@fontsource-variable/nunito';
+
+/*
+  Tokens de Faro (letra y colores).
   Cada token crea sus clases de Tailwind: --color-primary da bg-primary,
   text-primary, border-primary, etc.
 */
 @theme {
+  /*
+    Letra principal de toda la app: la misma pila que font-family.sans en
+    tokens/tokens.json. Tailwind la aplica a toda la página.
+  */
+  --font-sans: 'Nunito Variable', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
   /* Color de marca. No lleva texto encima: su contraste con blanco es 3,76. */
   --color-brand: #ff2052;
 

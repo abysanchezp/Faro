@@ -7,6 +7,7 @@
 - **Autora:** Abigail Sánchez · Diseñadora de producto
 - **Propuesto:** 30/11/2026
 - **Aceptado:** 30/11/2026, después de reescribir los 5 principios para que todos se puedan comprobar revisando el código o en Storybook
+- **Modificado:** 30/11/2026. Por decisión de la autora, y como excepción a la regla de `AGENTS.md` de no cambiar un ADR sin escribir otro nuevo, se edita este ADR directamente: la fuente de los tokens pasa de ser el `@theme` de `src/index.css` a ser `tokens/tokens.json` (principios 1 y 4)
 
 ## Contexto
 
@@ -47,12 +48,13 @@ Cada principio se puede comprobar **revisando el código** o **mirándolo en Sto
 
 #### 1. Todo valor visual sale de un token de Faro
 
-Los colores, espaciados, radios, tamaños de texto y sombras se definen como tokens en el bloque `@theme` de `src/index.css`. En `src/components/` y `src/screens/`, toda clase de Tailwind que fije uno de esos valores usa un nombre definido en ese bloque.
+Los colores, fuentes, espaciados, radios, tamaños de texto y sombras se definen como tokens en **`tokens/tokens.json`**, en formato DTCG. Es la **única fuente** de esos valores: el `@theme` de `src/index.css` se genera a partir de ese archivo y no se edita a mano. En `src/components/` y `src/screens/`, toda clase de Tailwind que fije uno de esos valores usa el nombre de un token de `tokens/tokens.json`.
 
 **Cómo se comprueba, revisando el código** de `src/components/` y `src/screens/`:
 - no aparecen colores hexadecimales (`#…`), `rgb()` ni `oklch()`;
 - no aparecen valores entre corchetes (`[80%]`, `[13px]`…);
-- cada clase de color, espaciado, radio, tamaño de texto o sombra (por ejemplo `bg-…`, `p-…`, `gap-…`, `rounded-…`, `text-…`, `shadow-…`) termina en un nombre que existe en el `@theme` de `src/index.css`. Por ejemplo, `bg-primary` cumple porque existe `--color-primary`; `bg-teal-50` o `rounded-lg` no cumplen.
+- cada clase de color, fuente, espaciado, radio, tamaño de texto o sombra (por ejemplo `bg-…`, `font-…`, `p-…`, `gap-…`, `rounded-…`, `text-…`, `shadow-…`) termina en el nombre de un token que existe en `tokens/tokens.json`. Por ejemplo, `bg-primary` cumple si existe el token de color `primary`; `bg-teal-50` o `rounded-lg` no cumplen, porque no son tokens de Faro;
+- en `src/index.css` no hay tokens escritos a mano: todo lo que hay dentro de `@theme` sale de `tokens/tokens.json`.
 
 #### 2. Las pantallas solo se construyen con componentes de Faro
 
@@ -85,7 +87,7 @@ Faro sigue las pautas WCAG 2.2 de nivel AA. Este principio fija las comprobacion
 
 **Cómo se comprueba:**
 - **revisando el código:**
-  - cada token de color de `src/index.css` indica en un comentario su contraste con el color con el que se combina, y ese contraste llega al mínimo;
+  - cada token de color de `tokens/tokens.json` que se usa con texto encima indica en su `$description` su contraste con ese texto, y ese contraste llega al mínimo;
   - los elementos que se pulsan tienen un alto y un ancho de 24 px o más (`h-6` / `size-6` o mayores);
   - cada campo tiene `label` y cada botón sin texto, `aria-label`;
   - no aparecen `text-xs` ni `text-sm`, ni ningún tamaño de texto por debajo de 16 px (`text-base`).
@@ -103,7 +105,7 @@ Todo nombre de código va **en inglés**: componentes, props, valores de props, 
 
 | Principio | Revisando el código | Mirándolo en Storybook |
 |---|---|---|
-| **1. Todo valor visual sale de un token** | ✅ Sin hex, `rgb()`, `oklch()` ni corchetes, y cada clase visual usa un nombre del `@theme` de `src/index.css` | — |
+| **1. Todo valor visual sale de un token** | ✅ Sin hex, `rgb()`, `oklch()` ni corchetes, cada clase visual usa el nombre de un token de `tokens/tokens.json` y el `@theme` de `src/index.css` no tiene nada escrito a mano | — |
 | **2. Las pantallas solo usan componentes de Faro** | ✅ En `src/screens/`: un solo componente por archivo, nada con aspecto propio y solo clases de colocación | — |
 | **3. Todo componente está documentado** | ✅ Existe `X.stories.tsx` y la fila en `docs/componentes.md` | ✅ Aparecen todos los valores de `variant` y `size` y todos los estados |
 | **4. Accesibilidad AA y 16 px** | ✅ Contraste anotado en cada token, zonas de 24 px, `label` / `aria-label` y nada por debajo de `text-base` | ✅ Contorno visible al recorrer con Tab |
@@ -124,10 +126,10 @@ Hoy `main` **no cumple** varios principios. Ponerse al día requiere trabajo:
 
 | Principio | Qué falta | Referencia en `docs/audit.md` |
 |---|---|---|
-| 1. Tokens | Crear tokens de grises, espaciado, radios, tipografía, sombras y foco, y sustituir todos los valores de Tailwind de los 4 componentes y de las pantallas | Secciones 2 y 3 |
+| 1. Tokens | `tokens/tokens.json` solo tiene la capa primitive. Falta: añadir la capa semántica (`primary`, `danger`, textos, fondos, bordes, foco…); crear el generador que convierta `tokens.json` en el `@theme` de `src/index.css`, donde hoy `brand`, `primary`, `danger` y `font-sans` están escritos a mano; y sustituir todos los valores de Tailwind de los 4 componentes y de las pantallas | Secciones 2 y 3 |
 | 2. Solo componentes | Crear los componentes que faltaron en la pantalla del asistente: burbuja de mensaje, indicador de «escribiendo», estado vacío, cabecera y campo de chat | Sección 5.2 |
 | 3. Documentación | Se cumple hoy en los 4 componentes. Habrá que mantenerlo con cada componente nuevo | — |
-| 4. Accesibilidad y 16 px | Sustituir los textos `text-sm` y `text-xs` de Input, Card, Badge y Button `sm`; Badge y Button `sm` tendrán que crecer o cambiar de diseño. Anotar el contraste en los tokens que aún no lo tienen | Secciones 2 y 5.1 |
+| 4. Accesibilidad y 16 px | Sustituir los textos `text-sm` y `text-xs` de Input, Card, Badge y Button `sm`; Badge y Button `sm` tendrán que crecer o cambiar de diseño. Anotar el contraste en la `$description` de los tokens de `tokens/tokens.json` que llevan texto encima | Secciones 2 y 5.1 |
 | 5. Idioma | Traducir al inglés los nombres internos de los 4 componentes (`Variante`, `Tamano`, `variantes`, `tamanos`, `IconoVisible`, `conTexto`…) y de la pantalla del asistente (`Burbuja`, `icono`, `pensando`…) | Secciones 4 y 5.3 |
 
 Además:

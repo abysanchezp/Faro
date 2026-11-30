@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  Breakpoints,
+  BorderWidthScale,
+  ColorPalettes,
+  FontFamilies,
+  FontSizeScale,
+  FontWeightScale,
+  LineHeightScale,
+  RadiusScale,
+  ShadowPieces,
+  SpacingScale,
+} from './Primitives'
+
+<Meta title="Fundamentos/Primitivos" />
+
+# Primitivos
+
+La capa **primitive** de Faro: los valores en bruto, sin significado (sin «principal» ni «error»). Esta página lee `tokens/tokens.json`, en formato DTCG, y no copia ningún valor: si cambia el archivo, cambia la página.
+
+Casi todo sale de Tailwind CSS. Lo único propio de Faro es la escala de color `brand` y la familia **Nunito** en `font-family.sans`.
+
+## Color
+
+Paletas de Tailwind (`gray`, `blue`, `red`, `orange` y `green`) copiadas tal cual en oklch, y la escala `brand`, calculada a partir de #D81B5F (paso 600). Debajo de cada muestra aparece su valor hex de respaldo y su valor oklch.
+
+<ColorPalettes />
+
+## Espaciado
+
+Escala numérica: `100` son 4px.
+
+<SpacingScale />
+
+## Radios
+
+Misma escala que el espaciado: `100` son 4px. `full` redondea del todo.
+
+<RadiusScale />
+
+## Grosor de borde
+
+Nombres de Tailwind: `1` es 1px.
+
+<BorderWidthScale />
+
+## Familias tipográficas
+
+**Nunito todavía no está cargada** en el proyecto: el navegador usa la siguiente letra de la lista (la del sistema). Por eso las muestras de texto de esta página no se ven todavía en Nunito. Cargarla será un paso aparte.
+
+<FontFamilies />
+
+## Tamaños de texto
+
+<FontSizeScale />
+
+## Pesos de texto
+
+<FontWeightScale />
+
+## Interlineados
+
+Misma escala que el espaciado: `100` son 4px. Las líneas azules marcan la altura de cada línea.
+
+<LineHeightScale />
+
+## Piezas de sombra
+
+Las sombras no se definen enteras: se guardan sus piezas (desplazamiento, difuminado y color) para combinarlas en la capa semántica. `100` es 1px.
+
+<ShadowPieces />
+
+## Breakpoints
+
+Anchos de pantalla a partir de los que cambia el diseño.
+
+<Breakpoints />

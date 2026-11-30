@@ -19,7 +19,19 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 
 ## Cómo trabajamos
 
-- **Idioma:** todo en español: conversación, documentación, mensajes de commit y descripciones de PR.
+- **Idioma:** inglés en el código y español en todo lo demás, como dice el principio 5 del [ADR-001](docs/adr/001-alcance.md). En español van la conversación, la documentación, los comentarios del código, los textos de la interfaz, los mensajes de commit y las descripciones de PR.
 - **Ramas y PR:** cada cambio se hace en una rama propia y se propone con una Pull Request. No subas cambios directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, para que lo entienda alguien que no programa.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) y súbelo en la misma PR.
+
+## Decisiones
+
+Las decisiones del design system viven en `docs/adr/`, cada una en su propio archivo (ADR, registro de decisión).
+
+- **Léelas antes de proponer** cualquier cambio que afecte al alcance de Faro o a sus principios.
+- **Nunca las contradigas sin escribir un ADR nuevo.** Si un cambio va en contra de una decisión, no lo hagas: avisa y propón un ADR que la sustituya o la amplíe.
+- **Apunta cada ADR nuevo en esta lista**, en la misma PR que lo crea.
+
+| ADR | Título | Estado |
+|---|---|---|
+| [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |

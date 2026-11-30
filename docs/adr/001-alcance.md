@@ -2,10 +2,11 @@
 
 ## Estado
 
-**Propuesto**
+**Aceptado**
 
 - **Autora:** Abigail Sánchez · Diseñadora de producto
-- **Fecha:** 30/11/2026
+- **Propuesto:** 30/11/2026
+- **Aceptado:** 30/11/2026, después de reescribir los 5 principios para que todos se puedan comprobar revisando el código o en Storybook
 
 ## Contexto
 
@@ -40,51 +41,73 @@ El modo oscuro no se decide en este ADR.
 
 ### Principios
 
-Cada principio dice **cómo se comprueba**, para que cualquiera (persona o agente) pueda saber si se cumple sin interpretarlo.
+Cada principio se puede comprobar **revisando el código** o **mirándolo en Storybook**, sin tener que interpretarlo. La tabla de debajo resume cómo.
+
+**Excepción:** `src/screens/antes.tsx` se conserva tal cual como ejemplo del estado anterior a este ADR (ver Consecuencias), así que queda fuera de estas comprobaciones.
 
 #### 1. Todo valor visual sale de un token de Faro
 
-Los colores, espaciados, radios, tamaños de texto y sombras se definen como tokens en `src/index.css` (`@theme`). Los componentes y las pantallas solo usan esos tokens.
+Los colores, espaciados, radios, tamaños de texto y sombras se definen como tokens en el bloque `@theme` de `src/index.css`. En `src/components/` y `src/screens/`, toda clase de Tailwind que fije uno de esos valores usa un nombre definido en ese bloque.
 
-**Cómo se comprueba:** en `src/components/` y `src/screens/` no aparece ninguno de estos:
-- colores hexadecimales (`#…`), `rgb()` ni `oklch()`;
-- valores entre corchetes (`[80%]`, `[13px]`…);
-- nombres de la paleta de Tailwind (`teal-600`, `gray-100`, `red-700`…).
+**Cómo se comprueba, revisando el código** de `src/components/` y `src/screens/`:
+- no aparecen colores hexadecimales (`#…`), `rgb()` ni `oklch()`;
+- no aparecen valores entre corchetes (`[80%]`, `[13px]`…);
+- cada clase de color, espaciado, radio, tamaño de texto o sombra (por ejemplo `bg-…`, `p-…`, `gap-…`, `rounded-…`, `text-…`, `shadow-…`) termina en un nombre que existe en el `@theme` de `src/index.css`. Por ejemplo, `bg-primary` cumple porque existe `--color-primary`; `bg-teal-50` o `rounded-lg` no cumplen.
 
-#### 2. Las pantallas solo usan componentes de Faro; si falta uno, el trabajo se para y se avisa
+#### 2. Las pantallas solo se construyen con componentes de Faro
 
-Una pantalla de `src/screens/` se construye únicamente con componentes de `src/components/`. Si para hacerla falta un componente que no existe, **no se improvisa**: se para el trabajo y se avisa de qué falta, sin crear nada. La persona responsable decide si se crea el componente y cómo.
+Una pantalla de `src/screens/` solo coloca componentes de `src/components/`. No define componentes propios ni les da aspecto con clases.
 
-**Cómo se comprueba:**
-- los archivos de `src/screens/` solo definen la pantalla, sin componentes propios dentro;
-- cada elemento visual de la pantalla es un componente importado de `src/components/`;
-- ante un componente que falta, la respuesta es un aviso, no código nuevo.
+Si para hacer una pantalla falta un componente, **no se improvisa**: se para el trabajo y se avisa de qué falta, sin crear nada. La persona responsable decide si se crea y cómo, y el componente se añade en su propia PR antes que la pantalla.
 
-#### 3. Todo componente está documentado
+**Cómo se comprueba, revisando el código** de cada archivo de `src/screens/`:
+- la única función que devuelve JSX es la pantalla que se exporta por defecto: no hay otros componentes dentro (como `Burbuja`);
+- todas las etiquetas con aspecto propio son componentes importados de `src/components/`;
+- las únicas clases de Tailwind son de colocación: `flex`, `grid`, `items-…`, `justify-…`, `gap-…`, `p-…`, `m-…`, `w-…`, `h-…`, `min-…`, `max-…` y `overflow-…`. No hay clases de color, borde, radio, sombra ni tamaño de texto.
 
-Cada componente de `src/components/` tiene una historia en Storybook con sus variantes y estados, y una fila en `docs/componentes.md`.
+#### 3. Todo componente está documentado en Storybook con todas sus opciones
 
-**Cómo se comprueba:** para cada `src/components/X.tsx`:
-- existe `src/components/X.stories.tsx`;
-- hay una fila `| X | ✅ |` en `docs/componentes.md`.
-
-#### 4. Todo cumple WCAG 2.2 nivel AA, con texto de 16 px como mínimo
-
-Todos los componentes y pantallas cumplen las pautas de accesibilidad WCAG 2.2 en el nivel AA. Además, para facilitar la lectura a las usuarias de faro-training, **ningún texto mide menos de 16 px**.
+Cada componente de `src/components/` tiene una historia en Storybook que enseña todas sus variantes, tamaños y estados, y una fila en `docs/componentes.md`.
 
 **Cómo se comprueba:**
-- el texto tiene un contraste de 4,5 a 1 como mínimo con su fondo, y los bordes y controles, de 3 a 1;
-- el foco del teclado es siempre visible;
-- las zonas que se pulsan miden 24 × 24 px como mínimo;
-- no aparecen `text-xs` ni `text-sm`, ni ningún tamaño de texto por debajo de 16 px (`text-base`).
+- **revisando el código:** para cada `src/components/X.tsx` existe `src/components/X.stories.tsx` y hay una fila `| X | ✅ |` en `docs/componentes.md`;
+- **en Storybook:** en la página del componente se ve al menos una vez cada valor de `variant`, cada valor de `size` y cada estado que acepte (por ejemplo `disabled`, `loading` o `error`).
 
-#### 5. Inglés para el código, español para todo lo demás
+#### 4. Accesibilidad WCAG 2.2 AA en contraste, foco, tamaño y nombres, con texto de 16 px como mínimo
 
-Los nombres de componentes, props, valores de props, tokens, variables y archivos de código van **en inglés**. Lo que lee una persona va **en español**: textos de la interfaz, documentación, comentarios, mensajes de commit y descripciones de PR.
+Faro sigue las pautas WCAG 2.2 de nivel AA. Este principio fija las comprobaciones que se exigen en cada componente y pantalla:
+
+- **Contraste:** cada pareja de color de texto y fondo cumple 4,5 a 1, y cada borde o control, 3 a 1.
+- **Foco:** todo lo que se puede usar con el teclado muestra un contorno visible al recibir el foco.
+- **Tamaño de pulsación:** todo lo que se pulsa mide 24 × 24 px como mínimo.
+- **Nombre accesible:** todo control tiene un nombre que leen los lectores de pantalla.
+- **Tamaño de texto:** ningún texto mide menos de 16 px.
 
 **Cómo se comprueba:**
-- en `src/` no hay nombres de código en español (como `Burbuja`, `icono` o `pensando`);
-- todos los textos visibles en la interfaz y los documentos de `docs/` están en español.
+- **revisando el código:**
+  - cada token de color de `src/index.css` indica en un comentario su contraste con el color con el que se combina, y ese contraste llega al mínimo;
+  - los elementos que se pulsan tienen un alto y un ancho de 24 px o más (`h-6` / `size-6` o mayores);
+  - cada campo tiene `label` y cada botón sin texto, `aria-label`;
+  - no aparecen `text-xs` ni `text-sm`, ni ningún tamaño de texto por debajo de 16 px (`text-base`).
+- **en Storybook:** al recorrer las historias con la tecla Tab, cada botón, campo o enlace muestra un contorno visible.
+
+#### 5. Inglés en el código, español en lo que se lee
+
+Todo nombre de código va **en inglés**: componentes, props, valores de props, tokens, tipos, variables, funciones y archivos de `src/`. Todo texto que lee una persona va **en español**: textos visibles de la interfaz, comentarios del código y documentos de `docs/`.
+
+**Cómo se comprueba:**
+- **revisando el código:** en `src/` no hay nombres de código en español (como `Burbuja`, `Variante`, `icono` o `pensando`); los comentarios y los documentos de `docs/` están en español;
+- **en Storybook:** todos los textos que se ven en las historias (botones, etiquetas, mensajes y descripciones) están en español. Los nombres de opciones del panel de controles, como `variant` o `size`, son código y van en inglés.
+
+#### Cómo se comprueba cada principio
+
+| Principio | Revisando el código | Mirándolo en Storybook |
+|---|---|---|
+| **1. Todo valor visual sale de un token** | ✅ Sin hex, `rgb()`, `oklch()` ni corchetes, y cada clase visual usa un nombre del `@theme` de `src/index.css` | — |
+| **2. Las pantallas solo usan componentes de Faro** | ✅ En `src/screens/`: un solo componente por archivo, nada con aspecto propio y solo clases de colocación | — |
+| **3. Todo componente está documentado** | ✅ Existe `X.stories.tsx` y la fila en `docs/componentes.md` | ✅ Aparecen todos los valores de `variant` y `size` y todos los estados |
+| **4. Accesibilidad AA y 16 px** | ✅ Contraste anotado en cada token, zonas de 24 px, `label` / `aria-label` y nada por debajo de `text-base` | ✅ Contorno visible al recorrer con Tab |
+| **5. Inglés en el código, español en lo que se lee** | ✅ Nombres de código en inglés, comentarios y `docs/` en español | ✅ Textos visibles de las historias en español |
 
 ## Consecuencias
 
@@ -101,11 +124,11 @@ Hoy `main` **no cumple** varios principios. Ponerse al día requiere trabajo:
 
 | Principio | Qué falta | Referencia en `docs/audit.md` |
 |---|---|---|
-| 1. Tokens | Crear tokens de grises, espaciado, radios, tipografía y foco, y sustituir todos los valores de Tailwind de los 4 componentes | Secciones 2 y 3 |
+| 1. Tokens | Crear tokens de grises, espaciado, radios, tipografía, sombras y foco, y sustituir todos los valores de Tailwind de los 4 componentes y de las pantallas | Secciones 2 y 3 |
 | 2. Solo componentes | Crear los componentes que faltaron en la pantalla del asistente: burbuja de mensaje, indicador de «escribiendo», estado vacío, cabecera y campo de chat | Sección 5.2 |
-| 3. Documentación | Se cumple hoy. Habrá que mantenerlo con cada componente nuevo | — |
-| 4. Accesibilidad y 16 px | Revisar los textos `text-sm` y `text-xs` de Input, Card, Badge y Button `sm`. Badge y Button `sm` tendrán que crecer o cambiar de diseño | Secciones 2 y 5.1 |
-| 5. Idioma | Los componentes ya cumplen. Las pantallas nuevas deberán usar nombres en inglés | Sección 5.3 |
+| 3. Documentación | Se cumple hoy en los 4 componentes. Habrá que mantenerlo con cada componente nuevo | — |
+| 4. Accesibilidad y 16 px | Sustituir los textos `text-sm` y `text-xs` de Input, Card, Badge y Button `sm`; Badge y Button `sm` tendrán que crecer o cambiar de diseño. Anotar el contraste en los tokens que aún no lo tienen | Secciones 2 y 5.1 |
+| 5. Idioma | Traducir al inglés los nombres internos de los 4 componentes (`Variante`, `Tamano`, `variantes`, `tamanos`, `IconoVisible`, `conTexto`…) y de la pantalla del asistente (`Burbuja`, `icono`, `pensando`…) | Secciones 4 y 5.3 |
 
 Además:
 
@@ -115,6 +138,6 @@ Además:
 
 ### Próximos pasos
 
-1. Revisar y aceptar este ADR (pasar el estado a **Aceptado**).
+1. ~~Revisar y aceptar este ADR~~. Hecho: aceptado el 30/11/2026.
 2. Enlazarlo desde `AGENTS.md` para que los agentes lo lean antes de cada tarea.
 3. Abrir una PR por principio para poner `main` al día, empezando por los tokens (principio 1).

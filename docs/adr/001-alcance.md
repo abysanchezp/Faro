@@ -7,7 +7,6 @@
 - **Autora:** Abigail Sánchez · Diseñadora de producto
 - **Propuesto:** 30/11/2026
 - **Aceptado:** 30/11/2026, después de reescribir los 5 principios para que todos se puedan comprobar revisando el código o en Storybook
-- **Modificado:** 30/11/2026. Por decisión de la autora, y como excepción a la regla de `AGENTS.md` de no cambiar un ADR sin escribir otro nuevo, se edita este ADR directamente: la fuente de los tokens pasa de ser el `@theme` de `src/index.css` a ser `tokens/tokens.json` (principios 1 y 4)
 
 ## Contexto
 

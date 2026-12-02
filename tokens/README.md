@@ -1,0 +1,154 @@
+# Cómo se construye un token en Faro
+
+Manual para crear cualquier token nuevo con la misma estructura. Los tokens de Faro viven en **`tokens/tokens.json`**, que es la única fuente de colores, fuentes, espaciados, radios y sombras ([ADR-001](../docs/adr/001-alcance.md), principio 1).
+
+Un **token** es un valor de diseño con nombre: en lugar de escribir `#d81b5f`, se usa un nombre como `color.background.primary.default`. Si el valor cambia, se cambia en un solo sitio.
+
+## 1. Los tres niveles
+
+Todo token pertenece a uno de estos tres niveles. Cada uno es un grupo de primer nivel en `tokens.json`.
+
+| Nivel | Grupo | Qué guarda | Su valor es… | Ejemplo |
+|---|---|---|---|---|
+| **Primitive** | `primitive` | Los valores en bruto, sin significado: la paleta, la escala de espaciado, las fuentes… | **Un valor real** (un color, una medida, una fuente) | `primitive.color.brand.600` = #D81B5F |
+| **Semantic** | `semantic` | El **para qué** se usa un valor en todo el design system: fondo de una acción principal, texto secundario, borde de error… | **Un alias a un token `primitive`** | `semantic.color.background.primary.default` → `{primitive.color.brand.600}` |
+| **Component** | `component` | Las decisiones de **un componente concreto**: el fondo del botón `solid`, el radio de Card… | **Un alias a un token `semantic`** | `component.button.color.background.solid.default` → `{semantic.color.background.primary.default}` |
+
+### La regla de los alias: cada nivel solo apunta al de abajo
+
+```
+component  ──alias──▶  semantic  ──alias──▶  primitive  ──▶  valor real
+```
+
+- **`primitive`** es el único nivel con valores reales. No contiene ningún alias.
+- **`semantic`** solo contiene alias a `primitive`. Nunca lleva valores reales ni apunta a `component`.
+- **`component`** solo contiene alias a `semantic`. **Nunca se salta un nivel** para apuntar a `primitive`, ni lleva valores reales.
+- Nunca se apunta hacia arriba ni dentro del mismo nivel. Si dos tokens semánticos deben tener el mismo valor, los dos apuntan al mismo primitivo.
+
+¿Por qué? Si un componente apuntara directamente a `primitive.color.brand.600`, cambiar el color de las acciones principales obligaría a revisar cada componente. Con la cadena completa basta con cambiar un alias en `semantic`.
+
+**Qué usa cada parte del código:**
+
+- **Los componentes** usan sus tokens de `component` o, si no los tienen, tokens de `semantic`.
+- **Las pantallas** usan los componentes y, para colocar, tokens de `semantic`.
+- **Nadie usa `primitive` directamente** fuera de `tokens.json`. Los primitivos son la materia prima de los otros niveles.
+
+## 2. Cómo se nombran los tokens de color
+
+Los tokens de color de los niveles `semantic` y `component` siguen esta fórmula:
+
+```
+[category].[element].[role].[modifier].[state]
+```
+
+| Parte | Qué dice | Obligatoria | Valores permitidos |
+|---|---|---|---|
+| **category** | El tipo de valor | Sí | `color` |
+| **element** | Qué parte se pinta | Sí | `background` (fondo), `text` (texto), `border` (borde), `icon` (icono), `focus` (contorno de foco) |
+| **role** | Para qué sirve | Sí | `primary` (acción principal), `neutral` (sin significado especial), `brand` (marca), `danger` (error o peligro), `success` (correcto), `warning` (aviso), `info` (información) |
+| **modifier** | Una variante del rol | No | `subtle` (más suave), `strong` (más intenso), `inverse` (para usar sobre un fondo oscuro o de color) |
+| **state** | Cómo está el elemento | No | `default` (en reposo), `hover` (ratón encima), `active` (pulsado), `disabled` (desactivado), `focus` (con el foco del teclado) |
+
+Ejemplos:
+
+| Token | Qué significa |
+|---|---|
+| `color.background.primary.default` | Fondo de una acción principal, en reposo |
+| `color.background.primary.hover` | Fondo de una acción principal, con el ratón encima |
+| `color.background.danger.subtle` | Fondo suave para un aviso de error |
+| `color.text.neutral.default` | Texto normal |
+| `color.text.neutral.subtle` | Texto secundario, como una ayuda o una hora |
+| `color.text.neutral.inverse` | Texto sobre un fondo de color, como el del botón principal |
+| `color.border.neutral.default` | Borde de un campo o de una tarjeta |
+| `color.border.danger.default` | Borde de un campo con error |
+| `color.focus.primary.default` | Contorno de foco del teclado |
+
+En el nivel `component`, la fórmula va detrás del nombre del componente, y el **role** puede ser la variante de ese componente:
+
+```
+component.[component].[category].[element].[role].[modifier].[state]
+```
+
+Por ejemplo, `component.button.color.background.solid.hover` es el fondo del botón `solid` con el ratón encima.
+
+### Reglas de los nombres
+
+- **Siempre en ese orden.** Las partes opcionales se omiten; nunca se cambian de sitio.
+- **En inglés, en minúsculas y con palabras completas** (`background`, no `bg`). Los nombres son código ([ADR-001](../docs/adr/001-alcance.md), principio 5).
+- **Por su uso, nunca por su aspecto:** `color.text.danger.default`, no `color.text.red`. El color concreto solo aparece en `primitive`.
+- **Un nombre no puede ser a la vez token y grupo.** En DTCG, un token no puede tener tokens dentro. Por eso, en cuanto un rol tiene estados o modificadores, su valor en reposo se llama `default`: `color.background.primary.default` y `color.background.primary.hover`, nunca `color.background.primary` a secas junto a `color.background.primary.hover`.
+- **Cada parte es un grupo en el JSON.** `color.background.primary.default` se escribe como grupos anidados: `color` → `background` → `primary` → `default`.
+
+Los primitivos no siguen esta fórmula, porque no tienen significado: se nombran por la paleta y el paso de la escala, como `primitive.color.gray.500` o `primitive.spacing.400`.
+
+## 3. El formato DTCG
+
+`tokens.json` sigue el formato **DTCG** (Design Tokens Community Group), el estándar del W3C para guardar tokens.
+
+### Cada token tiene `$value` y `$description`
+
+```json
+"default": {
+  "$value": "{primitive.color.brand.600}",
+  "$description": "Fondo de una acción principal en reposo. Contraste con color.text.neutral.inverse: 4,95 a 1."
+}
+```
+
+- **`$value`:** el valor real (en `primitive`) o un alias (en `semantic` y `component`).
+- **`$description`:** obligatoria en Faro, aunque DTCG no la exige. Dice para qué sirve el token en español. Si es un color que lleva texto encima, indica también su contraste con ese texto, como pide el [ADR-001](../docs/adr/001-alcance.md) (principio 4).
+
+### El `$type` va en el grupo
+
+El `$type` se declara **una vez en el grupo** y lo heredan todos los tokens de dentro. No se repite en cada token.
+
+```json
+"color": {
+  "$type": "color",
+  "background": {
+    "primary": {
+      "default": { "$value": "{primitive.color.brand.600}", "$description": "…" },
+      "hover": { "$value": "{primitive.color.brand.700}", "$description": "…" }
+    }
+  }
+}
+```
+
+Tipos que usa Faro:
+
+| `$type` | Para qué | Formato del valor real |
+|---|---|---|
+| `color` | Colores | `{ "colorSpace": "oklch", "components": [L, C, H], "alpha": 1, "hex": "#…" }`. El `hex` es la versión de respaldo |
+| `dimension` | Espaciados, radios, bordes, tamaños de texto, interlineados, sombras y breakpoints | `{ "value": 0.25, "unit": "rem" }` o `{ "value": 1, "unit": "px" }` |
+| `fontFamily` | Familias tipográficas | Una lista de fuentes por orden de preferencia: `["Nunito Variable", "Nunito", …]` |
+| `fontWeight` | Pesos de texto | Un número: `400`, `500`, `600` o `700` |
+
+### Los alias se escriben como `{ruta.del.token}`
+
+Un alias es la ruta completa del token al que apunta, desde el grupo de primer nivel, separada por puntos y entre llaves:
+
+```json
+"$value": "{primitive.color.brand.600}"
+```
+
+- **Siempre la ruta completa**, empezando por `primitive` o `semantic`.
+- **Siempre a un token**, nunca a un grupo: `{primitive.color.brand.600}`, no `{primitive.color.brand}`.
+- **El token y su alias deben ser del mismo `$type`:** un color solo apunta a otro color.
+
+### Nombres válidos en DTCG
+
+- No pueden empezar por `$`, que está reservado para `$value`, `$type`, `$description`…
+- No pueden contener `.`, `{` ni `}`, porque se usan en los alias.
+- Los pasos numéricos van como texto y con ceros delante cuando la escala los usa: `"050"`, no `"50"`, en `spacing` y `radius`.
+
+## 4. Cómo añadir un token nuevo
+
+1. **Busca si ya existe.** Si hay un token con el mismo uso, reutilízalo.
+2. **Elige el nivel:**
+   - ¿Es un valor nuevo de la paleta o de una escala? → `primitive`.
+   - ¿Es un uso general (texto secundario, borde de error)? → `semantic`.
+   - ¿Es una decisión de un solo componente? → `component`.
+3. **Ponle nombre:** con la fórmula si es un color, o con el paso de la escala si es un primitivo.
+4. **Escribe el `$value`:** un valor real en `primitive`, o un alias al nivel de abajo en los otros.
+5. **Escribe la `$description`** en español, con el contraste si es un color que lleva texto encima.
+6. **Comprueba el `$type`:** que el grupo donde lo pones lo tenga declarado y que coincida con el del token al que apunta.
+7. **Si un componente o pantalla necesita un token que no existe,** para y avisa ([ADR-001](../docs/adr/001-alcance.md), principio 2). No escribas el valor a mano.

@@ -2,7 +2,7 @@
 
 Manual para crear cualquier token nuevo con la misma estructura. Los tokens de Faro viven en **`tokens/tokens.json`**, que es la única fuente de colores, fuentes, espaciados, radios y sombras ([ADR-001](../docs/adr/001-alcance.md), principio 1).
 
-Un **token** es un valor de diseño con nombre: en lugar de escribir `#d81b5f`, se usa un nombre como `color.background.primary.default`. Si el valor cambia, se cambia en un solo sitio.
+Un **token** es un valor de diseño con nombre: en lugar de escribir `#d81b5f`, se usa un nombre como `color.background.brand.default`. Si el valor cambia, se cambia en un solo sitio.
 
 ## 1. Los tres niveles
 
@@ -11,8 +11,8 @@ Todo token pertenece a uno de estos tres niveles. Cada uno es un grupo de primer
 | Nivel | Grupo | Qué guarda | Su valor es… | Ejemplo |
 |---|---|---|---|---|
 | **Primitive** | `primitive` | Los valores en bruto, sin significado: la paleta, la escala de espaciado, las fuentes… | **Un valor real** (un color, una medida, una fuente) | `primitive.color.brand.600` = #D81B5F |
-| **Semantic** | `semantic` | El **para qué** se usa un valor en todo el design system: fondo de una acción principal, texto secundario, borde de error… | **Un alias a un token `primitive`** | `semantic.color.background.primary.default` → `{primitive.color.brand.600}` |
-| **Component** | `component` | Las decisiones de **un componente concreto**: el fondo del botón `solid`, el radio de Card… | **Un alias a un token `semantic`** | `component.button.color.background.solid.default` → `{semantic.color.background.primary.default}` |
+| **Semantic** | `semantic` | El **para qué** se usa un valor en todo el design system: fondo de una acción principal, texto secundario, borde de error… | **Un alias a un token `primitive`** | `semantic.color.background.brand.default` → `{primitive.color.brand.600}` |
+| **Component** | `component` | Las decisiones de **un componente concreto**: el fondo del botón `solid`, el radio de Card… | **Un alias a un token `semantic`** | `component.button.color.background.solid.default` → `{semantic.color.background.brand.default}` |
 
 ### La regla de los alias: cada nivel solo apunta al de abajo
 
@@ -44,24 +44,24 @@ Los tokens de color de los niveles `semantic` y `component` siguen esta fórmula
 | Parte | Qué dice | Obligatoria | Valores permitidos |
 |---|---|---|---|
 | **category** | El tipo de valor | Sí | `color` |
-| **element** | Qué parte se pinta | Sí | `background` (fondo), `text` (texto), `border` (borde), `icon` (icono), `focus` (contorno de foco) |
-| **role** | Para qué sirve | Sí | `primary` (acción principal), `neutral` (sin significado especial), `brand` (marca), `danger` (error o peligro), `success` (correcto), `warning` (aviso), `info` (información) |
-| **modifier** | Una variante del rol | No | `subtle` (más suave), `strong` (más intenso), `inverse` (para usar sobre un fondo oscuro o de color) |
-| **state** | Cómo está el elemento | No | `default` (en reposo), `hover` (ratón encima), `active` (pulsado), `disabled` (desactivado), `focus` (con el foco del teclado) |
+| **element** | Qué parte se pinta | Sí | `background` (fondo), `text` (texto), `icon` (icono), `border` (borde) |
+| **role** | Para qué sirve | Sí | `neutral` (sin significado especial), `brand` (marca y acciones principales), `info` (información), `success` (correcto), `warning` (aviso), `error` (error o acción peligrosa). En `border`, también `focus` (contorno de foco del teclado) |
+| **modifier** | Una variante del rol | No | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo oscuro o de color) |
+| **state** | Cómo está el elemento | No | `hover` (ratón encima), `pressed` (pulsado), `disabled` (desactivado) |
 
 Ejemplos:
 
 | Token | Qué significa |
 |---|---|
-| `color.background.primary.default` | Fondo de una acción principal, en reposo |
-| `color.background.primary.hover` | Fondo de una acción principal, con el ratón encima |
-| `color.background.danger.subtle` | Fondo suave para un aviso de error |
+| `color.background.brand.default` | Fondo de una acción principal, en reposo |
+| `color.background.brand.hover` | Fondo de una acción principal, con el ratón encima |
+| `color.background.error.subtle` | Fondo suave para un aviso de error |
 | `color.text.neutral.default` | Texto normal |
 | `color.text.neutral.subtle` | Texto secundario, como una ayuda o una hora |
-| `color.text.neutral.inverse` | Texto sobre un fondo de color, como el del botón principal |
-| `color.border.neutral.default` | Borde de un campo o de una tarjeta |
-| `color.border.danger.default` | Borde de un campo con error |
-| `color.focus.primary.default` | Contorno de foco del teclado |
+| `color.text.brand.inverted` | Texto sobre el fondo de marca, como el del botón principal |
+| `color.border.neutral.strong` | Borde de un campo de texto |
+| `color.border.error` | Borde de un campo con error |
+| `color.border.focus` | Contorno de foco del teclado |
 
 En el nivel `component`, la fórmula va detrás del nombre del componente, y el **role** puede ser la variante de ese componente:
 
@@ -75,9 +75,9 @@ Por ejemplo, `component.button.color.background.solid.hover` es el fondo del bot
 
 - **Siempre en ese orden.** Las partes opcionales se omiten; nunca se cambian de sitio.
 - **En inglés, en minúsculas y con palabras completas** (`background`, no `bg`). Los nombres son código ([ADR-001](../docs/adr/001-alcance.md), principio 5).
-- **Por su uso, nunca por su aspecto:** `color.text.danger.default`, no `color.text.red`. El color concreto solo aparece en `primitive`.
-- **Un nombre no puede ser a la vez token y grupo.** En DTCG, un token no puede tener tokens dentro. Por eso, en cuanto un rol tiene estados o modificadores, su valor en reposo se llama `default`: `color.background.primary.default` y `color.background.primary.hover`, nunca `color.background.primary` a secas junto a `color.background.primary.hover`.
-- **Cada parte es un grupo en el JSON.** `color.background.primary.default` se escribe como grupos anidados: `color` → `background` → `primary` → `default`.
+- **Por su uso, nunca por su aspecto:** `color.text.error.default`, no `color.text.red`. El color concreto solo aparece en `primitive`.
+- **Un nombre no puede ser a la vez token y grupo.** En DTCG, un token no puede tener tokens dentro. Por eso, en cuanto un rol tiene estados o modificadores, su valor en reposo se llama `default`: `color.background.brand.default` y `color.background.brand.hover`, nunca `color.background.brand` a secas junto a `color.background.brand.hover`. Si un rol no tiene nada debajo, se queda sin `default`: `color.border.error`.
+- **Cada parte es un grupo en el JSON.** `color.background.brand.default` se escribe como grupos anidados: `color` → `background` → `brand` → `default`.
 
 Los primitivos no siguen esta fórmula, porque no tienen significado: se nombran por la paleta y el paso de la escala, como `primitive.color.gray.500` o `primitive.spacing.400`.
 
@@ -90,7 +90,7 @@ Los primitivos no siguen esta fórmula, porque no tienen significado: se nombran
 ```json
 "default": {
   "$value": "{primitive.color.brand.600}",
-  "$description": "Fondo de una acción principal en reposo. Contraste con color.text.neutral.inverse: 4,95 a 1."
+  "$description": "Fondo de la marca y las acciones principales, con texto encima. Contraste con color.text.brand.inverted: 4,74 a 1."
 }
 ```
 
@@ -105,7 +105,7 @@ El `$type` se declara **una vez en el grupo** y lo heredan todos los tokens de d
 "color": {
   "$type": "color",
   "background": {
-    "primary": {
+    "brand": {
       "default": { "$value": "{primitive.color.brand.600}", "$description": "…" },
       "hover": { "$value": "{primitive.color.brand.700}", "$description": "…" }
     }
@@ -121,6 +121,7 @@ Tipos que usa Faro:
 | `dimension` | Espaciados, radios, bordes, tamaños de texto, interlineados, sombras y breakpoints | `{ "value": 0.25, "unit": "rem" }` o `{ "value": 1, "unit": "px" }` |
 | `fontFamily` | Familias tipográficas | Una lista de fuentes por orden de preferencia: `["Nunito Variable", "Nunito", …]` |
 | `fontWeight` | Pesos de texto | Un número: `400`, `500`, `600` o `700` |
+| `shadow` | Sombras de elevación (solo en `semantic`) | Un objeto con sus piezas: `{ "color", "offsetX", "offsetY", "blur", "spread" }`. Cada pieza es un alias a `primitive.shadow` |
 
 ### Los alias se escriben como `{ruta.del.token}`
 

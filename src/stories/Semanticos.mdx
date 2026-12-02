@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  BackgroundColors,
+  BorderColors,
+  BorderWidths,
+  Elevations,
+  IconColors,
+  RadiusScale,
+  SpaceScale,
+  TextColors,
+  TypeStyles,
+} from './Semantics'
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+La capa **semantic** de Faro: **para qué** se usa cada valor. Cada token es un alias a un primitivo. Debajo de cada muestra aparece su nombre y, tras la flecha (→), el primitivo al que apunta. La página lee `tokens/tokens.json`: si cambia el archivo, cambia la página.
+
+En los colores también aparece el **contraste** con el fondo sobre el que se usan. El mínimo es 4,5 a 1 para el texto y 3 a 1 para iconos y bordes de controles ([ADR-001](https://github.com/abysanchezp/Faro/blob/main/docs/adr/001-alcance.md), principio 4). Un ✓ indica que se cumple.
+
+## Fondos
+
+Cada fondo lleva encima el texto que le corresponde.
+
+<BackgroundColors />
+
+## Textos
+
+Cada texto sobre el fondo con el que se usa. Los textos de color (`brand`, `info`, `success`, `warning` y `error`) aparecen dos veces: sobre el fondo neutro y sobre el fondo suave de su rol.
+
+<TextColors />
+
+## Iconos
+
+<IconColors />
+
+## Bordes
+
+`border.neutral.default` es decorativo (separadores y tarjetas), así que no necesita contraste mínimo. `border.focus` se ve como el contorno de foco del teclado.
+
+<BorderColors />
+
+## Estilos de texto
+
+Cada estilo combina un tamaño, un interlineado y un peso. La franja azul marca la altura de las líneas.
+
+<TypeStyles />
+
+## Espaciado
+
+<SpaceScale />
+
+## Radios
+
+<RadiusScale />
+
+## Grosor de borde
+
+<BorderWidths />
+
+## Elevación
+
+Cada sombra se monta con piezas de `primitive.shadow`: desplazamiento, difuminado y color.
+
+<Elevations />

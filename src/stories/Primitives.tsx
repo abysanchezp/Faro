@@ -1,91 +1,24 @@
-import type { ReactNode } from 'react'
-import tokens from '../../tokens/tokens.json'
+import {
+  type DtcgColor,
+  type DtcgDimension,
+  colorLabel,
+  cssColor,
+  cssDimension,
+  entries,
+  primitive,
+  pxLabel,
+  sans,
+  subgroups,
+} from './tokenUtils'
+import { Name, Row, Value } from './TokenParts'
 
 // Piezas visuales de la página Fundamentos/Primitivos de Storybook.
 // Todo se lee de tokens/tokens.json: aquí no hay ningún valor copiado.
 
-interface DtcgDimension {
-  value: number
-  unit: 'px' | 'rem'
-}
-
-interface DtcgColor {
-  colorSpace: 'oklch' | 'srgb'
-  components: number[]
-  alpha: number
-  hex: string
-}
-
-interface Token<T> {
-  $value: T
-  $description?: string
-}
-
-type Group<T> = Record<string, Token<T> | string | undefined>
-
-const primitive = tokens.primitive
-
-// Las muestras de texto usan la familia sans de los tokens, no la letra de Storybook.
-const sans = primitive['font-family'].sans.$value.join(', ')
-
-/** Devuelve los tokens de un grupo (sin $type ni $description), en orden numérico si los nombres son números. */
-function entries<T>(group: object): [string, Token<T>][] {
-  const list = Object.entries(group as Group<T>).filter(
-    (entry): entry is [string, Token<T>] => !entry[0].startsWith('$'),
-  )
-  const isNumber = (name: string) => /^\d+$/.test(name)
-  return [
-    ...list.filter(([name]) => isNumber(name)).sort(([a], [b]) => Number(a) - Number(b)),
-    ...list.filter(([name]) => !isNumber(name)),
-  ]
-}
-
-function cssDimension({ value, unit }: DtcgDimension) {
-  return `${value}${unit}`
-}
-
-function pxLabel({ value, unit }: DtcgDimension) {
-  return unit === 'rem' ? `${value}rem · ${value * 16}px` : `${value}px`
-}
-
-function cssColor({ colorSpace, components, alpha }: DtcgColor) {
-  const [a, b, c] = components
-  return colorSpace === 'oklch' ? `oklch(${a} ${b} ${c} / ${alpha})` : `rgb(${a * 255} ${b * 255} ${c * 255} / ${alpha})`
-}
-
-function colorLabel(color: DtcgColor) {
-  if (color.colorSpace === 'oklch') {
-    const [l, c, h] = color.components
-    return `oklch(${l} ${c} ${h})`
-  }
-  return `${color.hex} · ${Math.round(color.alpha * 100)} %`
-}
-
-function Name({ children }: { children: ReactNode }) {
-  return <code className="text-sm font-semibold text-gray-900">{children}</code>
-}
-
-function Value({ children }: { children: ReactNode }) {
-  return <span className="text-xs text-gray-600">{children}</span>
-}
-
-function Row({ name, value, children }: { name: string; value: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center gap-4 border-b border-gray-100 py-2">
-      <div className="flex w-40 shrink-0 flex-col">
-        <Name>{name}</Name>
-        <Value>{value}</Value>
-      </div>
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
-  )
-}
-
 export function ColorPalettes() {
   return (
     <div className="flex flex-col gap-8">
-      {entries<never>(primitive.color).map(([paletteName]) => {
-        const palette = (primitive.color as unknown as Record<string, object>)[paletteName]
+      {subgroups(primitive.color).map(([paletteName, palette]) => {
         return (
           <section key={paletteName}>
             <h3 className="mb-2 text-base font-semibold">

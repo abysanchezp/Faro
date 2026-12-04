@@ -264,6 +264,23 @@ export function SpaceScale() {
   )
 }
 
+export function ControlSizes() {
+  return (
+    <DimensionRows
+      group={semantic.size.control}
+      prefix="size.control"
+      render={(value) => (
+        <div
+          className="flex w-40 items-center justify-center rounded-md border-2 border-blue-600 bg-blue-100 text-sm"
+          style={{ height: value, fontFamily: sans }}
+        >
+          {value}
+        </div>
+      )}
+    />
+  )
+}
+
 export function RadiusScale() {
   return (
     <div className="flex flex-wrap gap-6">
@@ -349,6 +366,9 @@ function ComponentSample({ path, type, value }: { path: string; type?: string; v
   }
   if (path.includes('border-width')) {
     return <div className="size-10 rounded-md border-solid border-gray-900 bg-gray-100" style={{ borderWidth: dimension }} />
+  }
+  if (path.startsWith('height')) {
+    return <div className="w-6 rounded-sm bg-blue-500" style={{ height: dimension }} />
   }
   if (path.includes('font-size')) {
     return <span style={{ fontFamily: sans, fontSize: dimension, lineHeight: 1 }}>Aa</span>

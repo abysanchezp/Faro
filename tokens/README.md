@@ -12,7 +12,7 @@ Todo token pertenece a uno de estos tres niveles. Cada uno es un grupo de primer
 |---|---|---|---|---|
 | **Primitive** | `primitive` | Los valores en bruto, sin significado: la paleta, la escala de espaciado, las fuentes… | **Un valor real** (un color, una medida, una fuente) | `primitive.color.brand.600` = #D81B5F |
 | **Semantic** | `semantic` | El **para qué** se usa un valor en todo el design system: fondo de una acción principal, texto secundario, borde de error… | **Un alias a un token `primitive`** | `semantic.color.background.brand.default` → `{primitive.color.brand.600}` |
-| **Component** | `component` | Las decisiones de **un componente concreto**: el fondo del botón `solid`, el radio de Card… | **Un alias a un token `semantic`** | `component.button.color.background.solid.default` → `{semantic.color.background.brand.default}` |
+| **Component** | `component` | Las decisiones de **un componente concreto**: el fondo del botón `solid`, el radio de Card… | **Un alias a un token `semantic`** | `component.button.background.brand.default` → `{semantic.color.background.brand.default}` |
 
 ### La regla de los alias: cada nivel solo apunta al de abajo
 
@@ -63,13 +63,32 @@ Ejemplos:
 | `color.border.error` | Borde de un campo con error |
 | `color.border.focus` | Contorno de foco del teclado |
 
-En el nivel `component`, la fórmula va detrás del nombre del componente, y el **role** puede ser la variante de ese componente:
+### En el nivel `component`
+
+Se sigue **el mismo orden que en `semantic`, con el componente delante**. En los colores se omite `color`, porque el elemento (`background`, `text`, `icon` o `border`) ya dice que es un color:
 
 ```
-component.[component].[category].[element].[role].[modifier].[state]
+component.[component].[element].[role].[modifier].[state]
 ```
 
-Por ejemplo, `component.button.color.background.solid.hover` es el fondo del botón `solid` con el ratón encima.
+Por ejemplo:
+
+| Token | Apunta a | Qué significa |
+|---|---|---|
+| `component.button.background.brand.default` | `{semantic.color.background.brand.default}` | Fondo del botón solid en reposo |
+| `component.button.background.brand.hover` | `{semantic.color.background.brand.hover}` | Fondo del botón solid con el ratón encima |
+| `component.button.icon.brand.inverted` | `{semantic.color.icon.brand.inverted}` | Icono del botón solid |
+
+El resto de valores del componente se nombran por la propiedad y, si cambian con el tamaño o con la parte del componente, por ese tamaño o esa parte:
+
+| Token | Apunta a | Qué significa |
+|---|---|---|
+| `component.button.radius` | `{semantic.radius.full}` | Esquinas del botón |
+| `component.button.padding-x.md` | `{semantic.space.lg}` | Relleno lateral del botón md |
+| `component.input.font-size.label` | `{semantic.font-size.label}` | Tamaño de la etiqueta del campo |
+| `component.card.elevation` | `{semantic.elevation.md}` | Sombra de la tarjeta elevated |
+
+Hay un token por cada parte del componente que tenga color, espaciado, borde, radio, tipografía o sombra, y por cada variante y estado que cambie algo. Su `$description` dice para qué sirve en el componente.
 
 ### Reglas de los nombres
 
@@ -100,6 +119,8 @@ Los primitivos no siguen esta fórmula, porque no tienen significado: se nombran
 ### El `$type` va en el grupo
 
 El `$type` se declara **una vez en el grupo** y lo heredan todos los tokens de dentro. No se repite en cada token.
+
+**Única excepción:** un token que está directamente dentro de un componente, sin un grupo propio, como `component.button.radius`. El grupo `button` mezcla colores, medidas y pesos, así que no puede tener un solo `$type`. Por eso ese token lleva el suyo.
 
 ```json
 "color": {

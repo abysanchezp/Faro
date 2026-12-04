@@ -226,7 +226,6 @@ function Tailwind() {
           <Badge color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
           <Badge color="red">Rojo</Badge>
           <Badge color="blue">Azul</Badge>
-          <Badge color="violet">Violeta</Badge>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Badge color="teal" variant="solid">Solid</Badge>

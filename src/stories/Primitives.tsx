@@ -18,6 +18,22 @@ import { Name, Row, Value } from './TokenParts'
 export function ColorPalettes() {
   return (
     <div className="flex flex-col gap-8">
+      {entries<DtcgColor>(primitive.color).map(([name, token]) => (
+        <section key={name}>
+          <h3 className="mb-2 text-base font-semibold">
+            <code>color.{name}</code>
+          </h3>
+          <div className="flex w-32 flex-col gap-1">
+            <div
+              className="h-14 rounded-md border border-black/10"
+              style={{ background: cssColor(token.$value) }}
+              title={colorLabel(token.$value)}
+            />
+            <Value>{token.$value.hex}</Value>
+            <Value>{colorLabel(token.$value)}</Value>
+          </div>
+        </section>
+      ))}
       {subgroups(primitive.color).map(([paletteName, palette]) => {
         return (
           <section key={paletteName}>

@@ -109,7 +109,7 @@ Los primitivos no siguen esta fórmula, porque no tienen significado: se nombran
 ```json
 "default": {
   "$value": "{primitive.color.brand.600}",
-  "$description": "Fondo de la marca y las acciones principales, con texto encima. Contraste con color.text.brand.inverted: 4,74 a 1."
+  "$description": "Fondo de la marca y las acciones principales, con texto encima. Contraste con color.text.brand.inverted: 4,95 a 1."
 }
 ```
 

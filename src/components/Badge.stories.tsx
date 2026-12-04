@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { controlIcono } from '../stories/iconos'
 import { Badge } from './Badge'
 
-const colores = ['gray', 'teal', 'green', 'amber', 'red', 'blue', 'violet'] as const
+const colores = ['gray', 'teal', 'green', 'amber', 'red', 'blue'] as const
 
 const meta = {
   title: 'Componentes/Badge',

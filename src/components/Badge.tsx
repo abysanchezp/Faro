@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react'
 
 // Colores provisionales de la paleta de Tailwind: todavía no son tokens de Faro.
 
-type Color = 'gray' | 'teal' | 'green' | 'amber' | 'red' | 'blue' | 'violet'
+type Color = 'gray' | 'teal' | 'green' | 'amber' | 'red' | 'blue'
 type Variante = 'soft' | 'solid' | 'outline'
 type Tamano = 'sm' | 'md'
 
@@ -49,11 +49,6 @@ const colores: Record<Color, Record<Variante, string>> = {
     soft: 'bg-blue-100 text-blue-900',
     solid: 'bg-blue-700 text-white',
     outline: 'border border-blue-600 text-blue-800',
-  },
-  violet: {
-    soft: 'bg-violet-100 text-violet-900',
-    solid: 'bg-violet-700 text-white',
-    outline: 'border border-violet-600 text-violet-800',
   },
 }
 

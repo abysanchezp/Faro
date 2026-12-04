@@ -41,6 +41,12 @@ function backgroundFor(role: string, modifier: string) {
   return 'background.neutral.default'
 }
 
+/** Fondo suave de un rol: background.{rol}.subtle, o .subtle.default si el suave tiene estados. */
+function subtleBackground(role: string) {
+  const subtle = (color.background as unknown as Record<string, Record<string, object>>)[role]?.subtle
+  return subtle && !('$value' in subtle) ? `background.${role}.subtle.default` : `background.${role}.subtle`
+}
+
 /** Texto que se usa sobre un fondo de un rol y modificador dados. */
 function textFor(role: string, modifier: string) {
   if (role === 'neutral') return modifier === 'inverted' ? 'text.neutral.inverted' : modifier === 'disabled' ? 'text.neutral.disabled' : 'text.neutral.default'
@@ -128,7 +134,7 @@ function ForegroundColors({ element, sample }: { element: 'text' | 'icon'; sampl
         const disabled = modifier === 'disabled'
         const min = disabled ? undefined : element === 'text' ? 4.5 : 3
         const backgrounds = [backgroundFor(role, modifier)]
-        if (modifier === 'default' && role !== 'neutral') backgrounds.push(`background.${role}.subtle`)
+        if (modifier === 'default' && role !== 'neutral') backgrounds.push(subtleBackground(role))
         return backgrounds.map((background) => (
           <Swatch
             key={`${path}-${background}`}

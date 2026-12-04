@@ -11,6 +11,7 @@ import {
   cssDimension,
   entries,
   flatten,
+  flattenTyped,
   pxLabel,
   resolve,
   sans,
@@ -316,6 +317,80 @@ export function Elevations() {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+/** Muestra visual de un token de componente, según su tipo y la propiedad que define. */
+function ComponentSample({ path, type, value }: { path: string; type?: string; value: unknown }) {
+  if (type === 'color') {
+    return <div className="size-10 rounded-md border border-black/10" style={{ background: cssColor(resolve<DtcgColor>(value)) }} />
+  }
+  if (type === 'shadow') {
+    const piece = resolve<DtcgShadow>(value)
+    const boxShadow = [piece.offsetX, piece.offsetY, piece.blur, piece.spread]
+      .map((part) => cssDimension(resolve<DtcgDimension>(part)))
+      .concat(cssColor(resolve<DtcgColor>(piece.color)))
+      .join(' ')
+    return <div className="h-10 w-16 rounded-md bg-white" style={{ boxShadow }} />
+  }
+  if (type === 'fontWeight') {
+    return <span style={{ fontFamily: sans, fontWeight: resolve<number>(value), fontSize: '1.25rem' }}>Aa</span>
+  }
+  const dimension = cssDimension(resolve<DtcgDimension>(value))
+  if (path.includes('radius')) {
+    return <div className="size-10 border-2 border-blue-600 bg-blue-100" style={{ borderRadius: dimension }} />
+  }
+  if (path.includes('border-width')) {
+    return <div className="size-10 rounded-md border-solid border-gray-900 bg-gray-100" style={{ borderWidth: dimension }} />
+  }
+  if (path.includes('font-size')) {
+    return <span style={{ fontFamily: sans, fontSize: dimension, lineHeight: 1 }}>Aa</span>
+  }
+  return <div className="h-4 rounded-sm bg-blue-500" style={{ width: dimension }} />
+}
+
+function valueLabel(type: string | undefined, value: unknown) {
+  if (type === 'color') return resolve<DtcgColor>(value).hex
+  if (type === 'fontWeight') return String(resolve<number>(value))
+  if (type === 'dimension') return pxLabel(resolve<DtcgDimension>(value))
+  return ''
+}
+
+export function ComponentTokens() {
+  return (
+    <div className="flex flex-col gap-10">
+      {Object.entries(tokens.component)
+        .filter(([name]) => !name.startsWith('$'))
+        .map(([componentName, group]) => {
+          const list = flattenTyped(group as object)
+          return (
+            <section key={componentName}>
+              <h3 className="mb-1 text-lg font-semibold">
+                <code>{componentName}</code> · {list.length} tokens
+              </h3>
+              <p className="mb-3 text-sm text-gray-600">{(group as { $description?: string }).$description}</p>
+              <div className="grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+                {list.map(([path, token, type]) => (
+                  <div key={path} className="flex items-center gap-4 border-b border-gray-100 py-2">
+                    <div className="flex w-16 shrink-0 justify-center">
+                      <ComponentSample path={path} type={type} value={token.$value} />
+                    </div>
+                    <div className="flex min-w-0 flex-col">
+                      <Name>
+                        {componentName}.{path}
+                      </Name>
+                      <Value>
+                        {String(token.$value).replace(/^\{semantic\./, '→ ').replace(/\}$/, '')} · {valueLabel(type, token.$value)}
+                      </Value>
+                      <Value>{token.$description}</Value>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        })}
     </div>
   )
 }

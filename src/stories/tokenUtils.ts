@@ -117,3 +117,16 @@ export function contrast(a: DtcgColor, b: DtcgColor) {
   const [light, dark] = [luminance(a.hex), luminance(b.hex)].sort((x, y) => y - x)
   return (light + 0.05) / (dark + 0.05)
 }
+
+/** Como flatten, pero también devuelve el $type de cada token, heredado del grupo más cercano. */
+export function flattenTyped(group: object, prefix = '', inherited?: string): [string, Token<unknown>, string | undefined][] {
+  const own = (group as { $type?: string }).$type ?? inherited
+  return Object.entries(group).flatMap(([name, value]) => {
+    if (name.startsWith('$') || typeof value !== 'object' || value === null) return []
+    const path = prefix ? `${prefix}.${name}` : name
+    const type = (value as { $type?: string }).$type ?? own
+    return '$value' in value
+      ? [[path, value as Token<unknown>, type] as [string, Token<unknown>, string | undefined]]
+      : flattenTyped(value, path, own)
+  })
+}

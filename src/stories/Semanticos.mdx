@@ -17,7 +17,7 @@ import {
 
 # Semánticos
 
-La capa **semantic** de Faro: **para qué** se usa cada valor. Cada token es un alias a un primitivo. Debajo de cada muestra aparece su nombre y, tras la flecha (→), el primitivo al que apunta. La página lee `tokens/tokens.json`: si cambia el archivo, cambia la página.
+La capa **semantic** de Faro: **para qué** se usa cada valor. Cada token es un alias a un primitivo. Debajo de cada muestra aparece su nombre, el primitivo al que apunta (tras la flecha →) y la **clase de Tailwind** que hay que usar en el código (la tabla completa está en `docs/tokens.md`). La página lee `tokens/tokens.json`: si cambia el archivo, cambia la página.
 
 En los colores también aparece el **contraste** con el fondo sobre el que se usan. El mínimo es 4,5 a 1 para el texto y 3 a 1 para iconos y bordes de controles ([ADR-001](https://github.com/abysanchezp/Faro/blob/main/docs/adr/001-alcance.md), principio 4). Un ✓ indica que se cumple.
 
@@ -75,8 +75,8 @@ Cada sombra se monta con piezas de `primitive.shadow`: desplazamiento, difuminad
 
 ## Tokens de componente
 
-La capa **component**: las decisiones de cada componente de `src/components/`. Cada token es un alias a un semántico. Debajo de cada nombre aparece, tras la flecha (→), el semántico al que apunta, su valor final y para qué sirve en el componente.
+La capa **component**: las decisiones de cada componente de `src/components/`. Cada token es un alias a un semántico. Debajo de cada nombre aparece, tras la flecha (→), el semántico al que apunta, su valor final, su clase de Tailwind y para qué sirve en el componente.
 
-Los componentes **todavía no usan estos tokens**: se conectarán más adelante.
+Los componentes de `src/components/` usan estas clases.
 
 <ComponentTokens />

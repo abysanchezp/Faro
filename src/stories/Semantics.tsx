@@ -17,7 +17,7 @@ import {
   sans,
   tokens,
 } from './tokenUtils'
-import { Name, Row, Value } from './TokenParts'
+import { Name, Row, TwClass, Value } from './TokenParts'
 
 // Piezas visuales de la página Fundamentos/Semánticos de Storybook.
 // Cada muestra lee su token de tokens/tokens.json y sigue su alias hasta el primitivo.
@@ -89,6 +89,7 @@ function Swatch({
       </div>
       <Name>color.{path}</Name>
       <Value>{target(token.$value)}</Value>
+      <TwClass path={`semantic.color.${path}`} />
       <span className="flex flex-wrap items-center gap-1 text-xs text-gray-600">
         sobre {background}:
         {min ? <Ratio value={contrast(bg, fg)} min={min} /> : <span>sin mínimo</span>}
@@ -184,6 +185,7 @@ export function BorderColors() {
             </div>
             <Name>color.border.{path}</Name>
             <Value>{target(token.$value)}</Value>
+            <TwClass path={`semantic.color.border.${path}`} />
             <span className="flex flex-wrap items-center gap-1 text-xs text-gray-600">
               sobre background.neutral.default:
               {minimum ? <Ratio value={contrast(bg, colorOf(`border.${path}`))} min={minimum} /> : <span>decorativo, sin mínimo</span>}
@@ -210,6 +212,7 @@ export function TypeStyles() {
           <div key={style} className="flex flex-col gap-3 border-b border-gray-100 py-4 md:flex-row md:items-start md:gap-6">
             <div className="flex w-72 shrink-0 flex-col gap-0.5">
               <Name>{style}</Name>
+              <TwClass path={`semantic.font-size.${style}`} />
               <Value>
                 font-size.{style} {target(size.$value)} · {fontSize.value * 16}px
               </Value>
@@ -245,7 +248,12 @@ function DimensionRows({ group, prefix, render }: { group: object; prefix: strin
       {entries<string>(group).map(([name, token]) => {
         const value = resolve<DtcgDimension>(token.$value)
         return (
-          <Row key={name} name={`${prefix}.${name}`} value={`${target(token.$value)} · ${pxLabel(value)}`}>
+          <Row
+            key={name}
+            name={`${prefix}.${name}`}
+            value={`${target(token.$value)} · ${pxLabel(value)}`}
+            path={`semantic.${prefix}.${name}`}
+          >
             {render(cssDimension(value))}
           </Row>
         )
@@ -291,6 +299,7 @@ export function RadiusScale() {
             <div className="size-20 border-2 border-blue-600 bg-blue-100" style={{ borderRadius: cssDimension(value) }} />
             <Name>radius.{name}</Name>
             <Value>{target(token.$value)}</Value>
+            <TwClass path={`semantic.radius.${name}`} />
             <Value>{pxLabel(value)}</Value>
           </div>
         )
@@ -312,6 +321,7 @@ export function BorderWidths() {
             />
             <Name>border-width.{name}</Name>
             <Value>{target(token.$value)}</Value>
+            <TwClass path={`semantic.border-width.${name}`} />
             <Value>{pxLabel(value)}</Value>
           </div>
         )
@@ -333,6 +343,7 @@ export function Elevations() {
           <div key={name} className="flex w-56 flex-col gap-3">
             <div className="h-28 rounded-xl bg-white" style={{ boxShadow }} />
             <Name>elevation.{name}</Name>
+            <TwClass path={`semantic.elevation.${name}`} />
             <Value>offsetY {target(piece.offsetY)}</Value>
             <Value>blur {target(piece.blur)}</Value>
             <Value>color {target(piece.color)}</Value>
@@ -409,6 +420,7 @@ export function ComponentTokens() {
                       <Value>
                         {String(token.$value).replace(/^\{semantic\./, '→ ').replace(/\}$/, '')} · {valueLabel(type, token.$value)}
                       </Value>
+                      <TwClass path={`component.${componentName}.${path}`} />
                       <Value>{token.$description}</Value>
                     </div>
                   </div>

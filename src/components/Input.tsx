@@ -1,7 +1,10 @@
 import { IconAlertCircle, type TablerIcon } from '@tabler/icons-react'
 import { useId, type InputHTMLAttributes } from 'react'
 
-// Colores provisionales de la paleta de Tailwind: todavía no son tokens de Faro.
+// Los colores, medidas, radios y textos salen de los tokens de componente de
+// tokens/tokens.json (component.input). La tabla de clases está en docs/tokens.md.
+// Excepción: el relleno izquierdo cuando hay icono (pl-8, pl-10 y pl-11) y la
+// separación entre el icono de error y su mensaje (gap-1) todavía no tienen token.
 
 type Tamano = 'sm' | 'md' | 'lg'
 
@@ -18,10 +21,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   size?: Tamano
 }
 
-const tamanos: Record<Tamano, { campo: string; conIcono: string; icono: number }> = {
-  sm: { campo: 'h-8 px-2.5 text-sm', conIcono: 'pl-8', icono: 16 },
-  md: { campo: 'h-10 px-3 text-base', conIcono: 'pl-10', icono: 18 },
-  lg: { campo: 'h-12 px-4 text-lg', conIcono: 'pl-11', icono: 20 },
+// El icono se coloca a la misma distancia del borde que el texto (padding-x).
+const tamanos: Record<Tamano, { campo: string; conIcono: string; posicionIcono: string; icono: number }> = {
+  sm: { campo: 'h-input-height-sm px-input-padding-x-sm', conIcono: 'pl-8', posicionIcono: 'left-input-padding-x-sm', icono: 16 },
+  md: { campo: 'h-input-height-md px-input-padding-x-md', conIcono: 'pl-10', posicionIcono: 'left-input-padding-x-md', icono: 18 },
+  lg: { campo: 'h-input-height-lg px-input-padding-x-lg', conIcono: 'pl-11', posicionIcono: 'left-input-padding-x-lg', icono: 20 },
 }
 
 export function Input({
@@ -38,11 +42,11 @@ export function Input({
   const idCampo = id ?? idAutomatico
   const idMensaje = `${idCampo}-mensaje`
   const mensaje = error ?? hint
-  const { campo, conIcono, icono } = tamanos[size]
+  const { campo, conIcono, posicionIcono, icono } = tamanos[size]
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={idCampo} className="text-sm font-medium text-gray-900">
+    <div className={`flex flex-col gap-input-gap ${className}`}>
+      <label htmlFor={idCampo} className="text-input-label text-input-text-neutral">
         {label}
       </label>
 
@@ -52,7 +56,7 @@ export function Input({
             size={icono}
             stroke={1.75}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-500"
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral ${posicionIcono}`}
           />
         )}
         <input
@@ -60,12 +64,12 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={mensaje ? idMensaje : undefined}
           className={[
-            'w-full rounded-lg border bg-white text-gray-900 placeholder:text-gray-400 transition-colors',
-            'focus:outline-2 focus:outline-offset-0',
-            'disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500',
+            'w-full rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral text-input-value text-input-text-neutral placeholder:text-input-text-neutral-subtle transition-colors',
+            'focus:outline-solid focus:outline-width-input-border-width-focus focus:outline-offset-0',
+            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             error
-              ? 'border-red-600 focus:outline-red-600'
-              : 'border-gray-300 hover:border-gray-400 focus:border-teal-600 focus:outline-teal-600',
+              ? 'border-input-border-error focus:outline-input-border-error'
+              : 'border-input-border-neutral enabled:hover:border-input-border-neutral-hover focus:border-input-border-focus focus:outline-input-border-focus',
             campo,
             Icono ? conIcono : '',
           ].join(' ')}
@@ -76,9 +80,9 @@ export function Input({
       {mensaje && (
         <p
           id={idMensaje}
-          className={`flex items-center gap-1 text-sm ${error ? 'text-red-700' : 'text-gray-600'}`}
+          className={`flex items-center gap-1 text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
         >
-          {error && <IconAlertCircle size={16} stroke={2} aria-hidden="true" className="shrink-0" />}
+          {error && <IconAlertCircle size={16} stroke={2} aria-hidden="true" className="shrink-0 text-input-icon-error" />}
           {mensaje}
         </p>
       )}

@@ -1,3 +1,4 @@
+import tokensTable from '../../docs/tokens.md?raw'
 import tokens from '../../tokens/tokens.json'
 
 // Funciones compartidas por las páginas de tokens de Storybook
@@ -129,4 +130,16 @@ export function flattenTyped(group: object, prefix = '', inherited?: string): [s
       ? [[path, value as Token<unknown>, type] as [string, Token<unknown>, string | undefined]]
       : flattenTyped(value, path, own)
   })
+}
+
+// Clase de Tailwind de cada token, leída de docs/tokens.md (lo genera npm run tokens).
+// Así la página usa exactamente los mismos nombres que el generador, sin repetir sus reglas.
+
+const classes = new Map(
+  [...tokensTable.matchAll(/^\| `([^`]+)` \| `([^`]+)` \|/gm)].map((match) => [match[1], match[2]] as const),
+)
+
+/** Clase de Tailwind de un token, por ejemplo 'semantic.color.background.brand.default' → 'bg-background-brand'. */
+export function tailwindClass(path: string) {
+  return classes.get(path)
 }

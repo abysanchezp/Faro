@@ -1,8 +1,8 @@
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
 import type { ButtonHTMLAttributes } from 'react'
 
-// Los colores de solid y danger son tokens de Faro definidos en src/index.css
-// (primary y danger). El resto siguen siendo provisionales de la paleta de Tailwind.
+// Todos los colores, medidas, radios y textos salen de los tokens de componente
+// de tokens/tokens.json (component.button). La tabla de clases está en docs/tokens.md.
 
 type Variante = 'solid' | 'soft' | 'outline' | 'ghost' | 'danger'
 type Tamano = 'sm' | 'md' | 'lg'
@@ -41,18 +41,39 @@ interface SoloIcono {
 
 export type ButtonProps = PropsComunes & (ConTexto | SoloIcono)
 
-const variantes: Record<Variante, string> = {
-  solid: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
-  soft: 'bg-teal-50 text-teal-800 hover:bg-teal-100 active:bg-teal-200',
-  outline: 'border border-teal-700 text-teal-800 hover:bg-teal-50 active:bg-teal-100',
-  ghost: 'text-teal-800 hover:bg-teal-50 active:bg-teal-100',
-  danger: 'bg-danger text-white hover:bg-danger-hover active:bg-danger-active',
+// Los cambios con el ratón (hover) y al pulsar (active) solo se aplican si el botón está activo.
+const variantes: Record<Variante, { boton: string; icono: string }> = {
+  solid: {
+    boton:
+      'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled',
+    icono: 'text-button-icon-brand-inverted',
+  },
+  soft: {
+    boton:
+      'bg-button-background-brand-subtle text-button-text-brand enabled:hover:bg-button-background-brand-subtle-hover enabled:active:bg-button-background-brand-subtle-pressed disabled:bg-button-background-neutral-disabled',
+    icono: 'text-button-icon-brand',
+  },
+  outline: {
+    boton:
+      'border-solid border-width-button-border-width border-button-border-brand text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed disabled:border-button-border-neutral-disabled',
+    icono: 'text-button-icon-brand',
+  },
+  ghost: {
+    boton:
+      'text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
+    icono: 'text-button-icon-brand',
+  },
+  danger: {
+    boton:
+      'bg-button-background-error text-button-text-error-inverted enabled:hover:bg-button-background-error-hover enabled:active:bg-button-background-error-pressed disabled:bg-button-background-neutral-disabled',
+    icono: 'text-button-icon-error-inverted',
+  },
 }
 
 const tamanos: Record<Tamano, { conTexto: string; soloIcono: string; icono: number }> = {
-  sm: { conTexto: 'h-8 gap-1.5 px-3.5 text-sm', soloIcono: 'size-8', icono: 16 },
-  md: { conTexto: 'h-10 gap-2 px-5 text-base', soloIcono: 'size-10', icono: 18 },
-  lg: { conTexto: 'h-12 gap-2 px-6 text-lg', soloIcono: 'size-12', icono: 20 },
+  sm: { conTexto: 'h-button-height-sm gap-button-gap-sm px-button-padding-x-sm', soloIcono: 'size-button-height-sm', icono: 16 },
+  md: { conTexto: 'h-button-height-md gap-button-gap-md px-button-padding-x-md', soloIcono: 'size-button-height-md', icono: 18 },
+  lg: { conTexto: 'h-button-height-lg gap-button-gap-lg px-button-padding-x-lg', soloIcono: 'size-button-height-lg', icono: 20 },
 }
 
 export function Button({
@@ -77,7 +98,11 @@ export function Button({
       size={icono}
       stroke={2}
       aria-hidden="true"
-      className={loading ? 'animate-spin' : undefined}
+      className={[
+        variantes[variant].icono,
+        'group-disabled:text-button-icon-neutral-disabled',
+        loading ? 'animate-spin' : '',
+      ].join(' ')}
     />
   )
 
@@ -88,10 +113,10 @@ export function Button({
       aria-busy={loading || undefined}
       title={iconOnly ? resto['aria-label'] : undefined}
       className={[
-        'inline-flex shrink-0 items-center justify-center rounded-full font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        variantes[variant],
+        'group inline-flex shrink-0 items-center justify-center rounded-button-radius text-button transition-colors',
+        'focus-visible:outline-solid focus-visible:outline-width-button-border-width-focus focus-visible:outline-offset-2 focus-visible:outline-button-border-focus',
+        'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled',
+        variantes[variant].boton,
         iconOnly ? soloIcono : conTexto,
         fullWidth && !iconOnly ? 'w-full' : '',
         className,

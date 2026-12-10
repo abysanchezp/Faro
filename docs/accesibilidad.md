@@ -286,6 +286,8 @@ En Faro, la altura de Button e Input sale de los tokens `size.control` (32, 40 y
 - [ ] Las acciones principales en el móvil usan `md` o `lg`.
 - [ ] Entre dos elementos que se pulsan hay separación (los tokens `space` o los `gap` de cada componente).
 - [ ] Nada que no sea un control (un icono suelto, una `Badge`, un texto) responde al toque: si hace falta pulsarlo, se usa un `Button`.
+- [ ] El panel **Accessibility** de Storybook no marca la regla `target-size`. axe la trae desactivada; en Faro está activada en `.storybook/preview.ts`.
+- [ ] La historia **Teclado** del componente pasa: además del foco, mide cada elemento al que llega con Tab y falla si mide menos de 24 × 24 px.
 
 ---
 

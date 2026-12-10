@@ -215,8 +215,8 @@
   --semantic-color-border-neutral-hover: var(--primitive-color-gray-700);
   --semantic-color-border-brand: var(--primitive-color-brand-600);
   --semantic-color-border-info: var(--primitive-color-blue-600);
-  --semantic-color-border-success: var(--primitive-color-green-600);
-  --semantic-color-border-warning: var(--primitive-color-orange-600);
+  --semantic-color-border-success: var(--primitive-color-green-700);
+  --semantic-color-border-warning: var(--primitive-color-orange-700);
   --semantic-color-border-error: var(--primitive-color-red-700);
   --semantic-color-border-focus-default: var(--primitive-color-brand-600);
   --semantic-color-border-focus-inverted: var(--primitive-color-white);

@@ -112,6 +112,8 @@ Un `<div>` que solo responde al clic, un orden de Tab forzado y el foco escondid
 - [ ] Al usar el teclado se ve el **anillo doble** (de color por dentro, blanco por fuera) en todos los elementos, puesto con `focus-ring` o `focus-ring-<componente>`.
 - [ ] Nunca se quita el anillo (`outline-none`) sin poner otro igual de visible.
 - [ ] Ningún elemento con el foco queda tapado por otro (una cabecera fija o un aviso, por ejemplo).
+- [ ] Un botón que está cargando **no pierde el foco**: se bloquea con `aria-disabled`, no con `disabled` (el componente `Button` ya lo hace con `loading`).
+- [ ] El componente tiene en Storybook una historia **Teclado** que recorre sus partes con Tab y comprueba que el foco se ve. Se ejecuta sola al abrir la historia, y el resultado aparece en el panel **Interactions**.
 
 ---
 

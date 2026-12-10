@@ -8,7 +8,10 @@ type Color = 'gray' | 'teal' | 'green' | 'amber' | 'red' | 'blue'
 type Variante = 'soft' | 'solid' | 'outline'
 type Tamano = 'sm' | 'md'
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+// Badge no es un control: no acepta onClick ni tabIndex, para que nadie la haga clicable
+// sin que se pueda usar con el teclado (reglas 2 y 5 de docs/accesibilidad.md).
+// Si algo tiene que pulsarse, es un Button.
+export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onClick' | 'tabIndex'> {
   /** Color de la etiqueta. Por defecto, 'gray'. */
   color?: Color
   /** Aspecto de la etiqueta. Por defecto, 'soft'. */

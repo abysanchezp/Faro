@@ -1,5 +1,8 @@
 import { IconMail, IconScale } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent } from 'storybook/test'
+import { tabOut, tabTo } from '../stories/keyboard'
+import { Button } from './Button'
 import { controlIcono } from '../stories/iconos'
 import { Input } from './Input'
 
@@ -46,4 +49,31 @@ export const Estados: Story = {
       <Input {...args} label="Desactivado" disabled defaultValue="No se puede editar" />
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado (regla 2 de docs/accesibilidad.md): Tab recorre los campos en orden
+ * y cada uno muestra el anillo doble; se puede escribir; el campo desactivado se salta.
+ */
+export const Teclado: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <Input {...args} label="Nombre" />
+      <Input {...args} label="Correo" type="email" icon={IconMail} placeholder="nombre@correo.com" />
+      <Input {...args} label="Desactivado" disabled defaultValue="No se puede editar" />
+      <Button>Enviar</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const nombre = canvas.getByLabelText('Nombre')
+    const correo = canvas.getByLabelText('Correo')
+
+    await tabTo(nombre)
+    await userEvent.keyboard('Ana')
+    await expect(nombre).toHaveValue('Ana')
+    await tabTo(correo)
+    // El campo desactivado se salta y el foco pasa al botón.
+    await tabTo(canvas.getByRole('button', { name: 'Enviar' }))
+    await tabOut()
+  },
 }

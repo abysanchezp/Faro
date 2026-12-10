@@ -1,5 +1,6 @@
 import { IconApple, IconBarbell, IconDroplet, IconPlayerPlay } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { tabOut, tabTo } from '../stories/keyboard'
 import { controlIcono } from '../stories/iconos'
 import { Badge } from './Badge'
 import { Button } from './Button'
@@ -63,5 +64,27 @@ export const SoloContenido: Story = {
     title: undefined,
     description: undefined,
     children: <p className="text-sm">Una tarjeta sin cabecera ni pie.</p>,
+  },
+}
+
+/**
+ * Prueba de teclado (regla 2 de docs/accesibilidad.md): la tarjeta no recibe el foco,
+ * pero lo que lleva dentro sí, en orden y con el anillo doble.
+ */
+export const Teclado: Story = {
+  decorators: estrecho,
+  args: {
+    icon: IconBarbell,
+    footer: (
+      <>
+        <Button size="sm" icon={IconPlayerPlay}>Empezar</Button>
+        <Button size="sm" variant="ghost">Más tarde</Button>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    await tabTo(canvas.getByRole('button', { name: 'Empezar' }))
+    await tabTo(canvas.getByRole('button', { name: 'Más tarde' }))
+    await tabOut()
   },
 }

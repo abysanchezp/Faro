@@ -74,23 +74,25 @@ Cada componente de `src/components/` tiene una historia en Storybook que enseña
 - **revisando el código:** para cada `src/components/X.tsx` existe `src/components/X.stories.tsx` y hay una fila `| X | ✅ |` en `docs/componentes.md`;
 - **en Storybook:** en la página del componente se ve al menos una vez cada valor de `variant`, cada valor de `size` y cada estado que acepte (por ejemplo `disabled`, `loading` o `error`).
 
-#### 4. Accesibilidad WCAG 2.2 AA en contraste, foco, tamaño y nombres, con texto de 16 px como mínimo
+#### 4. Accesibilidad: las cinco reglas de `docs/accesibilidad.md`, con texto de 16 px como mínimo
 
-Faro sigue las pautas WCAG 2.2 de nivel AA. Este principio fija las comprobaciones que se exigen en cada componente y pantalla:
+Faro sigue las pautas WCAG 2.2 de nivel AA en **cinco reglas**, explicadas con ejemplos y checklist en [`docs/accesibilidad.md`](../accesibilidad.md). Además, para facilitar la lectura a las usuarias de faro-training, **ningún texto mide menos de 16 px**.
 
-- **Contraste:** cada pareja de color de texto y fondo cumple 4,5 a 1, y cada borde o control, 3 a 1.
-- **Foco:** todo lo que se puede usar con el teclado muestra un contorno visible al recibir el foco.
-- **Tamaño de pulsación:** todo lo que se pulsa mide 24 × 24 px como mínimo.
-- **Nombre accesible:** todo control tiene un nombre que leen los lectores de pantalla.
-- **Tamaño de texto:** ningún texto mide menos de 16 px.
+1. **Contraste:** el texto cumple 4,5 a 1 con su fondo, y los iconos con significado, los bordes de los campos y el anillo de foco, 3 a 1.
+2. **Navegación por teclado:** todo lo que se usa con el ratón se usa con Tab, Enter, Espacio o Esc, en un orden lógico, y el foco se ve siempre con un **anillo doble**: uno de color por dentro y otro blanco por fuera.
+3. **Nombre accesible:** cada componente interactivo tiene un nombre que lee el lector de pantalla (su texto, su `label` o un `aria-label`).
+4. **Lectura con lector de pantalla:** los encabezados van en orden (`h1`, `h2`, `h3`), los iconos e imágenes con significado tienen texto alternativo y los decorativos se ocultan.
+5. **Zona táctil mínima:** todo lo que se pulsa mide 24 × 24 px como mínimo.
 
 **Cómo se comprueba:**
 - **revisando el código:**
   - cada token de color de `tokens/tokens.json` que se usa con texto encima indica en su `$description` su contraste con ese texto, y ese contraste llega al mínimo;
-  - los elementos que se pulsan tienen un alto y un ancho de 24 px o más (`h-6` / `size-6` o mayores);
+  - todo lo que se pulsa es un `<button>`, un `<a href>` o un campo, no hay `tabIndex` mayor que 0, y el foco se marca con `focus-ring` o `focus-ring-<componente>` (nunca con `outline-none` a secas);
   - cada campo tiene `label` y cada botón sin texto, `aria-label`;
+  - cada pantalla tiene un solo `<h1>` y sus encabezados no se saltan niveles; los iconos decorativos llevan `aria-hidden="true"`, las imágenes decorativas `alt=""` y las que tienen significado, un `alt` que lo explica;
+  - los botones y campos toman su altura de `size.control` (32, 40 o 48 px) y nada más pequeño de 24 × 24 px responde al toque;
   - no aparecen `text-xs` ni `text-sm`, ni ningún tamaño de texto por debajo de 16 px (`text-base`).
-- **en Storybook:** al recorrer las historias con la tecla Tab, cada botón, campo o enlace muestra un contorno visible.
+- **en Storybook:** al recorrer las historias con la tecla Tab, cada botón, campo o enlace muestra el anillo doble, en el orden en que se lee.
 
 #### 5. Inglés en el código, español en lo que se lee
 
@@ -107,7 +109,7 @@ Todo nombre de código va **en inglés**: componentes, props, valores de props, 
 | **1. Todo valor visual sale de un token** | ✅ Sin hex, `rgb()`, `oklch()` ni corchetes, cada clase visual usa el nombre de un token de `tokens/tokens.json` y el `@theme` de `src/index.css` no tiene nada escrito a mano | — |
 | **2. Las pantallas solo usan componentes de Faro** | ✅ En `src/screens/`: un solo componente por archivo, nada con aspecto propio y solo clases de colocación | — |
 | **3. Todo componente está documentado** | ✅ Existe `X.stories.tsx` y la fila en `docs/componentes.md` | ✅ Aparecen todos los valores de `variant` y `size` y todos los estados |
-| **4. Accesibilidad AA y 16 px** | ✅ Contraste anotado en cada token, zonas de 24 px, `label` / `aria-label` y nada por debajo de `text-base` | ✅ Contorno visible al recorrer con Tab |
+| **4. Las cinco reglas de accesibilidad y 16 px** | ✅ Contraste anotado en cada token, elementos nativos y `focus-ring`, `label` / `aria-label`, encabezados en orden y textos alternativos, alturas de `size.control` y nada por debajo de `text-base` | ✅ Anillo doble visible y en orden al recorrer con Tab |
 | **5. Inglés en el código, español en lo que se lee** | ✅ Nombres de código en inglés, comentarios y `docs/` en español | ✅ Textos visibles de las historias en español |
 
 ## Consecuencias
@@ -128,7 +130,7 @@ Hoy `main` **no cumple** varios principios. Ponerse al día requiere trabajo:
 | 1. Tokens | `tokens/tokens.json` solo tiene la capa primitive. Falta: añadir la capa semántica (`primary`, `danger`, textos, fondos, bordes, foco…); crear el generador que convierta `tokens.json` en el `@theme` de `src/index.css`, donde hoy `brand`, `primary`, `danger` y `font-sans` están escritos a mano; y sustituir todos los valores de Tailwind de los 4 componentes y de las pantallas | Secciones 2 y 3 |
 | 2. Solo componentes | Crear los componentes que faltaron en la pantalla del asistente: burbuja de mensaje, indicador de «escribiendo», estado vacío, cabecera y campo de chat | Sección 5.2 |
 | 3. Documentación | Se cumple hoy en los 4 componentes. Habrá que mantenerlo con cada componente nuevo | — |
-| 4. Accesibilidad y 16 px | Sustituir los textos `text-sm` y `text-xs` de Input, Card, Badge y Button `sm`; Badge y Button `sm` tendrán que crecer o cambiar de diseño. Anotar el contraste en la `$description` de los tokens de `tokens/tokens.json` que llevan texto encima | Secciones 2 y 5.1 |
+| 4. Accesibilidad y 16 px | Los 4 componentes ya cumplen: texto de 16 px, contraste anotado en los tokens, anillo de foco doble y alturas de `size.control`. Falta revisar con las reglas de `docs/accesibilidad.md` cada pantalla nueva (encabezados, textos alternativos y zona táctil) | Secciones 2 y 5.1 |
 | 5. Idioma | Traducir al inglés los nombres internos de los 4 componentes (`Variante`, `Tamano`, `variantes`, `tamanos`, `IconoVisible`, `conTexto`…) y de la pantalla del asistente (`Burbuja`, `icono`, `pensando`…) | Secciones 4 y 5.3 |
 
 Además:

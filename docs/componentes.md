@@ -5,7 +5,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Componente | Storybook | Solo tokens |
 |---|---|---|
 | Badge | ✅ | ✅ |
-| Button | ✅ | ❌ |
+| Button | ✅ | ✅ |
 | Card | ✅ | ❌ |
 | Input | ✅ | ❌ |
 
@@ -20,7 +20,6 @@ Son valores que todavía no tienen token. Siguiendo el ADR-001, no se han invent
 
 | Componente | Clase sin token | Para qué es |
 |---|---|---|
-| Button | `outline-offset-2` | Separación de 2px entre el botón y su contorno de foco |
 | Card | `size-10` | Tamaño del cuadro que rodea el icono de la cabecera (40px) |
 | Input | `pl-8`, `pl-10` y `pl-11` | Relleno izquierdo del campo cuando lleva icono, en cada tamaño |
 | Input | `gap-1` | Separación entre el icono de error y su mensaje (4px) |

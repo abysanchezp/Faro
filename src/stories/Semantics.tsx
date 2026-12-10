@@ -164,13 +164,22 @@ export function IconColors() {
 export function BorderColors() {
   const width = cssDimension(resolve<DtcgDimension>(semantic['border-width'].strong.$value))
   const focusWidth = cssDimension(resolve<DtcgDimension>(semantic['border-width'].focus.$value))
+  // El anillo doble, igual que la clase focus-ring: un hueco blanco, el anillo de color
+  // (focus.default) y el anillo blanco (focus.inverted) por fuera.
+  const focusRing = {
+    outline: `${focusWidth} solid ${cssColor(colorOf('border.focus.default'))}`,
+    outlineOffset: focusWidth,
+    boxShadow: `0 0 0 calc(${focusWidth} * 3) ${cssColor(colorOf('border.focus.inverted'))}`,
+  }
   return (
     <Grid>
       {flatten<string>(color.border).map(([path, token]) => {
-        const isFocus = path === 'focus'
+        const isFocus = path.startsWith('focus')
         const value = cssColor(colorOf(`border.${path}`))
         const minimum = path === 'neutral.default' ? undefined : 3
-        const bg = colorOf('background.neutral.default')
+        // El anillo blanco se comprueba sobre un fondo oscuro, que es donde hace falta.
+        const background = path === 'focus.inverted' ? 'background.neutral.inverted' : 'background.neutral.default'
+        const bg = colorOf(background)
         return (
           <div key={path} className="flex flex-col gap-1">
             <div className="flex h-20 items-center justify-center rounded-lg" style={{ background: cssColor(bg) }}>
@@ -178,7 +187,7 @@ export function BorderColors() {
                 className="h-10 w-32 rounded-md"
                 style={
                   isFocus
-                    ? { outline: `${focusWidth} solid ${value}`, outlineOffset: '2px', background: cssColor(bg) }
+                    ? { ...focusRing, background: cssColor(colorOf('background.brand.default')) }
                     : { border: `${width} solid ${value}`, background: cssColor(bg) }
                 }
               />
@@ -187,7 +196,7 @@ export function BorderColors() {
             <Value>{target(token.$value)}</Value>
             <TwClass path={`semantic.color.border.${path}`} />
             <span className="flex flex-wrap items-center gap-1 text-xs text-gray-600">
-              sobre background.neutral.default:
+              sobre {background}:
               {minimum ? <Ratio value={contrast(bg, colorOf(`border.${path}`))} min={minimum} /> : <span>decorativo, sin mínimo</span>}
             </span>
           </div>

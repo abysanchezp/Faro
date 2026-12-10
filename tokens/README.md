@@ -45,7 +45,7 @@ Los tokens de color de los niveles `semantic` y `component` siguen esta fórmula
 |---|---|---|---|
 | **category** | El tipo de valor | Sí | `color` |
 | **element** | Qué parte se pinta | Sí | `background` (fondo), `text` (texto), `icon` (icono), `border` (borde) |
-| **role** | Para qué sirve | Sí | `neutral` (sin significado especial), `brand` (marca y acciones principales), `info` (información), `success` (correcto), `warning` (aviso), `error` (error o acción peligrosa). En `border`, también `focus` (contorno de foco del teclado) |
+| **role** | Para qué sirve | Sí | `neutral` (sin significado especial), `brand` (marca y acciones principales), `info` (información), `success` (correcto), `warning` (aviso), `error` (error o acción peligrosa). En `border`, también `focus` (anillo de foco del teclado: `default` es el anillo de color y `inverted`, el blanco de fuera) |
 | **modifier** | Una variante del rol | No | `subtle` (más suave), `strong` (más intenso), `inverted` (para usar sobre un fondo oscuro o de color) |
 | **state** | Cómo está el elemento | No | `hover` (ratón encima), `pressed` (pulsado), `disabled` (desactivado) |
 
@@ -61,7 +61,8 @@ Ejemplos:
 | `color.text.brand.inverted` | Texto sobre el fondo de marca, como el del botón principal |
 | `color.border.neutral.strong` | Borde de un campo de texto |
 | `color.border.error` | Borde de un campo con error |
-| `color.border.focus` | Contorno de foco del teclado |
+| `color.border.focus.default` | Anillo de foco interior, de color |
+| `color.border.focus.inverted` | Anillo de foco exterior, blanco |
 
 ### En el nivel `component`
 

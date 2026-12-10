@@ -136,7 +136,7 @@ export function flattenTyped(group: object, prefix = '', inherited?: string): [s
 // Así la página usa exactamente los mismos nombres que el generador, sin repetir sus reglas.
 
 const classes = new Map(
-  [...tokensTable.matchAll(/^\| `([^`]+)` \| `([^`]+)` \|/gm)].map((match) => [match[1], match[2]] as const),
+  [...tokensTable.matchAll(/^\| `((?:semantic|component)\.[^`]+)` \| `([^`]+)` \|/gm)].map((match) => [match[1], match[2]] as const),
 )
 
 /** Clase de Tailwind de un token, por ejemplo 'semantic.color.background.brand.default' → 'bg-background-brand'. */

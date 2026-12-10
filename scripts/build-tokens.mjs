@@ -181,6 +181,27 @@ if (errors.length) {
 }
 
 // ---------------------------------------------------------------------------
+// Anillo de foco doble
+// ---------------------------------------------------------------------------
+
+// Una clase por cada sitio que tiene los tokens del anillo de foco: focus-ring (semánticos)
+// y focus-ring-<componente>. Pinta, del elemento hacia fuera y cada franja del grosor de
+// border-width.focus: un hueco blanco, el anillo de color (outline) y el anillo blanco.
+// El hueco evita que el anillo de color se confunda con un elemento de su mismo color.
+const focusRings = [
+  { className: 'focus-ring', color: ['semantic', 'color', 'border', 'focus'], width: ['semantic', 'border-width', 'focus'] },
+  ...Object.keys(tokens.component ?? {})
+    .filter((name) => !name.startsWith('$'))
+    .map((name) => ({
+      className: `focus-ring-${name}`,
+      color: ['component', name, 'border', 'focus'],
+      width: ['component', name, 'border-width', 'focus'],
+    })),
+].filter(({ color, width }) =>
+  ['default', 'inverted'].every((key) => byPath.has([...color, key].join('.'))) && byPath.has(width.join('.')),
+)
+
+// ---------------------------------------------------------------------------
 // src/styles/tokens.css
 // ---------------------------------------------------------------------------
 
@@ -233,9 +254,20 @@ function themeCss() {
     group = current
     lines.push(`  ${themeVar}: var(${cssVar(token.path)});`)
   }
+  lines.push('}', '')
+  for (const ring of focusRings) {
+    const width = `var(${cssVar(ring.width)})`
+    lines.push(
+      `/* Anillo de foco doble: de color por dentro y blanco por fuera (${ring.color.slice(0, -2).join('.')}). */`,
+      `@utility ${ring.className} {`,
+      `  outline: ${width} solid var(${cssVar([...ring.color, 'default'])});`,
+      `  outline-offset: ${width};`,
+      `  box-shadow: 0 0 0 calc(${width} * 3) var(${cssVar([...ring.color, 'inverted'])});`,
+      '}',
+      '',
+    )
+  }
   lines.push(
-    '}',
-    '',
     '/* Tailwind no tiene clases de grosor de borde con nombre: se crean aquí. */',
     '@utility border-width-* {',
     '  border-width: --value(--border-width-*);',
@@ -267,6 +299,20 @@ function tokensMd() {
     '- **Los tokens primitivos no tienen clase:** solo existen como variables CSS en `src/styles/tokens.css`, para que los usen los otros niveles.',
     '',
   ]
+  lines.push(
+    '## Anillo de foco',
+    '',
+    'El foco del teclado se marca con un **anillo doble**: uno de color, separado del elemento por un hueco blanco, y otro blanco por fuera, para que se vea sobre cualquier fondo (ver `docs/accesibilidad.md`). Cada clase pinta los dos anillos a la vez con sus tokens. Se usa con `focus-visible:` (botones y enlaces) o con `focus:` (campos de texto).',
+    '',
+    '| Clase | Anillo de color | Anillo blanco | Grosor de cada anillo |',
+    '|---|---|---|---|',
+  )
+  for (const ring of focusRings) {
+    lines.push(
+      `| \`${ring.className}\` | \`${[...ring.color, 'default'].join('.')}\` | \`${[...ring.color, 'inverted'].join('.')}\` | \`${ring.width.join('.')}\` |`,
+    )
+  }
+  lines.push('')
   for (const layer of ['semantic', 'component']) {
     lines.push(`## ${layer === 'semantic' ? 'Semánticos' : 'Componentes'} (${count(layer)})`, '')
     lines.push('| Token | Clase de Tailwind | Variable CSS |', '|---|---|---|')

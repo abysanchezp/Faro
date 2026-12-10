@@ -73,7 +73,8 @@
   --color-border-success: var(--semantic-color-border-success);
   --color-border-warning: var(--semantic-color-border-warning);
   --color-border-error: var(--semantic-color-border-error);
-  --color-border-focus: var(--semantic-color-border-focus);
+  --color-border-focus: var(--semantic-color-border-focus-default);
+  --color-border-focus-inverted: var(--semantic-color-border-focus-inverted);
 
   /* semantic.font-size */
   --text-display: var(--semantic-font-size-display);
@@ -157,7 +158,8 @@
   --color-button-icon-neutral-disabled: var(--component-button-icon-neutral-disabled);
   --color-button-border-brand: var(--component-button-border-brand);
   --color-button-border-neutral-disabled: var(--component-button-border-neutral-disabled);
-  --color-button-border-focus: var(--component-button-border-focus);
+  --color-button-border-focus: var(--component-button-border-focus-default);
+  --color-button-border-focus-inverted: var(--component-button-border-focus-inverted);
   --border-width-button-border-width: var(--component-button-border-width-default);
   --border-width-button-border-width-focus: var(--component-button-border-width-focus);
   --radius-button-radius: var(--component-button-radius);
@@ -186,7 +188,8 @@
   --color-input-border-neutral: var(--component-input-border-neutral-default);
   --color-input-border-neutral-hover: var(--component-input-border-neutral-hover);
   --color-input-border-error: var(--component-input-border-error);
-  --color-input-border-focus: var(--component-input-border-focus);
+  --color-input-border-focus: var(--component-input-border-focus-default);
+  --color-input-border-focus-inverted: var(--component-input-border-focus-inverted);
   --border-width-input-border-width: var(--component-input-border-width-default);
   --border-width-input-border-width-focus: var(--component-input-border-width-focus);
   --radius-input-radius: var(--component-input-radius);
@@ -282,6 +285,27 @@
   --text-badge: var(--component-badge-font-size);
   --text-badge--line-height: var(--component-badge-line-height);
   --text-badge--font-weight: var(--component-badge-font-weight);
+}
+
+/* Anillo de foco doble: de color por dentro y blanco por fuera (semantic.color). */
+@utility focus-ring {
+  outline: var(--semantic-border-width-focus) solid var(--semantic-color-border-focus-default);
+  outline-offset: var(--semantic-border-width-focus);
+  box-shadow: 0 0 0 calc(var(--semantic-border-width-focus) * 3) var(--semantic-color-border-focus-inverted);
+}
+
+/* Anillo de foco doble: de color por dentro y blanco por fuera (component.button). */
+@utility focus-ring-button {
+  outline: var(--component-button-border-width-focus) solid var(--component-button-border-focus-default);
+  outline-offset: var(--component-button-border-width-focus);
+  box-shadow: 0 0 0 calc(var(--component-button-border-width-focus) * 3) var(--component-button-border-focus-inverted);
+}
+
+/* Anillo de foco doble: de color por dentro y blanco por fuera (component.input). */
+@utility focus-ring-input {
+  outline: var(--component-input-border-width-focus) solid var(--component-input-border-focus-default);
+  outline-offset: var(--component-input-border-width-focus);
+  box-shadow: 0 0 0 calc(var(--component-input-border-width-focus) * 3) var(--component-input-border-focus-inverted);
 }
 
 /* Tailwind no tiene clases de grosor de borde con nombre: se crean aquí. */

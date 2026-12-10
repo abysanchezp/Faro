@@ -65,11 +65,12 @@ export function Input({
           aria-describedby={mensaje ? idMensaje : undefined}
           className={[
             'w-full rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral text-input-value text-input-text-neutral placeholder:text-input-text-neutral-subtle transition-colors',
-            'focus:outline-solid focus:outline-width-input-border-width-focus focus:outline-offset-0',
+            // Anillo de foco doble (hueco blanco, anillo de color y anillo blanco por fuera).
+            'focus:focus-ring-input',
             'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             error
-              ? 'border-input-border-error focus:outline-input-border-error'
-              : 'border-input-border-neutral enabled:hover:border-input-border-neutral-hover focus:border-input-border-focus focus:outline-input-border-focus',
+              ? 'border-input-border-error'
+              : 'border-input-border-neutral enabled:hover:border-input-border-neutral-hover focus:border-input-border-focus',
             campo,
             Icono ? conIcono : '',
           ].join(' ')}

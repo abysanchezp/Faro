@@ -1,8 +1,8 @@
 # Accesibilidad en Faro
 
-La accesibilidad engloba muchos criterios: las pautas WCAG 2.2 tienen más de 80, desde el contraste de los colores hasta los subtítulos de los vídeos. Este design system cubre **cuatro reglas**, las que dependen de cómo se construyen sus componentes: **contraste, navegación por teclado, nombre accesible y lectura con lector de pantalla**. Al final hay una tabla con lo que **no** cubre.
+La accesibilidad engloba muchos criterios: las pautas WCAG 2.2 tienen más de 80, desde el contraste de los colores hasta los subtítulos de los vídeos. Este design system cubre **cinco reglas**, las que dependen de cómo se construyen sus componentes: **contraste, navegación por teclado, nombre accesible, lectura con lector de pantalla y zona táctil mínima**. Al final hay una tabla con lo que **no** cubre.
 
-Estas reglas desarrollan el principio 4 del [ADR-001](adr/001-alcance.md). El público de faro-training son mujeres de más de 40 años: muchas ven peor los contrastes bajos, algunas usan el teclado o un lector de pantalla, y todas agradecen una interfaz fácil de leer.
+Estas cinco reglas son el principio 4 del [ADR-001](adr/001-alcance.md), que además exige que ningún texto mida menos de 16 px. El público de faro-training son mujeres de más de 40 años: muchas ven peor los contrastes bajos, algunas usan el teclado o un lector de pantalla, y todas agradecen una interfaz fácil de leer.
 
 ---
 
@@ -69,7 +69,8 @@ Hay personas que no usan el ratón: por una lesión en la mano, por temblores o 
 Además:
 
 - **El orden tiene que ser lógico:** Tab recorre la pantalla en el mismo orden en que se lee, de arriba abajo y de izquierda a derecha.
-- **El foco tiene que verse siempre:** el elemento activo se marca con un **anillo doble**, uno **de color** pegado al elemento y otro **blanco por fuera**. Así se ve sobre cualquier fondo: sobre un fondo claro destaca el anillo de color (`color.border.focus`, 4,95:1 con el blanco), y sobre un fondo oscuro o de color destaca el anillo blanco. El anillo solo aparece al usar el teclado (`focus-visible`), no al hacer clic.
+- **El foco tiene que verse siempre:** el elemento activo se marca con un **anillo doble**, uno **de color** y otro **blanco por fuera**. El de color va separado del elemento por un hueco blanco, para que no se confunda con un botón de su mismo color. Así se ve sobre cualquier fondo: sobre un fondo claro destaca el anillo de color (`color.border.focus.default`, 4,95:1 con el blanco), y sobre un fondo oscuro o de color destaca el anillo blanco (`color.border.focus.inverted`, 17,75:1 con el fondo oscuro). En los botones, el anillo solo aparece al usar el teclado (`focus-visible`), no al hacer clic; en los campos de texto aparece siempre que se está escribiendo (`focus`).
+- **El anillo se pone con una sola clase,** que pinta los dos a la vez con sus tokens: `focus-ring` (con los tokens semánticos) o la del componente, como `focus-ring-button` o `focus-ring-input`. Están en `docs/tokens.md`.
 
 ### ✅ Correcto
 
@@ -81,6 +82,9 @@ Un elemento que se pulsa es un `<button>` de verdad (el componente `Button`). El
 </Button>
 // Se llega con Tab, se activa con Enter o Espacio
 // y, con el foco, muestra el anillo doble: de color por dentro y blanco por fuera.
+
+// Un elemento propio que se pulsa usa la misma clase de anillo:
+<a href="/comidas" className="focus-visible:focus-ring">Ver comidas</a>
 ```
 
 ### ❌ Incorrecto
@@ -105,7 +109,7 @@ Un `<div>` que solo responde al clic, un orden de Tab forzado y el foco escondid
 - [ ] Los botones se activan con **Enter** y **Espacio**.
 - [ ] Lo que se abre encima (diálogos, menús) se cierra con **Esc**, y al cerrarse el foco vuelve a donde estaba.
 - [ ] El orden de Tab sigue el orden de lectura. No hay `tabIndex` mayor que 0.
-- [ ] Al usar el teclado se ve el **anillo doble** (de color por dentro, blanco por fuera) en todos los elementos.
+- [ ] Al usar el teclado se ve el **anillo doble** (de color por dentro, blanco por fuera) en todos los elementos, puesto con `focus-ring` o `focus-ring-<componente>`.
 - [ ] Nunca se quita el anillo (`outline-none`) sin poner otro igual de visible.
 - [ ] Ningún elemento con el foco queda tapado por otro (una cabecera fija o un aviso, por ejemplo).
 
@@ -217,13 +221,59 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 
 ---
 
+## 5. Zona táctil mínima
+
+### Qué significa
+
+La **zona táctil** es el área que responde al toque o al clic. Si es pequeña, cuesta acertar con el dedo, sobre todo en el móvil, con temblores o con la vista cansada, y es fácil pulsar lo que hay al lado.
+
+- **Todo lo que se pulsa mide al menos 24 × 24 px.** Es el mínimo de WCAG 2.2 (pauta 2.5.8).
+- **Las acciones importantes, mejor más grandes:** en el móvil, usa el tamaño `md` (40 px) o `lg` (48 px) de los controles.
+- **Lo que es más pequeño necesita espacio alrededor:** si un elemento mide menos de 24 px, tiene que haber hueco libre suficiente para que un círculo de 24 px a su alrededor no toque a su vecino.
+
+En Faro, la altura de Button e Input sale de los tokens `size.control` (32, 40 y 48 px), así que **todos los tamaños cumplen**. Los botones de solo icono son cuadrados de esa misma medida.
+
+### ✅ Correcto
+
+```tsx
+<Button size="lg" icon={IconPlayerPlay}>Empezar entrenamiento</Button>
+// 48 px de alto: fácil de pulsar en el móvil.
+
+<Button iconOnly icon={IconTrash} aria-label="Borrar" size="sm" />
+// Aunque el icono mida 16 px, la zona que se pulsa es todo el botón: 32 × 32 px.
+```
+
+### ❌ Incorrecto
+
+```tsx
+<IconTrash size={16} onClick={borrar} />
+// Solo responde el icono: 16 × 16 px. Además, no se puede usar con el teclado (regla 2).
+
+<Badge color="red" onClick={quitarFiltro}>Hierro ✕</Badge>
+// Badge no es un control: no tiene altura de control ni se puede usar con el teclado.
+
+<div className="flex gap-0.5">
+  <Button iconOnly size="sm" … /><Button iconOnly size="sm" … />
+</div>
+// Botones pegados: es fácil pulsar el de al lado.
+```
+
+### Checklist
+
+- [ ] Todo lo que se pulsa mide al menos **24 × 24 px**, contando todo el área que responde, no solo el icono.
+- [ ] Los botones y campos usan los tamaños de Faro (`sm`, `md` o `lg`), que salen de `size.control`.
+- [ ] Las acciones principales en el móvil usan `md` o `lg`.
+- [ ] Entre dos elementos que se pulsan hay separación (los tokens `space` o los `gap` de cada componente).
+- [ ] Nada que no sea un control (un icono suelto, una `Badge`, un texto) responde al toque: si hace falta pulsarlo, se usa un `Button`.
+
+---
+
 ## Lo que este design system no cubre
 
-Estos criterios también forman parte de la accesibilidad, pero **no están en las cuatro reglas anteriores**. Algunos dependen de cómo se escribe el contenido o de cómo se monta cada pantalla, y no solo de los componentes. Hay que tenerlos en cuenta en cada pantalla, aunque Faro todavía no los garantice.
+Estos criterios también forman parte de la accesibilidad, pero **no están en las cinco reglas anteriores**. Algunos dependen de cómo se escribe el contenido o de cómo se monta cada pantalla, y no solo de los componentes. Hay que tenerlos en cuenta en cada pantalla, aunque Faro todavía no los garantice.
 
 | Criterio | Qué es | Pauta WCAG 2.2 |
 |---|---|---|
-| **Zona táctil mínima** | Todo lo que se pulsa tiene que ser lo bastante grande para acertar con el dedo: al menos 24 × 24 px, y mejor 44 × 44 px | 2.5.8 (AA) |
 | **No depender solo del color** | La información no se puede dar únicamente con un color. Un error en rojo también lleva un icono o un texto que diga «error» | 1.4.1 (A) |
 | **Texto ampliable al 200 %** | Si la persona amplía el texto al doble, todo se tiene que seguir leyendo, sin cortes ni textos encima de otros | 1.4.4 (AA) |
 | **Pantallas estrechas sin scroll horizontal** | En una pantalla de 320 px de ancho (un móvil pequeño o una ventana ampliada al 400 %) el contenido se reorganiza y solo hay que desplazarse hacia abajo | 1.4.10 (AA) |

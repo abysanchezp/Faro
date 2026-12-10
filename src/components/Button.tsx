@@ -114,7 +114,8 @@ export function Button({
       title={iconOnly ? resto['aria-label'] : undefined}
       className={[
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius text-button transition-colors',
-        'focus-visible:outline-solid focus-visible:outline-width-button-border-width-focus focus-visible:outline-offset-2 focus-visible:outline-button-border-focus',
+        // Anillo de foco doble (hueco blanco, anillo de color y anillo blanco por fuera), solo al usar el teclado.
+        'focus-visible:focus-ring-button',
         'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled',
         variantes[variant].boton,
         iconOnly ? soloIcono : conTexto,

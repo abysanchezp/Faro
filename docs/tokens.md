@@ -9,7 +9,17 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 - **Los tres tokens de un estilo de texto (tamaño, interlineado y peso) comparten una clase:** `text-heading` aplica los tres a la vez.
 - **Los tokens primitivos no tienen clase:** solo existen como variables CSS en `src/styles/tokens.css`, para que los usen los otros niveles.
 
-## Semánticos (103)
+## Anillo de foco
+
+El foco del teclado se marca con un **anillo doble**: uno de color, separado del elemento por un hueco blanco, y otro blanco por fuera, para que se vea sobre cualquier fondo (ver `docs/accesibilidad.md`). Cada clase pinta los dos anillos a la vez con sus tokens. Se usa con `focus-visible:` (botones y enlaces) o con `focus:` (campos de texto).
+
+| Clase | Anillo de color | Anillo blanco | Grosor de cada anillo |
+|---|---|---|---|
+| `focus-ring` | `semantic.color.border.focus.default` | `semantic.color.border.focus.inverted` | `semantic.border-width.focus` |
+| `focus-ring-button` | `component.button.border.focus.default` | `component.button.border.focus.inverted` | `component.button.border-width.focus` |
+| `focus-ring-input` | `component.input.border.focus.default` | `component.input.border.focus.inverted` | `component.input.border-width.focus` |
+
+## Semánticos (104)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -72,7 +82,8 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 | `semantic.color.border.success` | `border-border-success` | `--semantic-color-border-success` |
 | `semantic.color.border.warning` | `border-border-warning` | `--semantic-color-border-warning` |
 | `semantic.color.border.error` | `border-border-error` | `--semantic-color-border-error` |
-| `semantic.color.border.focus` | `outline-border-focus` | `--semantic-color-border-focus` |
+| `semantic.color.border.focus.default` | `outline-border-focus` | `--semantic-color-border-focus-default` |
+| `semantic.color.border.focus.inverted` | `outline-border-focus-inverted` | `--semantic-color-border-focus-inverted` |
 | `semantic.font-size.display` | `text-display` | `--semantic-font-size-display` |
 | `semantic.font-size.heading` | `text-heading` | `--semantic-font-size-heading` |
 | `semantic.font-size.title` | `text-title` | `--semantic-font-size-title` |
@@ -117,7 +128,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 | `semantic.elevation.md` | `shadow-elevation-md` | `--semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--semantic-elevation-lg` |
 
-## Componentes (141)
+## Componentes (143)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -143,7 +154,8 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 | `component.button.icon.neutral.disabled` | `text-button-icon-neutral-disabled` | `--component-button-icon-neutral-disabled` |
 | `component.button.border.brand` | `border-button-border-brand` | `--component-button-border-brand` |
 | `component.button.border.neutral.disabled` | `border-button-border-neutral-disabled` | `--component-button-border-neutral-disabled` |
-| `component.button.border.focus` | `outline-button-border-focus` | `--component-button-border-focus` |
+| `component.button.border.focus.default` | `outline-button-border-focus` | `--component-button-border-focus-default` |
+| `component.button.border.focus.inverted` | `outline-button-border-focus-inverted` | `--component-button-border-focus-inverted` |
 | `component.button.border-width.default` | `border-width-button-border-width` | `--component-button-border-width-default` |
 | `component.button.border-width.focus` | `outline-width-button-border-width-focus` | `--component-button-border-width-focus` |
 | `component.button.radius` | `rounded-button-radius` | `--component-button-radius` |
@@ -170,7 +182,8 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 | `component.input.border.neutral.default` | `border-input-border-neutral` | `--component-input-border-neutral-default` |
 | `component.input.border.neutral.hover` | `border-input-border-neutral-hover` | `--component-input-border-neutral-hover` |
 | `component.input.border.error` | `border-input-border-error` | `--component-input-border-error` |
-| `component.input.border.focus` | `outline-input-border-focus` | `--component-input-border-focus` |
+| `component.input.border.focus.default` | `outline-input-border-focus` | `--component-input-border-focus-default` |
+| `component.input.border.focus.inverted` | `outline-input-border-focus-inverted` | `--component-input-border-focus-inverted` |
 | `component.input.border-width.default` | `border-width-input-border-width` | `--component-input-border-width-default` |
 | `component.input.border-width.focus` | `outline-width-input-border-width-focus` | `--component-input-border-width-focus` |
 | `component.input.radius` | `rounded-input-radius` | `--component-input-radius` |

@@ -299,6 +299,12 @@
   --semantic-size-control-md: var(--primitive-spacing-1000);
   --semantic-size-control-lg: var(--primitive-spacing-1200);
 
+  --semantic-size-icon-sm: var(--primitive-spacing-400);
+  --semantic-size-icon-md: var(--primitive-spacing-500);
+  --semantic-size-icon-lg: var(--primitive-spacing-600);
+
+  --semantic-size-icon-container: var(--primitive-spacing-1000);
+
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
 
   --semantic-elevation-md: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-400) var(--primitive-shadow-blur-800) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
@@ -351,6 +357,10 @@
   --component-button-gap-md: var(--semantic-space-sm);
   --component-button-gap-lg: var(--semantic-space-sm);
 
+  --component-button-icon-size-sm: var(--semantic-size-icon-sm);
+  --component-button-icon-size-md: var(--semantic-size-icon-md);
+  --component-button-icon-size-lg: var(--semantic-size-icon-md);
+
   --component-button-font-size: var(--semantic-font-size-label);
 
   --component-button-line-height: var(--semantic-line-height-label);
@@ -389,6 +399,16 @@
 
   --component-input-gap: var(--semantic-space-sm);
 
+  --component-input-gap-icon: var(--semantic-space-sm);
+
+  --component-input-gap-message: var(--semantic-space-xs);
+
+  --component-input-icon-size-sm: var(--semantic-size-icon-sm);
+  --component-input-icon-size-md: var(--semantic-size-icon-md);
+  --component-input-icon-size-lg: var(--semantic-size-icon-md);
+
+  --component-input-message-icon-size: var(--semantic-size-icon-sm);
+
   --component-input-font-size-label: var(--semantic-font-size-label);
   --component-input-font-size-value: var(--semantic-font-size-body);
   --component-input-font-size-message: var(--semantic-font-size-caption);
@@ -423,6 +443,10 @@
   --component-card-gap-header: var(--semantic-space-md);
   --component-card-gap-title: var(--semantic-space-xs);
   --component-card-gap-footer: var(--semantic-space-sm);
+
+  --component-card-icon-size: var(--semantic-size-icon-lg);
+
+  --component-card-icon-container-size: var(--semantic-size-icon-container);
 
   --component-card-font-size-title: var(--semantic-font-size-title);
   --component-card-font-size-description: var(--semantic-font-size-body);
@@ -489,6 +513,8 @@
   --component-badge-padding-x-md: var(--semantic-space-md);
 
   --component-badge-gap: var(--semantic-space-xs);
+
+  --component-badge-icon-size: var(--semantic-size-icon-sm);
 
   --component-badge-font-size: var(--semantic-font-size-label);
 

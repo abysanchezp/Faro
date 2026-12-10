@@ -19,7 +19,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `focus-ring-button` | `component.button.border.focus.default` | `component.button.border.focus.inverted` | `component.button.border-width.focus` |
 | `focus-ring-input` | `component.input.border.focus.default` | `component.input.border.focus.inverted` | `component.input.border-width.focus` |
 
-## Semánticos (104)
+## Semánticos (108)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -124,11 +124,15 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.size.control.sm` | `h-size-control-sm` | `--semantic-size-control-sm` |
 | `semantic.size.control.md` | `h-size-control-md` | `--semantic-size-control-md` |
 | `semantic.size.control.lg` | `h-size-control-lg` | `--semantic-size-control-lg` |
+| `semantic.size.icon.sm` | `size-size-icon-sm` | `--semantic-size-icon-sm` |
+| `semantic.size.icon.md` | `size-size-icon-md` | `--semantic-size-icon-md` |
+| `semantic.size.icon.lg` | `size-size-icon-lg` | `--semantic-size-icon-lg` |
+| `semantic.size.icon-container` | `size-size-icon-container` | `--semantic-size-icon-container` |
 | `semantic.elevation.sm` | `shadow-elevation-sm` | `--semantic-elevation-sm` |
 | `semantic.elevation.md` | `shadow-elevation-md` | `--semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--semantic-elevation-lg` |
 
-## Componentes (143)
+## Componentes (155)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -168,6 +172,9 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.button.gap.sm` | `gap-button-gap-sm` | `--component-button-gap-sm` |
 | `component.button.gap.md` | `gap-button-gap-md` | `--component-button-gap-md` |
 | `component.button.gap.lg` | `gap-button-gap-lg` | `--component-button-gap-lg` |
+| `component.button.icon-size.sm` | `size-button-icon-size-sm` | `--component-button-icon-size-sm` |
+| `component.button.icon-size.md` | `size-button-icon-size-md` | `--component-button-icon-size-md` |
+| `component.button.icon-size.lg` | `size-button-icon-size-lg` | `--component-button-icon-size-lg` |
 | `component.button.font-size` | `text-button` | `--component-button-font-size` |
 | `component.button.line-height` | `text-button` | `--component-button-line-height` |
 | `component.button.font-weight` | `text-button` | `--component-button-font-weight` |
@@ -194,6 +201,12 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.input.padding-x.md` | `px-input-padding-x-md` | `--component-input-padding-x-md` |
 | `component.input.padding-x.lg` | `px-input-padding-x-lg` | `--component-input-padding-x-lg` |
 | `component.input.gap` | `gap-input-gap` | `--component-input-gap` |
+| `component.input.gap-icon` | `gap-input-gap-icon` | `--component-input-gap-icon` |
+| `component.input.gap-message` | `gap-input-gap-message` | `--component-input-gap-message` |
+| `component.input.icon-size.sm` | `size-input-icon-size-sm` | `--component-input-icon-size-sm` |
+| `component.input.icon-size.md` | `size-input-icon-size-md` | `--component-input-icon-size-md` |
+| `component.input.icon-size.lg` | `size-input-icon-size-lg` | `--component-input-icon-size-lg` |
+| `component.input.message-icon-size` | `size-input-message-icon-size` | `--component-input-message-icon-size` |
 | `component.input.font-size.label` | `text-input-label` | `--component-input-font-size-label` |
 | `component.input.font-size.value` | `text-input-value` | `--component-input-font-size-value` |
 | `component.input.font-size.message` | `text-input-message` | `--component-input-font-size-message` |
@@ -218,6 +231,8 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.card.gap.header` | `gap-card-gap-header` | `--component-card-gap-header` |
 | `component.card.gap.title` | `gap-card-gap-title` | `--component-card-gap-title` |
 | `component.card.gap.footer` | `gap-card-gap-footer` | `--component-card-gap-footer` |
+| `component.card.icon-size` | `size-card-icon-size` | `--component-card-icon-size` |
+| `component.card.icon-container-size` | `size-card-icon-container-size` | `--component-card-icon-container-size` |
 | `component.card.font-size.title` | `text-card-title` | `--component-card-font-size-title` |
 | `component.card.font-size.description` | `text-card-description` | `--component-card-font-size-description` |
 | `component.card.line-height.title` | `text-card-title` | `--component-card-line-height-title` |
@@ -272,6 +287,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.badge.padding-x.sm` | `px-badge-padding-x-sm` | `--component-badge-padding-x-sm` |
 | `component.badge.padding-x.md` | `px-badge-padding-x-md` | `--component-badge-padding-x-md` |
 | `component.badge.gap` | `gap-badge-gap` | `--component-badge-gap` |
+| `component.badge.icon-size` | `size-badge-icon-size` | `--component-badge-icon-size` |
 | `component.badge.font-size` | `text-badge` | `--component-badge-font-size` |
 | `component.badge.line-height` | `text-badge` | `--component-badge-line-height` |
 | `component.badge.font-weight` | `text-badge` | `--component-badge-font-weight` |

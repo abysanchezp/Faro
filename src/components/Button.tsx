@@ -80,10 +80,10 @@ const variantes: Record<Variante, { boton: string; icono: string }> = {
   },
 }
 
-const tamanos: Record<Tamano, { conTexto: string; soloIcono: string; icono: number }> = {
-  sm: { conTexto: 'h-button-height-sm gap-button-gap-sm px-button-padding-x-sm', soloIcono: 'size-button-height-sm', icono: 16 },
-  md: { conTexto: 'h-button-height-md gap-button-gap-md px-button-padding-x-md', soloIcono: 'size-button-height-md', icono: 18 },
-  lg: { conTexto: 'h-button-height-lg gap-button-gap-lg px-button-padding-x-lg', soloIcono: 'size-button-height-lg', icono: 20 },
+const tamanos: Record<Tamano, { conTexto: string; soloIcono: string; icono: string }> = {
+  sm: { conTexto: 'h-button-height-sm gap-button-gap-sm px-button-padding-x-sm', soloIcono: 'size-button-height-sm', icono: 'size-button-icon-size-sm' },
+  md: { conTexto: 'h-button-height-md gap-button-gap-md px-button-padding-x-md', soloIcono: 'size-button-height-md', icono: 'size-button-icon-size-md' },
+  lg: { conTexto: 'h-button-height-lg gap-button-gap-lg px-button-padding-x-lg', soloIcono: 'size-button-height-lg', icono: 'size-button-icon-size-lg' },
 }
 
 export function Button({
@@ -116,10 +116,11 @@ export function Button({
 
   const icon = IconoVisible && (
     <IconoVisible
-      size={icono}
       stroke={2}
       aria-hidden="true"
       className={[
+        'shrink-0',
+        icono,
         variantes[variant].icono,
         'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
         loading ? 'animate-spin' : '',

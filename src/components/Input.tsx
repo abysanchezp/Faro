@@ -1,10 +1,11 @@
 import { IconAlertCircle, type TablerIcon } from '@tabler/icons-react'
-import { useId, type InputHTMLAttributes } from 'react'
+import { useId, useRef, type InputHTMLAttributes } from 'react'
 
 // Los colores, medidas, radios y textos salen de los tokens de componente de
 // tokens/tokens.json (component.input). La tabla de clases está en docs/tokens.md.
-// Excepción: el relleno izquierdo cuando hay icono (pl-8, pl-10 y pl-11) y la
-// separación entre el icono de error y su mensaje (gap-1) todavía no tienen token.
+// El campo va dentro de una caja (con el borde, el fondo y el anillo de foco) en la que el
+// icono y el texto se colocan uno al lado del otro, separados por input.gap-icon. Así no hace
+// falta calcular un relleno a mano para dejar sitio al icono.
 
 type Tamano = 'sm' | 'md' | 'lg'
 
@@ -30,10 +31,10 @@ export interface InputProps
 }
 
 // El icono se coloca a la misma distancia del borde que el texto (padding-x).
-const tamanos: Record<Tamano, { campo: string; conIcono: string; posicionIcono: string; icono: number }> = {
-  sm: { campo: 'h-input-height-sm px-input-padding-x-sm', conIcono: 'pl-8', posicionIcono: 'left-input-padding-x-sm', icono: 16 },
-  md: { campo: 'h-input-height-md px-input-padding-x-md', conIcono: 'pl-10', posicionIcono: 'left-input-padding-x-md', icono: 18 },
-  lg: { campo: 'h-input-height-lg px-input-padding-x-lg', conIcono: 'pl-11', posicionIcono: 'left-input-padding-x-lg', icono: 20 },
+const tamanos: Record<Tamano, { caja: string; icono: string }> = {
+  sm: { caja: 'h-input-height-sm px-input-padding-x-sm', icono: 'size-input-icon-size-sm' },
+  md: { caja: 'h-input-height-md px-input-padding-x-md', icono: 'size-input-icon-size-md' },
+  lg: { caja: 'h-input-height-lg px-input-padding-x-lg', icono: 'size-input-icon-size-lg' },
 }
 
 export function Input({
@@ -50,7 +51,8 @@ export function Input({
   const idCampo = id ?? idAutomatico
   const idMensaje = `${idCampo}-mensaje`
   const mensaje = error ?? hint
-  const { campo, conIcono, posicionIcono, icono } = tamanos[size]
+  const { caja, icono } = tamanos[size]
+  const campoRef = useRef<HTMLInputElement>(null)
 
   // Una etiqueta vacía ('' o solo espacios) no la puede detectar TypeScript: se avisa al desarrollar.
   if (import.meta.env.DEV && !label.trim()) {
@@ -63,29 +65,34 @@ export function Input({
         {label}
       </label>
 
-      <div className="relative">
+      {/* Un clic en cualquier parte de la caja (también en el icono o en el relleno) pone el foco en el campo. */}
+      <div
+        onClick={() => campoRef.current?.focus()}
+        className={[
+          'flex w-full cursor-text items-center gap-input-gap-icon rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral transition-colors',
+          // Anillo de foco doble en la caja (hueco blanco, anillo de color y anillo blanco por fuera),
+          // cuando el campo que lleva dentro tiene el foco.
+          'focus-within:focus-ring-input',
+          'has-disabled:cursor-not-allowed has-disabled:bg-input-background-neutral-disabled',
+          error
+            ? 'border-input-border-error'
+            : 'border-input-border-neutral has-enabled:hover:border-input-border-neutral-hover focus-within:border-input-border-focus',
+          caja,
+        ].join(' ')}
+      >
         {Icono && (
-          <Icono
-            size={icono}
-            stroke={1.75}
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-input-icon-neutral ${posicionIcono}`}
-          />
+          <Icono stroke={1.75} aria-hidden="true" className={`shrink-0 text-input-icon-neutral ${icono}`} />
         )}
         <input
+          ref={campoRef}
           id={idCampo}
           aria-invalid={error ? true : undefined}
           aria-describedby={mensaje ? idMensaje : undefined}
           className={[
-            'w-full rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral text-input-value text-input-text-neutral placeholder:text-input-text-neutral-subtle transition-colors',
-            // Anillo de foco doble (hueco blanco, anillo de color y anillo blanco por fuera).
-            'focus:focus-ring-input',
-            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
-            error
-              ? 'border-input-border-error'
-              : 'border-input-border-neutral enabled:hover:border-input-border-neutral-hover focus:border-input-border-focus',
-            campo,
-            Icono ? conIcono : '',
+            'h-full min-w-0 flex-1 bg-transparent text-input-value text-input-text-neutral placeholder:text-input-text-neutral-subtle',
+            // El anillo de foco lo pinta la caja (focus-within), así que el campo no lleva el suyo.
+            'outline-none',
+            'disabled:cursor-not-allowed disabled:text-input-text-neutral-disabled',
           ].join(' ')}
           {...resto}
         />
@@ -99,9 +106,9 @@ export function Input({
           key={error ? 'error' : 'ayuda'}
           role={error ? 'alert' : undefined}
           id={idMensaje}
-          className={`flex items-center gap-1 text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
+          className={`flex items-center gap-input-gap-message text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
         >
-          {error && <IconAlertCircle size={16} stroke={2} aria-hidden="true" className="shrink-0 text-input-icon-error" />}
+          {error && <IconAlertCircle stroke={2} aria-hidden="true" className="size-input-message-icon-size shrink-0 text-input-icon-error" />}
           {mensaje}
         </p>
       )}

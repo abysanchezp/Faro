@@ -3,7 +3,6 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 // Los colores, medidas, radios, textos y la sombra salen de los tokens de componente de
 // tokens/tokens.json (component.card). La tabla de clases está en docs/tokens.md.
-// Excepción: el tamaño del cuadro del icono (size-10) todavía no tiene token.
 
 type Variante = 'outlined' | 'elevated' | 'filled'
 
@@ -54,8 +53,8 @@ export function Card({
       {tieneCabecera && (
         <header className="flex items-start gap-card-gap-header">
           {Icono && (
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
-              <Icono size={22} stroke={1.75} aria-hidden="true" />
+            <span className="flex size-card-icon-container-size shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
+              <Icono stroke={1.75} aria-hidden="true" className="size-card-icon-size" />
             </span>
           )}
           <div className="flex flex-col gap-card-gap-title">

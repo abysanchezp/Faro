@@ -122,7 +122,10 @@ function tailwindName(token) {
     }
     if (first in TYPE_PROPS) return { themeVar: `--text-${rest[0]}${TYPE_PROPS[first]}`, className: `text-${rest[0]}` }
     if (first === 'space') return { themeVar: `--spacing-space-${rest.join('-')}`, className: `p-space-${rest.join('-')}` }
-    if (first === 'size') return { themeVar: `--spacing-size-${rest.join('-')}`, className: `h-size-${rest.join('-')}` }
+    if (first === 'size') {
+      // Las alturas de control se usan con h-; los tamaños de icono y de contenedor, con size- (alto y ancho).
+      return { themeVar: `--spacing-size-${rest.join('-')}`, className: `${rest[0] === 'control' ? 'h' : 'size'}-size-${rest.join('-')}` }
+    }
     if (first === 'radius') return { themeVar: `--radius-radius-${rest.join('-')}`, className: `rounded-radius-${rest.join('-')}` }
     if (first === 'border-width') {
       return { themeVar: `--border-width-${rest.join('-')}`, className: `${rest[0] === 'focus' ? 'outline-width' : 'border-width'}-${rest.join('-')}` }
@@ -142,7 +145,17 @@ function tailwindName(token) {
       const style = [component, ...keys].join('-')
       return { themeVar: `--text-${style}${TYPE_PROPS[prop]}`, className: `text-${style}` }
     }
-    const spacing = { 'padding-x': 'px', padding: 'p', gap: 'gap', height: 'h' }
+    const spacing = {
+      'padding-x': 'px',
+      padding: 'p',
+      gap: 'gap',
+      'gap-icon': 'gap',
+      'gap-message': 'gap',
+      height: 'h',
+      'icon-size': 'size',
+      'message-icon-size': 'size',
+      'icon-container-size': 'size',
+    }
     if (prop in spacing) return { themeVar: `--spacing-${name}`, className: `${spacing[prop]}-${name}` }
     if (prop === 'radius') return { themeVar: `--radius-${name}`, className: `rounded-${name}` }
     if (prop === 'border-width') {

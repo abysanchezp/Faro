@@ -298,6 +298,32 @@ export function ControlSizes() {
   )
 }
 
+export function IconSizes() {
+  const container = semantic.size['icon-container']
+  const containerValue = resolve<DtcgDimension>(container.$value)
+  return (
+    <div>
+      <DimensionRows
+        group={semantic.size.icon}
+        prefix="size.icon"
+        render={(value) => <IconHeartbeat stroke={1.75} style={{ width: value, height: value }} aria-hidden="true" />}
+      />
+      <Row
+        name="size.icon-container"
+        value={`${target(container.$value)} · ${pxLabel(containerValue)}`}
+        path="semantic.size.icon-container"
+      >
+        <div
+          className="flex items-center justify-center rounded-lg bg-blue-100"
+          style={{ width: cssDimension(containerValue), height: cssDimension(containerValue) }}
+        >
+          <IconHeartbeat stroke={1.75} style={{ width: '1.5rem', height: '1.5rem' }} aria-hidden="true" />
+        </div>
+      </Row>
+    </div>
+  )
+}
+
 export function RadiusScale() {
   return (
     <div className="flex flex-wrap gap-6">

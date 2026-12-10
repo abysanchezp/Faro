@@ -129,6 +129,10 @@
   --spacing-size-control-sm: var(--semantic-size-control-sm);
   --spacing-size-control-md: var(--semantic-size-control-md);
   --spacing-size-control-lg: var(--semantic-size-control-lg);
+  --spacing-size-icon-sm: var(--semantic-size-icon-sm);
+  --spacing-size-icon-md: var(--semantic-size-icon-md);
+  --spacing-size-icon-lg: var(--semantic-size-icon-lg);
+  --spacing-size-icon-container: var(--semantic-size-icon-container);
 
   /* semantic.elevation */
   --shadow-elevation-sm: var(--semantic-elevation-sm);
@@ -172,6 +176,9 @@
   --spacing-button-gap-sm: var(--component-button-gap-sm);
   --spacing-button-gap-md: var(--component-button-gap-md);
   --spacing-button-gap-lg: var(--component-button-gap-lg);
+  --spacing-button-icon-size-sm: var(--component-button-icon-size-sm);
+  --spacing-button-icon-size-md: var(--component-button-icon-size-md);
+  --spacing-button-icon-size-lg: var(--component-button-icon-size-lg);
   --text-button: var(--component-button-font-size);
   --text-button--line-height: var(--component-button-line-height);
   --text-button--font-weight: var(--component-button-font-weight);
@@ -200,6 +207,12 @@
   --spacing-input-padding-x-md: var(--component-input-padding-x-md);
   --spacing-input-padding-x-lg: var(--component-input-padding-x-lg);
   --spacing-input-gap: var(--component-input-gap);
+  --spacing-input-gap-icon: var(--component-input-gap-icon);
+  --spacing-input-gap-message: var(--component-input-gap-message);
+  --spacing-input-icon-size-sm: var(--component-input-icon-size-sm);
+  --spacing-input-icon-size-md: var(--component-input-icon-size-md);
+  --spacing-input-icon-size-lg: var(--component-input-icon-size-lg);
+  --spacing-input-message-icon-size: var(--component-input-message-icon-size);
   --text-input-label: var(--component-input-font-size-label);
   --text-input-value: var(--component-input-font-size-value);
   --text-input-message: var(--component-input-font-size-message);
@@ -226,6 +239,8 @@
   --spacing-card-gap-header: var(--component-card-gap-header);
   --spacing-card-gap-title: var(--component-card-gap-title);
   --spacing-card-gap-footer: var(--component-card-gap-footer);
+  --spacing-card-icon-size: var(--component-card-icon-size);
+  --spacing-card-icon-container-size: var(--component-card-icon-container-size);
   --text-card-title: var(--component-card-font-size-title);
   --text-card-description: var(--component-card-font-size-description);
   --text-card-title--line-height: var(--component-card-line-height-title);
@@ -282,6 +297,7 @@
   --spacing-badge-padding-x-sm: var(--component-badge-padding-x-sm);
   --spacing-badge-padding-x-md: var(--component-badge-padding-x-md);
   --spacing-badge-gap: var(--component-badge-gap);
+  --spacing-badge-icon-size: var(--component-badge-icon-size);
   --text-badge: var(--component-badge-font-size);
   --text-badge--line-height: var(--component-badge-line-height);
   --text-badge--font-weight: var(--component-badge-font-weight);

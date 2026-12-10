@@ -64,9 +64,9 @@ const colores: Record<Color, Record<Variante, { etiqueta: string; icono: string 
 }
 
 // La altura sale del interlineado del texto (text-badge); no hay altura fija.
-const tamanos: Record<Tamano, { etiqueta: string; icono: number }> = {
-  sm: { etiqueta: 'gap-badge-gap px-badge-padding-x-sm', icono: 12 },
-  md: { etiqueta: 'gap-badge-gap px-badge-padding-x-md', icono: 14 },
+const tamanos: Record<Tamano, string> = {
+  sm: 'gap-badge-gap px-badge-padding-x-sm',
+  md: 'gap-badge-gap px-badge-padding-x-md',
 }
 
 export function Badge({
@@ -78,7 +78,7 @@ export function Badge({
   children,
   ...resto
 }: BadgeProps) {
-  const { etiqueta, icono } = tamanos[size]
+  const etiqueta = tamanos[size]
   const estilo = colores[color][variant]
 
   return (
@@ -86,7 +86,7 @@ export function Badge({
       className={`inline-flex items-center rounded-badge-radius text-badge whitespace-nowrap ${estilo.etiqueta} ${etiqueta} ${className}`}
       {...resto}
     >
-      {Icono && <Icono size={icono} stroke={2} aria-hidden="true" className={estilo.icono} />}
+      {Icono && <Icono stroke={2} aria-hidden="true" className={`size-badge-icon-size shrink-0 ${estilo.icono}`} />}
       {children}
     </span>
   )

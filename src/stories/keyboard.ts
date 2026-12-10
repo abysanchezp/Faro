@@ -20,7 +20,12 @@ export async function expectMinTargetSize(element: Element) {
 export async function expectFocusVisible(element: Element) {
   await expect(document.activeElement).toBe(element)
   await expect(element.matches(':focus-visible')).toBe(true)
-  const style = getComputedStyle(element)
+  // El anillo lo pinta el propio elemento o la caja que lo envuelve (como en Input, con focus-within).
+  const ring = [element, element.parentElement].find(
+    (candidate) => candidate && getComputedStyle(candidate).outlineStyle !== 'none',
+  )
+  await expect(ring).toBeDefined()
+  const style = getComputedStyle(ring as Element)
   await expect(style.outlineStyle).not.toBe('none')
   await expect(parseFloat(style.outlineWidth)).toBeGreaterThanOrEqual(2)
   await expect(style.boxShadow).toMatch(/oklch\(1 0 0\)|rgb\(255, 255, 255\)/)

@@ -7,7 +7,12 @@ const preview: Preview = {
     controls: { expanded: true },
     // Complemento de accesibilidad: cada historia muestra sus fallos en el panel «Accessibility».
     // Con test: 'error', un fallo cuenta como prueba fallida cuando las historias se ejecutan como pruebas.
-    a11y: { test: 'error' },
+    // target-size (zona táctil mínima, regla 5 de docs/accesibilidad.md) viene desactivada en axe:
+    // se activa para que el panel compruebe que todo lo que se pulsa mide al menos 24 × 24 px.
+    a11y: {
+      test: 'error',
+      config: { rules: [{ id: 'target-size', enabled: true }] },
+    },
     options: {
       storySort: { order: ['Status', 'Fundamentos', 'Componentes'] },
     },

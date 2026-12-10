@@ -1,0 +1,87 @@
+{
+  "$description": "Reglas de contraste de Faro, por grupos y no pareja a pareja. Cada regla cruza un grupo de colores (elegidos por su nombre) con un grupo de fondos, así que un token nuevo entra solo en su regla por su nombre y un fondo nuevo solo hay que añadirlo a su grupo. npm run contrast genera todas las parejas, calcula su contraste y lo guarda en docs/contraste.md. Las rutas son de la capa semantic de tokens/tokens.json. En los patrones, * vale por un tramo del nombre y ** por cualquier número de tramos.",
+  "backgrounds": {
+    "light": {
+      "$description": "Fondos claros: llevan texto, iconos y bordes normales (no inverted) encima.",
+      "tokens": [
+        "color.background.neutral.default",
+        "color.background.neutral.subtle",
+        "color.background.neutral.strong",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.brand.subtle.default",
+        "color.background.brand.subtle.hover",
+        "color.background.brand.subtle.pressed",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.error.subtle"
+      ]
+    },
+    "strong": {
+      "$description": "Fondos fuertes: llevan texto e iconos inverted encima.",
+      "tokens": [
+        "color.background.neutral.inverted",
+        "color.background.brand.default",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info.default",
+        "color.background.success.default",
+        "color.background.warning.default",
+        "color.background.error.default",
+        "color.background.error.hover",
+        "color.background.error.pressed"
+      ]
+    },
+    "$ungrouped": {
+      "$description": "Fondos que no están en ningún grupo, y por qué.",
+      "tokens": {
+        "color.background.neutral.disabled": "Solo lleva texto e iconos desactivados, que WCAG no obliga a contrastar."
+      }
+    }
+  },
+  "exempt": {
+    "$description": "Colores que no se comprueban aunque encajen en una regla, y por qué.",
+    "patterns": {
+      "color.**.disabled": "Lo desactivado no tiene mínimo de contraste en WCAG.",
+      "color.border.neutral.default": "Borde decorativo (separadores y tarjetas): no hace falta para entender la interfaz."
+    }
+  },
+  "rules": [
+    {
+      "name": "Texto sobre fondos claros",
+      "kind": "text",
+      "min": 4.5,
+      "foreground": { "match": "color.text.**", "except": "color.text.**.inverted" },
+      "background": "light"
+    },
+    {
+      "name": "Texto inverted sobre fondos fuertes",
+      "kind": "text",
+      "min": 4.5,
+      "foreground": { "match": "color.text.**.inverted" },
+      "background": "strong"
+    },
+    {
+      "name": "Bordes sobre fondos claros",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.border.**", "except": "color.border.**.inverted" },
+      "background": "light"
+    },
+    {
+      "name": "Iconos sobre fondos claros",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.icon.**", "except": "color.icon.**.inverted" },
+      "background": "light"
+    },
+    {
+      "name": "Iconos inverted sobre fondos fuertes",
+      "kind": "ui",
+      "min": 3,
+      "foreground": { "match": "color.icon.**.inverted" },
+      "background": "strong"
+    }
+  ]
+}

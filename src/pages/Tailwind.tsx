@@ -108,6 +108,8 @@ function Tailwind() {
                     key={tono}
                     className={`h-10 rounded-md bg-${color}-${tono}`}
                     title={`${color}-${tono}`}
+                    role="img"
+                    aria-label={`${color}-${tono}`}
                   />
                 ))}
               </div>
@@ -159,7 +161,7 @@ function Tailwind() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
           {iconos.map(({ nombre, Icono }) => (
             <div key={nombre} className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4">
-              <Icono size={32} stroke={1.5} />
+              <Icono size={32} stroke={1.5} aria-hidden="true" />
               <span className="text-xs">{nombre}</span>
             </div>
           ))}
@@ -197,6 +199,7 @@ function Tailwind() {
         <h3 className="mt-10 mb-3 text-lg font-semibold">Card</h3>
         <div className="grid gap-6 md:grid-cols-3">
           <Card
+            headingLevel={4}
             icon={IconBarbell}
             title="Fuerza: tren inferior"
             description="45 minutos · 6 ejercicios"
@@ -205,6 +208,7 @@ function Tailwind() {
             <p className="text-sm">Sentadillas, zancadas y puente de glúteo para cuidar la densidad ósea.</p>
           </Card>
           <Card
+            headingLevel={4}
             variant="elevated"
             icon={IconApple}
             title="Comida"
@@ -213,7 +217,7 @@ function Tailwind() {
           >
             <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>
           </Card>
-          <Card variant="filled" title="Revisión mensual" description="Peso, volumen y análisis">
+          <Card headingLevel={4} variant="filled" title="Revisión mensual" description="Peso, volumen y análisis">
             <p className="text-sm">Próxima revisión dentro de 12 días.</p>
           </Card>
         </div>

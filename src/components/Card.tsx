@@ -10,6 +10,12 @@ type Variante = 'outlined' | 'elevated' | 'filled'
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Título de la tarjeta. */
   title?: ReactNode
+  /**
+   * Nivel de encabezado del título: h2, h3, h4, h5 o h6. Por defecto, 3.
+   * Elígelo por la estructura de la pantalla, no por el tamaño (el tamaño lo dan los tokens):
+   * un nivel más que el encabezado bajo el que va la tarjeta (regla 4 de docs/accesibilidad.md).
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6
   /** Texto corto bajo el título. */
   description?: ReactNode
   /** Icono de Tabler opcional junto al título. */
@@ -32,11 +38,13 @@ export function Card({
   icon: Icono,
   footer,
   variant = 'outlined',
+  headingLevel = 3,
   className = '',
   children,
   ...resto
 }: CardProps) {
   const tieneCabecera = title || description || Icono
+  const Encabezado = `h${headingLevel}` as const
 
   return (
     <article
@@ -51,7 +59,7 @@ export function Card({
             </span>
           )}
           <div className="flex flex-col gap-card-gap-title">
-            {title && <h3 className="text-card-title">{title}</h3>}
+            {title && <Encabezado className="text-card-title">{title}</Encabezado>}
             {description && <p className="text-card-description text-card-text-neutral-subtle">{description}</p>}
           </div>
         </header>

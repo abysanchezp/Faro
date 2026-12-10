@@ -88,3 +88,18 @@ export const Teclado: Story = {
     await tabOut()
   },
 }
+
+/**
+ * Lectura con lector de pantalla (regla 4 de docs/accesibilidad.md): el título de la tarjeta
+ * es un encabezado de un nivel más que el de la sección en la que va (headingLevel).
+ */
+export const NivelDelTitulo: Story = {
+  name: 'Nivel del título',
+  render: (args) => (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-heading">Entrenamientos de hoy</h2>
+      <Card {...args} headingLevel={3} title="Fuerza: tren inferior" />
+      <Card {...args} headingLevel={3} title="Paseo suave" description="20 minutos" />
+    </section>
+  ),
+}

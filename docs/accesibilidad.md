@@ -232,6 +232,14 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 - [ ] Cada icono **decorativo** lleva `aria-hidden="true"` (los componentes de Faro ya lo hacen) y cada imagen decorativa, `alt=""`.
 - [ ] Lo que cambia en la pantalla sin que la persona lo pida (un mensaje nuevo del asistente, un error) se anuncia al lector (con `role="log"`, `role="alert"` o `aria-live`).
 
+**Qué hacen ya los componentes de Faro:**
+
+| Componente | Cómo cumple esta regla |
+|---|---|
+| `Card` | Su título es un encabezado cuyo nivel se elige con `headingLevel` (por defecto, `h3`): un nivel más que el encabezado bajo el que va la tarjeta. Su icono es decorativo y está oculto |
+| `Input` | El mensaje de error se anuncia en cuanto aparece (`role="alert"`) y va unido al campo (`aria-describedby`). Sus iconos son decorativos y están ocultos |
+| `Button` y `Badge` | Sus iconos son decorativos y están ocultos: el nombre lo da el texto o el `aria-label` |
+
 ---
 
 ## 5. Zona táctil mínima

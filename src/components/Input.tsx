@@ -93,6 +93,11 @@ export function Input({
 
       {mensaje && (
         <p
+          // Un error se anuncia al lector de pantalla en cuanto aparece (role="alert").
+          // La key distinta hace que React cree un elemento nuevo al pasar de ayuda a error,
+          // para que el aviso se lea también en ese caso (regla 4 de docs/accesibilidad.md).
+          key={error ? 'error' : 'ayuda'}
+          role={error ? 'alert' : undefined}
           id={idMensaje}
           className={`flex items-center gap-1 text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
         >

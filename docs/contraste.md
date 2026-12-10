@@ -4,7 +4,7 @@
 
 Las reglas de contraste no se escriben pareja a pareja: cada una cruza un grupo de colores, elegidos por su nombre, con un grupo de fondos. Así, un token de texto nuevo entra solo en su regla, y un fondo nuevo solo hay que añadirlo a su grupo en `tokens/contrast-pairs.json`. El contraste se calcula con la fórmula de WCAG, sobre el hex de cada color.
 
-**384 parejas comprobadas: 372 pasan y 12 no pasan.**
+**384 parejas comprobadas: 384 pasan y 0 no pasan.**
 
 ## Resumen por regla
 
@@ -12,26 +12,13 @@ Las reglas de contraste no se escriben pareja a pareja: cada una cruza un grupo 
 |---|---|---|---|---|---|---|---|
 | Texto sobre fondos claros | texto | 4,5:1 | 7 | 12 (light) | 84 | 84 | 0 |
 | Texto inverted sobre fondos fuertes | texto | 4,5:1 | 6 | 10 (strong) | 60 | 60 | 0 |
-| Bordes sobre fondos claros | elementos de la interfaz | 3:1 | 8 | 12 (light) | 96 | 84 | **12** |
+| Bordes sobre fondos claros | elementos de la interfaz | 3:1 | 8 | 12 (light) | 96 | 96 | 0 |
 | Iconos sobre fondos claros | elementos de la interfaz | 3:1 | 7 | 12 (light) | 84 | 84 | 0 |
 | Iconos inverted sobre fondos fuertes | elementos de la interfaz | 3:1 | 6 | 10 (strong) | 60 | 60 | 0 |
 
 ## Parejas que no pasan
 
-| Color | Fondo | Contraste | Mínimo | Regla |
-|---|---|---|---|---|
-| `border.success` (color.green.600) | `background.neutral.strong` (color.gray.200) | **2,64:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.neutral.pressed` (color.gray.200) | **2,64:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.brand.subtle.hover` (color.brand.100) | **2,73:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.brand.subtle.pressed` (color.brand.100) | **2,73:1** | 3:1 | Bordes sobre fondos claros |
-| `border.warning` (color.orange.600) | `background.neutral.strong` (color.gray.200) | **2,89:1** | 3:1 | Bordes sobre fondos claros |
-| `border.warning` (color.orange.600) | `background.neutral.pressed` (color.gray.200) | **2,89:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.brand.subtle.default` (color.brand.50) | **2,97:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.neutral.subtle` (color.gray.100) | **2,98:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.neutral.hover` (color.gray.100) | **2,98:1** | 3:1 | Bordes sobre fondos claros |
-| `border.warning` (color.orange.600) | `background.brand.subtle.hover` (color.brand.100) | **2,98:1** | 3:1 | Bordes sobre fondos claros |
-| `border.warning` (color.orange.600) | `background.brand.subtle.pressed` (color.brand.100) | **2,98:1** | 3:1 | Bordes sobre fondos claros |
-| `border.success` (color.green.600) | `background.error.subtle` (color.red.50) | **2,99:1** | 3:1 | Bordes sobre fondos claros |
+Ninguna. Todas las parejas cumplen su mínimo. ✅
 
 ## Exentos
 
@@ -259,30 +246,30 @@ Colores que encajan en una regla pero no se comprueban:
 | `border.info` (color.blue.600) | `background.success.subtle` (color.green.50) | 5,01:1 | ✅ |
 | `border.info` (color.blue.600) | `background.warning.subtle` (color.orange.50) | 4,94:1 | ✅ |
 | `border.info` (color.blue.600) | `background.error.subtle` (color.red.50) | 4,79:1 | ✅ |
-| `border.success` (color.green.600) | `background.neutral.default` (color.white) | 3,28:1 | ✅ |
-| `border.success` (color.green.600) | `background.neutral.subtle` (color.gray.100) | 2,98:1 | ❌ |
-| `border.success` (color.green.600) | `background.neutral.strong` (color.gray.200) | 2,64:1 | ❌ |
-| `border.success` (color.green.600) | `background.neutral.hover` (color.gray.100) | 2,98:1 | ❌ |
-| `border.success` (color.green.600) | `background.neutral.pressed` (color.gray.200) | 2,64:1 | ❌ |
-| `border.success` (color.green.600) | `background.brand.subtle.default` (color.brand.50) | 2,97:1 | ❌ |
-| `border.success` (color.green.600) | `background.brand.subtle.hover` (color.brand.100) | 2,73:1 | ❌ |
-| `border.success` (color.green.600) | `background.brand.subtle.pressed` (color.brand.100) | 2,73:1 | ❌ |
-| `border.success` (color.green.600) | `background.info.subtle` (color.blue.50) | 3,01:1 | ✅ |
-| `border.success` (color.green.600) | `background.success.subtle` (color.green.50) | 3,13:1 | ✅ |
-| `border.success` (color.green.600) | `background.warning.subtle` (color.orange.50) | 3,08:1 | ✅ |
-| `border.success` (color.green.600) | `background.error.subtle` (color.red.50) | 2,99:1 | ❌ |
-| `border.warning` (color.orange.600) | `background.neutral.default` (color.white) | 3,58:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.neutral.subtle` (color.gray.100) | 3,25:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.neutral.strong` (color.gray.200) | 2,89:1 | ❌ |
-| `border.warning` (color.orange.600) | `background.neutral.hover` (color.gray.100) | 3,25:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.neutral.pressed` (color.gray.200) | 2,89:1 | ❌ |
-| `border.warning` (color.orange.600) | `background.brand.subtle.default` (color.brand.50) | 3,24:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.brand.subtle.hover` (color.brand.100) | 2,98:1 | ❌ |
-| `border.warning` (color.orange.600) | `background.brand.subtle.pressed` (color.brand.100) | 2,98:1 | ❌ |
-| `border.warning` (color.orange.600) | `background.info.subtle` (color.blue.50) | 3,29:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.success.subtle` (color.green.50) | 3,42:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.warning.subtle` (color.orange.50) | 3,37:1 | ✅ |
-| `border.warning` (color.orange.600) | `background.error.subtle` (color.red.50) | 3,27:1 | ✅ |
+| `border.success` (color.green.700) | `background.neutral.default` (color.white) | 4,99:1 | ✅ |
+| `border.success` (color.green.700) | `background.neutral.subtle` (color.gray.100) | 4,54:1 | ✅ |
+| `border.success` (color.green.700) | `background.neutral.strong` (color.gray.200) | 4,03:1 | ✅ |
+| `border.success` (color.green.700) | `background.neutral.hover` (color.gray.100) | 4,54:1 | ✅ |
+| `border.success` (color.green.700) | `background.neutral.pressed` (color.gray.200) | 4,03:1 | ✅ |
+| `border.success` (color.green.700) | `background.brand.subtle.default` (color.brand.50) | 4,53:1 | ✅ |
+| `border.success` (color.green.700) | `background.brand.subtle.hover` (color.brand.100) | 4,16:1 | ✅ |
+| `border.success` (color.green.700) | `background.brand.subtle.pressed` (color.brand.100) | 4,16:1 | ✅ |
+| `border.success` (color.green.700) | `background.info.subtle` (color.blue.50) | 4,59:1 | ✅ |
+| `border.success` (color.green.700) | `background.success.subtle` (color.green.50) | 4,77:1 | ✅ |
+| `border.success` (color.green.700) | `background.warning.subtle` (color.orange.50) | 4,70:1 | ✅ |
+| `border.success` (color.green.700) | `background.error.subtle` (color.red.50) | 4,56:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.neutral.default` (color.white) | 5,20:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.neutral.subtle` (color.gray.100) | 4,72:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.neutral.strong` (color.gray.200) | 4,20:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.neutral.hover` (color.gray.100) | 4,72:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.neutral.pressed` (color.gray.200) | 4,20:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.brand.subtle.default` (color.brand.50) | 4,72:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.brand.subtle.hover` (color.brand.100) | 4,33:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.brand.subtle.pressed` (color.brand.100) | 4,33:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.info.subtle` (color.blue.50) | 4,78:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.success.subtle` (color.green.50) | 4,97:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.warning.subtle` (color.orange.50) | 4,90:1 | ✅ |
+| `border.warning` (color.orange.700) | `background.error.subtle` (color.red.50) | 4,75:1 | ✅ |
 | `border.error` (color.red.700) | `background.neutral.default` (color.white) | 6,56:1 | ✅ |
 | `border.error` (color.red.700) | `background.neutral.subtle` (color.gray.100) | 5,96:1 | ✅ |
 | `border.error` (color.red.700) | `background.neutral.strong` (color.gray.200) | 5,30:1 | ✅ |

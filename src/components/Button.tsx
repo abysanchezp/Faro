@@ -41,31 +41,32 @@ interface SoloIcono {
 
 export type ButtonProps = PropsComunes & (ConTexto | SoloIcono)
 
-// Los cambios con el ratón (hover) y al pulsar (active) solo se aplican si el botón está activo.
+// Los cambios con el ratón (hover) y al pulsar (active) solo se aplican si el botón está activo
+// y no está bloqueado mientras carga (aria-disabled).
 const variantes: Record<Variante, { boton: string; icono: string }> = {
   solid: {
     boton:
-      'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled',
+      'bg-button-background-brand text-button-text-brand-inverted enabled:not-aria-disabled:hover:bg-button-background-brand-hover enabled:not-aria-disabled:active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
     icono: 'text-button-icon-brand-inverted',
   },
   soft: {
     boton:
-      'bg-button-background-brand-subtle text-button-text-brand enabled:hover:bg-button-background-brand-subtle-hover enabled:active:bg-button-background-brand-subtle-pressed disabled:bg-button-background-neutral-disabled',
+      'bg-button-background-brand-subtle text-button-text-brand enabled:not-aria-disabled:hover:bg-button-background-brand-subtle-hover enabled:not-aria-disabled:active:bg-button-background-brand-subtle-pressed disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
     icono: 'text-button-icon-brand',
   },
   outline: {
     boton:
-      'border-solid border-width-button-border-width border-button-border-brand text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed disabled:border-button-border-neutral-disabled',
+      'border-solid border-width-button-border-width border-button-border-brand text-button-text-brand enabled:not-aria-disabled:hover:bg-button-background-neutral-hover enabled:not-aria-disabled:active:bg-button-background-neutral-pressed disabled:border-button-border-neutral-disabled aria-disabled:border-button-border-neutral-disabled',
     icono: 'text-button-icon-brand',
   },
   ghost: {
     boton:
-      'text-button-text-brand enabled:hover:bg-button-background-neutral-hover enabled:active:bg-button-background-neutral-pressed',
+      'text-button-text-brand enabled:not-aria-disabled:hover:bg-button-background-neutral-hover enabled:not-aria-disabled:active:bg-button-background-neutral-pressed',
     icono: 'text-button-icon-brand',
   },
   danger: {
     boton:
-      'bg-button-background-error text-button-text-error-inverted enabled:hover:bg-button-background-error-hover enabled:active:bg-button-background-error-pressed disabled:bg-button-background-neutral-disabled',
+      'bg-button-background-error text-button-text-error-inverted enabled:not-aria-disabled:hover:bg-button-background-error-hover enabled:not-aria-disabled:active:bg-button-background-error-pressed disabled:bg-button-background-neutral-disabled aria-disabled:bg-button-background-neutral-disabled',
     icono: 'text-button-icon-error-inverted',
   },
 }
@@ -88,6 +89,7 @@ export function Button({
   type = 'button',
   className = '',
   children,
+  onClick,
   ...resto
 }: ButtonProps) {
   const { conTexto, soloIcono, icono } = tamanos[size]
@@ -100,7 +102,7 @@ export function Button({
       aria-hidden="true"
       className={[
         variantes[variant].icono,
-        'group-disabled:text-button-icon-neutral-disabled',
+        'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
         loading ? 'animate-spin' : '',
       ].join(' ')}
     />
@@ -109,14 +111,25 @@ export function Button({
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      // Mientras carga, el botón se bloquea con aria-disabled y no con disabled:
+      // así no pierde el foco del teclado (un botón desactivado lo pierde) y no se activa.
+      disabled={disabled}
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
+      onClick={(evento) => {
+        if (loading) {
+          evento.preventDefault()
+          return
+        }
+        onClick?.(evento)
+      }}
       title={iconOnly ? resto['aria-label'] : undefined}
       className={[
         'group inline-flex shrink-0 items-center justify-center rounded-button-radius text-button transition-colors',
         // Anillo de foco doble (hueco blanco, anillo de color y anillo blanco por fuera), solo al usar el teclado.
         'focus-visible:focus-ring-button',
         'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled',
+        'aria-disabled:cursor-not-allowed aria-disabled:text-button-text-neutral-disabled',
         variantes[variant].boton,
         iconOnly ? soloIcono : conTexto,
         fullWidth && !iconOnly ? 'w-full' : '',

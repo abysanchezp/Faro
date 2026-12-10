@@ -1,5 +1,7 @@
 import { IconAlertTriangle, IconCheck } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { tabOut, tabTo } from '../stories/keyboard'
+import { Button } from './Button'
 import { controlIcono } from '../stories/iconos'
 import { Badge } from './Badge'
 
@@ -60,4 +62,22 @@ export const ConIcono: Story = {
       <Badge {...args} color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
     </div>
   ),
+}
+
+/**
+ * Prueba de teclado (regla 2 de docs/accesibilidad.md): las etiquetas no son controles,
+ * así que Tab se las salta y va directamente al botón que hay después.
+ */
+export const Teclado: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge {...args} color="green" icon={IconCheck}>Completado</Badge>
+      <Badge {...args} color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
+      <Button size="sm">Ver detalle</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await tabTo(canvas.getByRole('button', { name: 'Ver detalle' }))
+    await tabOut()
+  },
 }

@@ -1,5 +1,7 @@
 import { IconHeart, IconPlayerPlay, IconPlus, IconSettings, IconTrash } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn, userEvent } from 'storybook/test'
+import { tabOut, tabTo } from '../stories/keyboard'
 import { controlIcono } from '../stories/iconos'
 import { Button } from './Button'
 
@@ -108,4 +110,46 @@ export const SoloIconoTamanos: Story = {
 export const AnchoCompleto: Story = {
   name: 'Ancho completo',
   args: { fullWidth: true, children: 'Ocupa todo el ancho' },
+}
+
+const alGuardar = fn()
+const alGuardarCargando = fn()
+
+/**
+ * Prueba de teclado (regla 2 de docs/accesibilidad.md): Tab recorre los botones en orden
+ * y cada uno muestra el anillo doble; Enter y Espacio los activan; el botón desactivado
+ * se salta; el botón que está cargando sigue teniendo el foco, pero no se activa.
+ */
+export const Teclado: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button onClick={alGuardar}>Guardar</Button>
+      <Button variant="outline">Cancelar</Button>
+      <Button variant="danger" iconOnly icon={IconTrash} aria-label="Borrar" />
+      <Button disabled>Desactivado</Button>
+      <Button loading onClick={alGuardarCargando}>Guardando</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    alGuardar.mockClear()
+    alGuardarCargando.mockClear()
+    const guardar = canvas.getByRole('button', { name: 'Guardar' })
+    const cancelar = canvas.getByRole('button', { name: 'Cancelar' })
+    const borrar = canvas.getByRole('button', { name: 'Borrar' })
+    const guardando = canvas.getByRole('button', { name: 'Guardando' })
+
+    await tabTo(guardar)
+    await userEvent.keyboard('{Enter}')
+    await expect(alGuardar).toHaveBeenCalledTimes(1)
+    await userEvent.keyboard(' ')
+    await expect(alGuardar).toHaveBeenCalledTimes(2)
+
+    await tabTo(cancelar)
+    await tabTo(borrar)
+    // El botón desactivado se salta y el foco pasa al que está cargando.
+    await tabTo(guardando)
+    await userEvent.keyboard('{Enter}')
+    await expect(alGuardarCargando).not.toHaveBeenCalled()
+    await tabOut()
+  },
 }

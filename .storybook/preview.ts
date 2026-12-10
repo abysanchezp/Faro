@@ -5,6 +5,9 @@ import '../src/index.css'
 const preview: Preview = {
   parameters: {
     controls: { expanded: true },
+    // Complemento de accesibilidad: cada historia muestra sus fallos en el panel «Accessibility».
+    // Con test: 'error', un fallo cuenta como prueba fallida cuando las historias se ejecutan como pruebas.
+    a11y: { test: 'error' },
     options: {
       storySort: { order: ['Status', 'Fundamentos', 'Componentes'] },
     },

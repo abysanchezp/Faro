@@ -1,5 +1,5 @@
 import { IconLoader2, type TablerIcon } from '@tabler/icons-react'
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 // Todos los colores, medidas, radios y textos salen de los tokens de componente
 // de tokens/tokens.json (component.button). La tabla de clases está en docs/tokens.md.
@@ -20,11 +20,20 @@ interface PropsComunes extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean
 }
 
+// Nombre accesible (regla 3 de docs/accesibilidad.md): un botón con texto se llama como
+// su texto; un botón de solo icono, como su aria-label. Nunca se queda sin nombre.
 interface ConTexto {
   /** Si es true, el botón muestra solo el icono, sin texto. */
   iconOnly?: false
   /** Icono de Tabler opcional, por ejemplo IconPlus. */
   icon?: TablerIcon
+  /** Texto del botón. Obligatorio: es lo que lee el lector de pantalla. */
+  children: ReactNode
+  /**
+   * Un botón con texto no lleva aria-label: su nombre es el texto que se ve. Así el lector
+   * de pantalla dice lo mismo que se lee, y quien da órdenes por voz puede decirlo.
+   */
+  'aria-label'?: never
 }
 
 interface SoloIcono {
@@ -93,6 +102,16 @@ export function Button({
   ...resto
 }: ButtonProps) {
   const { conTexto, soloIcono, icono } = tamanos[size]
+
+  // Un nombre vacío ('' o solo espacios) no lo puede detectar TypeScript: se avisa al desarrollar.
+  if (import.meta.env.DEV) {
+    const nombre = iconOnly ? resto['aria-label'] : children
+    if (typeof nombre === 'string' && !nombre.trim()) {
+      console.error(
+        `Faro · Button: el botón no tiene nombre accesible. ${iconOnly ? 'Escribe un aria-label' : 'Escribe su texto'} que diga qué hace.`,
+      )
+    }
+  }
   const IconoVisible = loading ? IconLoader2 : Icono
 
   const icon = IconoVisible && (

@@ -165,6 +165,17 @@ Cada componente interactivo tiene que tener un nombre que se entienda **fuera de
 - [ ] Los botones de solo icono llevan `aria-label` (en `Button`, con `iconOnly`).
 - [ ] Los campos tienen una `label` visible; el placeholder es solo un ejemplo, nunca el nombre.
 - [ ] Si el texto visible y el `aria-label` existen a la vez, el `aria-label` **empieza por el texto visible**, para que quien da órdenes por voz pueda decir lo que ve.
+- [ ] El panel **Accessibility** de Storybook (complemento `@storybook/addon-a11y`) no muestra fallos en la historia. Revisa sobre todo `button-name` (botón sin nombre), `label` (campo sin nombre) y `label-content-name-mismatch` (el nombre no coincide con lo que se ve).
+
+**Qué impiden ya los componentes de Faro** (TypeScript da error al escribir el código):
+
+| Componente | Qué impide |
+|---|---|
+| `Button` | Un botón sin texto y sin `iconOnly`; un botón de solo icono sin `aria-label`; un botón con texto y además `aria-label` (su nombre es su texto) |
+| `Input` | Un campo sin `label`; un `aria-label` o `aria-labelledby` que tape la etiqueta visible |
+| `Badge` | Una etiqueta sin texto (su icono está oculto para el lector de pantalla) |
+
+Lo que TypeScript no puede ver, como un texto vacío (`aria-label=""` o `label=""`), lo avisa la consola del navegador mientras se desarrolla, con un mensaje que empieza por «Faro ·».
 
 ---
 

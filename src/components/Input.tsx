@@ -8,9 +8,17 @@ import { useId, type InputHTMLAttributes } from 'react'
 
 type Tamano = 'sm' | 'md' | 'lg'
 
-export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  /** Texto que aparece encima del campo. */
+// Nombre accesible (regla 3 de docs/accesibilidad.md): el nombre del campo es siempre su
+// etiqueta visible (label). No acepta aria-label ni aria-labelledby, que la taparían y harían
+// que el lector de pantalla dijera algo distinto de lo que se ve.
+export interface InputProps
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'aria-label' | 'aria-labelledby'> {
+  /** Texto que aparece encima del campo. Obligatorio: es el nombre que lee el lector de pantalla. */
   label: string
+  /** No se usa: el nombre del campo es su label. (Declarado para que TypeScript lo rechace.) */
+  'aria-label'?: never
+  /** No se usa: el nombre del campo es su label. (Declarado para que TypeScript lo rechace.) */
+  'aria-labelledby'?: never
   /** Texto de ayuda que aparece debajo del campo. */
   hint?: string
   /** Mensaje de error. Si existe, el campo se marca en rojo y sustituye a la ayuda. */
@@ -43,6 +51,11 @@ export function Input({
   const idMensaje = `${idCampo}-mensaje`
   const mensaje = error ?? hint
   const { campo, conIcono, posicionIcono, icono } = tamanos[size]
+
+  // Una etiqueta vacía ('' o solo espacios) no la puede detectar TypeScript: se avisa al desarrollar.
+  if (import.meta.env.DEV && !label.trim()) {
+    console.error('Faro · Input: el campo no tiene nombre accesible. Escribe su label, que diga qué hay que escribir.')
+  }
 
   return (
     <div className={`flex flex-col gap-input-gap ${className}`}>

@@ -1,5 +1,5 @@
 import type { TablerIcon } from '@tabler/icons-react'
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 
 // Los colores, medidas, radios y textos salen de los tokens de componente de
 // tokens/tokens.json (component.badge). La tabla de clases está en docs/tokens.md.
@@ -18,8 +18,13 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onCli
   variant?: Variante
   /** Tamaño de la etiqueta. Por defecto, 'md'. */
   size?: Tamano
-  /** Icono de Tabler opcional delante del texto. */
+  /** Icono de Tabler opcional delante del texto. Es decorativo: el lector de pantalla no lo lee. */
   icon?: TablerIcon
+  /**
+   * Texto de la etiqueta. Obligatorio: el icono está oculto para el lector de pantalla,
+   * así que una etiqueta sin texto no le diría nada.
+   */
+  children: ReactNode
 }
 
 // Las clases van escritas enteras para que Tailwind las encuentre.

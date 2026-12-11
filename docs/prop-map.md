@@ -21,6 +21,7 @@ Los nombres son los que un agente escribiría por defecto. Cuando dos nombres di
 | `children` | `text`, `content`, `value`, `label` (para el texto de un botón) | Lo que va dentro del componente: el texto de un botón o de una etiqueta, o el contenido de una tarjeta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `prefixIcon`, `icon` con `iconPosition="left"` | Icono **delante** del texto. Se dice «start» y no «left» porque en los idiomas que se escriben de derecha a izquierda va a la derecha. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight`, `suffixIcon`, `icon` con `iconPosition="right"` | Icono **detrás** del texto. Si un componente admite los dos, son dos props independientes, no un icono más una posición. |
+| `icon` | `iconStart` o `iconEnd` sin texto, `iconName`, `glyph` | Icono de un control que **no tiene texto**, como el botón de solo icono (`<Button iconOnly icon={IconTrash} aria-label="Borrar" />`). Como no hay texto, no hay lado. En un control con texto, `icon` está prohibido: se usa `iconStart` o `iconEnd`. |
 
 ## 2. Valores de variant
 

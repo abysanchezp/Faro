@@ -77,7 +77,7 @@ Además:
 Un elemento que se pulsa es un `<button>` de verdad (el componente `Button`). El navegador ya lo hace accesible con Tab, Enter y Espacio, y el foco se marca con el anillo doble.
 
 ```tsx
-<Button icon={IconPlayerPlay} onClick={empezar}>
+<Button iconStart={IconPlayerPlay} onClick={empezar}>
   Empezar
 </Button>
 // Se llega con Tab, se activa con Enter o Espacio
@@ -112,7 +112,7 @@ Un `<div>` que solo responde al clic, un orden de Tab forzado y el foco escondid
 - [ ] Al usar el teclado se ve el **anillo doble** (de color por dentro, blanco por fuera) en todos los elementos, puesto con `focus-ring` o `focus-ring-<componente>`.
 - [ ] Nunca se quita el anillo (`outline-none`) sin poner otro igual de visible.
 - [ ] Ningún elemento con el foco queda tapado por otro (una cabecera fija o un aviso, por ejemplo).
-- [ ] Un botón que está cargando **no pierde el foco**: se bloquea con `aria-disabled`, no con `disabled` (el componente `Button` ya lo hace con `loading`).
+- [ ] Un botón que está cargando **no pierde el foco**: se bloquea con `aria-disabled`, no con `disabled` (el componente `Button` ya lo hace con `isLoading`).
 - [ ] El componente tiene en Storybook una historia **Teclado** que recorre sus partes con Tab y comprueba que el foco se ve. Se ejecuta sola al abrir la historia, y el resultado aparece en el panel **Interactions**.
 
 ---
@@ -257,7 +257,7 @@ En Faro, la altura de Button e Input sale de los tokens `size.control` (32, 40 y
 ### ✅ Correcto
 
 ```tsx
-<Button size="lg" icon={IconPlayerPlay}>Empezar entrenamiento</Button>
+<Button size="lg" iconStart={IconPlayerPlay}>Empezar entrenamiento</Button>
 // 48 px de alto: fácil de pulsar en el móvil.
 
 <Button iconOnly icon={IconTrash} aria-label="Borrar" size="sm" />

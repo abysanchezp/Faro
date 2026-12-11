@@ -33,10 +33,10 @@
     },
     {
       "name": "variant",
-      "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'danger'",
-      "default": "solid",
+      "type": "'primary' | 'secondary' | 'ghost' | 'error'",
+      "default": "primary",
       "required": false,
-      "description": "Aspecto del botón. solid para la acción principal, soft y outline para las secundarias, ghost para las de menos peso y danger para las que borran o no tienen vuelta atrás.",
+      "description": "Aspecto del botón, según docs/prop-map.md. primary para la acción principal (fondo de marca), secondary para las que la acompañan (borde de marca), ghost para las de menos peso (sin fondo ni borde) y error para las que borran o no tienen vuelta atrás (fondo rojo).",
       "inherited": false
     },
     {
@@ -48,19 +48,27 @@
       "inherited": false
     },
     {
+      "name": "iconStart",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler delante del texto, por ejemplo IconPlus. No se usa con iconOnly.",
+      "inherited": false
+    },
+    {
+      "name": "iconEnd",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler detrás del texto, por ejemplo IconArrowRight. Se puede usar a la vez que iconStart. No se usa con iconOnly.",
+      "inherited": false
+    },
+    {
       "name": "icon",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler, por ejemplo IconPlus. Obligatorio con iconOnly.",
-      "inherited": false
-    },
-    {
-      "name": "iconPosition",
-      "type": "'left' | 'right'",
-      "default": "left",
-      "required": false,
-      "description": "Lado del texto en el que va el icono. No se usa con iconOnly.",
+      "description": "Icono del botón de solo icono. Obligatorio con iconOnly y prohibido en los botones con texto, que usan iconStart o iconEnd.",
       "inherited": false
     },
     {
@@ -88,7 +96,7 @@
       "inherited": false
     },
     {
-      "name": "loading",
+      "name": "isLoading",
       "type": "boolean",
       "default": false,
       "required": false,
@@ -116,7 +124,7 @@
       "type": "MouseEventHandler<HTMLButtonElement>",
       "default": null,
       "required": false,
-      "description": "Qué pasa al pulsarlo, con el ratón, Enter o Espacio. No se llama mientras loading es true.",
+      "description": "Qué pasa al pulsarlo, con el ratón, Enter o Espacio. No se llama mientras isLoading es true.",
       "inherited": true
     },
     {
@@ -132,10 +140,9 @@
     "intrinsic": [
       {
         "name": "hover",
-        "description": "Con el ratón encima, el fondo se oscurece un tono (solid, soft y danger) o aparece un fondo gris suave (outline y ghost). No cambia si está desactivado o cargando.",
+        "description": "Con el ratón encima, el fondo se oscurece un tono (primary y error) o aparece un fondo gris suave (secondary y ghost). No cambia si está desactivado o cargando.",
         "tokens": [
           "component.button.background.brand.hover",
-          "component.button.background.brand.subtle.hover",
           "component.button.background.neutral.hover",
           "component.button.background.error.hover"
         ]
@@ -145,7 +152,6 @@
         "description": "Mientras se pulsa, el fondo se oscurece un tono más que en hover.",
         "tokens": [
           "component.button.background.brand.pressed",
-          "component.button.background.brand.subtle.pressed",
           "component.button.background.neutral.pressed",
           "component.button.background.error.pressed"
         ]
@@ -174,7 +180,7 @@
       },
       {
         "name": "loading",
-        "prop": "loading",
+        "prop": "isLoading",
         "description": "Se ve como desactivado y el icono es una rueda que gira, pero conserva el foco. Enter, Espacio y el clic no hacen nada.",
         "tokens": [
           "component.button.background.neutral.disabled",
@@ -190,34 +196,43 @@
       "part": "root",
       "element": "button",
       "optional": false,
-      "description": "El botón. Lleva el fondo, el borde (en outline), el radio, la altura y el anillo de foco."
+      "description": "El botón. Lleva el fondo, el borde (en secondary), el radio, la altura y el anillo de foco."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "TablerIcon",
       "optional": true,
-      "description": "Icono decorativo (aria-hidden). Va a la izquierda o a la derecha del texto, o solo con iconOnly."
-    },
-    {
-      "part": "spinner",
-      "element": "IconLoader2",
-      "optional": true,
-      "description": "Rueda que gira en lugar del icono mientras loading es true. Decorativa (aria-hidden)."
+      "description": "Icono decorativo (aria-hidden) delante del texto (iconStart)."
     },
     {
       "part": "label",
       "element": "texto (children)",
       "optional": true,
       "description": "Texto del botón. Falta solo en los botones de solo icono."
+    },
+    {
+      "part": "icon-end",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono decorativo (aria-hidden) detrás del texto (iconEnd)."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono decorativo (aria-hidden) del botón de solo icono (icon con iconOnly)."
+    },
+    {
+      "part": "spinner",
+      "element": "IconLoader2",
+      "optional": true,
+      "description": "Rueda que gira mientras isLoading es true. Sustituye al icono de delante, al de detrás si solo hay ese, o al del botón de solo icono; si no hay icono, aparece delante del texto. Decorativa (aria-hidden)."
     }
   ],
   "tokens": [
     "component.button.background.brand.default",
     "component.button.background.brand.hover",
     "component.button.background.brand.pressed",
-    "component.button.background.brand.subtle.default",
-    "component.button.background.brand.subtle.hover",
-    "component.button.background.brand.subtle.pressed",
     "component.button.background.neutral.hover",
     "component.button.background.neutral.pressed",
     "component.button.background.neutral.disabled",
@@ -280,7 +295,7 @@
       "El aria-label de un botón de solo icono dice qué hace, no qué dibuja: «Borrar entrenamiento», no «Papelera» ni «Botón».",
       "Lector de pantalla (regla 4): sus iconos son decorativos y están ocultos (aria-hidden). Mientras carga anuncia que está ocupado (aria-busy) y que no se puede usar (aria-disabled).",
       "Teclado (regla 2): mientras carga se bloquea con aria-disabled y no con disabled, para no perder el foco. Pasa su historia Teclado: Tab, Enter, Espacio, el foco visible y el botón que carga.",
-      "Contraste (regla 1): sus 26 parejas de texto, icono y borde sobre su fondo, en reposo, hover y pressed, pasan en docs/contraste.md. El anillo de foco tiene 4,95:1 con el blanco. Lo desactivado está exento.",
+      "Contraste (regla 1): sus 20 parejas de texto, icono y borde sobre su fondo, en reposo, hover y pressed, pasan en docs/contraste.md. El anillo de foco tiene 4,95:1 con el blanco. Lo desactivado está exento.",
       "Zona táctil (regla 5): mide 32, 40 o 48 px de alto (size.control); los de solo icono son cuadrados de esa medida. La historia Teclado mide cada botón (24 × 24 px como mínimo).",
       "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 10 historias, con la regla target-size activada.",
       "Si hay varios botones juntos, deja separación entre ellos con los gap o los space de los tokens, sobre todo con el tamaño sm."

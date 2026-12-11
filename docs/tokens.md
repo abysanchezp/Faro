@@ -132,16 +132,13 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.elevation.md` | `shadow-elevation-md` | `--semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--semantic-elevation-lg` |
 
-## Componentes (155)
+## Componentes (152)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
 | `component.button.background.brand.default` | `bg-button-background-brand` | `--component-button-background-brand-default` |
 | `component.button.background.brand.hover` | `bg-button-background-brand-hover` | `--component-button-background-brand-hover` |
 | `component.button.background.brand.pressed` | `bg-button-background-brand-pressed` | `--component-button-background-brand-pressed` |
-| `component.button.background.brand.subtle.default` | `bg-button-background-brand-subtle` | `--component-button-background-brand-subtle-default` |
-| `component.button.background.brand.subtle.hover` | `bg-button-background-brand-subtle-hover` | `--component-button-background-brand-subtle-hover` |
-| `component.button.background.brand.subtle.pressed` | `bg-button-background-brand-subtle-pressed` | `--component-button-background-brand-subtle-pressed` |
 | `component.button.background.neutral.hover` | `bg-button-background-neutral-hover` | `--component-button-background-neutral-hover` |
 | `component.button.background.neutral.pressed` | `bg-button-background-neutral-pressed` | `--component-button-background-neutral-pressed` |
 | `component.button.background.neutral.disabled` | `bg-button-background-neutral-disabled` | `--component-button-background-neutral-disabled` |

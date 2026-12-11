@@ -1,0 +1,316 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Input",
+  "file": "src/components/Input.tsx",
+  "import": "import { Input } from '../components'",
+  "purpose": "Campo de texto de una línea con su etiqueta visible, una ayuda opcional debajo y un mensaje de error. Sirve para que la persona escriba un dato: su nombre, su correo, su peso…",
+  "neverUseFor": [
+    {
+      "case": "Textos de varias líneas, como una nota o un mensaje al asistente.",
+      "useInstead": "Un área de texto. Faro aún no tiene ese componente."
+    },
+    {
+      "case": "Elegir entre opciones cerradas.",
+      "useInstead": "Un selector, casillas o botones de opción. Faro aún no tiene esos componentes."
+    },
+    {
+      "case": "Mostrar un dato que no se puede cambiar.",
+      "useInstead": "Texto normal, no un campo desactivado."
+    },
+    {
+      "case": "Un campo sin etiqueta visible, solo con placeholder.",
+      "useInstead": "Input con su label: la etiqueta es obligatoria."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Etiqueta visible encima del campo. Es su nombre accesible.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda debajo del campo. Se une al campo con aria-describedby. Si hay error, el error lo sustituye.",
+      "inherited": false
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Mensaje de error. Si existe, el borde se pone rojo, el campo se marca como no válido (aria-invalid) y el mensaje se anuncia con role=\"alert\".",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler decorativo dentro del campo, a la izquierda.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño del campo: 32, 40 o 48 px de alto (size.control). Sustituye al atributo size de HTML.",
+      "inherited": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del campo. Si no se da, se crea uno automático para unir la etiqueta y el mensaje.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía la etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía la etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "HTMLInputTypeAttribute",
+      "default": null,
+      "required": false,
+      "description": "Tipo de dato de HTML: text, email, password, number… Cambia el teclado del móvil y el rol que anuncia el lector.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo de lo que se escribe. Nunca sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string | number | readonly string[]",
+      "default": null,
+      "required": false,
+      "description": "Valor del campo, si lo controla la pantalla. Va con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia el texto.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Desactiva el campo: no recibe el foco ni se puede escribir.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el conjunto (etiqueta, campo y mensaje). Va en el contenedor de fuera, no en el <input>.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, el borde se oscurece. No cambia si está desactivado o con error.",
+        "tokens": [
+          "component.input.border.neutral.hover"
+        ]
+      },
+      {
+        "name": "focus",
+        "description": "Mientras se escribe, la caja muestra el anillo doble (focus-ring-input) y su borde toma el color del foco. Aparece también al hacer clic.",
+        "tokens": [
+          "component.input.border.focus.default",
+          "component.input.border.focus.inverted",
+          "component.input.border-width.focus"
+        ]
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo gris, texto desactivado y cursor de prohibido. No recibe el foco.",
+        "tokens": [
+          "component.input.background.neutral.disabled",
+          "component.input.text.neutral.disabled"
+        ]
+      },
+      {
+        "name": "error",
+        "prop": "error",
+        "description": "Borde rojo y, debajo, el mensaje de error en rojo con un icono de alerta, en lugar de la ayuda. Se anuncia al lector de pantalla en cuanto aparece.",
+        "tokens": [
+          "component.input.border.error",
+          "component.input.text.error",
+          "component.input.icon.error",
+          "component.input.message-icon-size"
+        ]
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Contenedor que apila la etiqueta, la caja y el mensaje. Recibe className."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "Etiqueta visible, unida al campo con htmlFor."
+    },
+    {
+      "part": "field",
+      "element": "div",
+      "optional": false,
+      "description": "Caja con el borde, el fondo, el radio y el anillo de foco. Un clic en cualquier parte de ella pone el foco en el campo."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono decorativo (aria-hidden) a la izquierda del texto, dentro de la caja."
+    },
+    {
+      "part": "control",
+      "element": "input",
+      "optional": false,
+      "description": "El campo donde se escribe. Recibe el resto de props de HTML."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "Ayuda (hint) o error debajo de la caja. Aparece solo si hay alguno de los dos."
+    },
+    {
+      "part": "message-icon",
+      "element": "IconAlertCircle",
+      "optional": true,
+      "description": "Icono de alerta decorativo (aria-hidden) delante del error. Solo aparece con error."
+    }
+  ],
+  "tokens": [
+    "component.input.background.neutral.default",
+    "component.input.background.neutral.disabled",
+    "component.input.text.neutral.default",
+    "component.input.text.neutral.subtle",
+    "component.input.text.neutral.disabled",
+    "component.input.text.error",
+    "component.input.icon.neutral",
+    "component.input.icon.error",
+    "component.input.border.neutral.default",
+    "component.input.border.neutral.hover",
+    "component.input.border.error",
+    "component.input.border.focus.default",
+    "component.input.border.focus.inverted",
+    "component.input.border-width.default",
+    "component.input.border-width.focus",
+    "component.input.radius",
+    "component.input.height.sm",
+    "component.input.height.md",
+    "component.input.height.lg",
+    "component.input.padding-x.sm",
+    "component.input.padding-x.md",
+    "component.input.padding-x.lg",
+    "component.input.gap",
+    "component.input.gap-icon",
+    "component.input.gap-message",
+    "component.input.icon-size.sm",
+    "component.input.icon-size.md",
+    "component.input.icon-size.lg",
+    "component.input.message-icon-size",
+    "component.input.font-size.label",
+    "component.input.font-size.value",
+    "component.input.font-size.message",
+    "component.input.line-height.label",
+    "component.input.line-height.value",
+    "component.input.line-height.message",
+    "component.input.font-weight.label",
+    "component.input.font-weight.value",
+    "component.input.font-weight.message"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Llega al campo y muestra el anillo de foco doble en su caja. No llega si está desactivado."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "key": "Escribir",
+        "action": "Escribe en el campo."
+      },
+      {
+        "key": "Enter",
+        "action": "Envía el formulario en el que está el campo, si lo hay (lo hace el navegador)."
+      }
+    ],
+    "notes": [
+      "El rol es textbox con los tipos de texto (text, email, password…). Otros tipos cambian el rol que anuncia el lector: number es spinbutton y search es searchbox.",
+      "Nombre accesible (regla 3): es siempre su label visible. TypeScript da error si falta el label o si se pone aria-label o aria-labelledby. Una etiqueta vacía la avisa la consola al desarrollar («Faro · Input»). El placeholder es solo un ejemplo.",
+      "Lector de pantalla (regla 4): la ayuda y el error se leen con el campo (aria-describedby). El error marca el campo como no válido (aria-invalid) y se anuncia en cuanto aparece (role=\"alert\"), también al pasar de ayuda a error. Sus iconos son decorativos y están ocultos.",
+      "El error no depende solo del color: lleva un icono de alerta y un texto. El texto tiene que decir qué falla y cómo arreglarlo.",
+      "El componente no marca los campos obligatorios: si lo es, dilo en el label o en la ayuda.",
+      "Teclado (regla 2): el anillo lo pinta la caja (focus-within), así que rodea también el icono. Pasa su historia Teclado: Tab, escribir, el foco visible y el campo desactivado, que se salta.",
+      "Contraste (regla 1): sus 9 parejas pasan en docs/contraste.md: texto, placeholder, ayuda y error con 4,5:1 o más; el icono y los bordes (reposo, hover, error y foco) con 3:1 o más. Lo desactivado está exento.",
+      "Zona táctil (regla 5): la caja mide 32, 40 o 48 px de alto (size.control), y un clic en cualquier parte de ella pone el foco en el campo. La historia Teclado mide cada campo (24 × 24 px como mínimo).",
+      "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 6 historias, con la regla target-size activada."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una rejilla o en un flex.",
+      "Elegir entre las variantes, tamaños e iconos que ya ofrece con sus props.",
+      "Los atributos de HTML del campo: type, autoComplete, inputMode, required, maxLength…"
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño o un estado nuevo, o poner el icono a la derecha.",
+      "Cualquier color, medida, radio, borde, texto o anillo de foco: se cambian en los tokens component.input.",
+      "Cómo toma su nombre accesible o cómo anuncia la ayuda y el error.",
+      "Un campo sin etiqueta visible, o con la etiqueta en otro sitio.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {},
+  "content": {}
+}

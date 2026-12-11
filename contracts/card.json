@@ -1,0 +1,211 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Card",
+  "file": "src/components/Card.tsx",
+  "import": "import { Card } from '../components'",
+  "purpose": "Agrupa en una caja la información de un mismo tema, como un entrenamiento o una comida, con un título, una descripción, un icono y acciones en el pie opcionales.",
+  "neverUseFor": [
+    {
+      "case": "Hacer clicable la tarjeta entera.",
+      "useInstead": "Un Button en el pie (footer). La tarjeta no es un control."
+    },
+    {
+      "case": "Mostrar un aviso o un error que la persona tiene que ver.",
+      "useInstead": "Un componente de aviso. Faro aún no lo tiene."
+    },
+    {
+      "case": "Separar secciones de una pantalla que no son una unidad por sí mismas.",
+      "useInstead": "Un encabezado (<h2>) y espacio entre secciones."
+    },
+    {
+      "case": "Meter una tarjeta dentro de otra.",
+      "useInstead": "Una sola tarjeta con su contenido ordenado."
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Título de la tarjeta. Se pinta como encabezado del nivel de headingLevel.",
+      "inherited": false
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "required": false,
+      "description": "Nivel del encabezado del título: un nivel más que el encabezado bajo el que va la tarjeta. No cambia el tamaño, que lo dan los tokens.",
+      "inherited": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto corto bajo el título.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler decorativo junto al título, dentro de un cuadrado de color suave de marca.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del pie, normalmente uno o dos Button.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'outlined' | 'elevated' | 'filled'",
+      "default": "outlined",
+      "required": false,
+      "description": "Aspecto: con borde (outlined), con sombra (elevated) o con fondo gris suave (filled).",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido principal, entre la cabecera y el pie.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar la tarjeta en la pantalla. Se añaden al final de las del componente.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "article",
+      "optional": false,
+      "description": "La tarjeta. Lleva el fondo, el borde o la sombra, el radio y el relleno."
+    },
+    {
+      "part": "header",
+      "element": "header",
+      "optional": true,
+      "description": "Cabecera con el icono, el título y la descripción. Aparece si hay alguno de los tres."
+    },
+    {
+      "part": "icon-container",
+      "element": "span",
+      "optional": true,
+      "description": "Cuadrado de fondo suave de marca que contiene el icono."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono decorativo (aria-hidden)."
+    },
+    {
+      "part": "title",
+      "element": "h2 | h3 | h4 | h5 | h6",
+      "optional": true,
+      "description": "Título, con el nivel de headingLevel."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto corto bajo el título, en gris."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "Contenido principal (children)."
+    },
+    {
+      "part": "footer",
+      "element": "footer",
+      "optional": true,
+      "description": "Pie con las acciones (footer), que pasan a la línea siguiente si no caben."
+    }
+  ],
+  "tokens": [
+    "component.card.background.neutral.default",
+    "component.card.background.neutral.subtle",
+    "component.card.background.brand.subtle",
+    "component.card.text.neutral.default",
+    "component.card.text.neutral.subtle",
+    "component.card.icon.brand",
+    "component.card.border.neutral",
+    "component.card.border-width",
+    "component.card.radius.default",
+    "component.card.radius.icon",
+    "component.card.padding",
+    "component.card.gap.content",
+    "component.card.gap.header",
+    "component.card.gap.title",
+    "component.card.gap.footer",
+    "component.card.icon-size",
+    "component.card.icon-container-size",
+    "component.card.font-size.title",
+    "component.card.font-size.description",
+    "component.card.line-height.title",
+    "component.card.line-height.description",
+    "component.card.font-weight.title",
+    "component.card.font-weight.description",
+    "component.card.elevation"
+  ],
+  "a11y": {
+    "role": "article",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "La tarjeta no recibe el foco: Tab pasa por los controles que lleva dentro (por ejemplo, los botones del pie) en el orden en que se leen."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Recorre esos mismos controles hacia atrás."
+      }
+    ],
+    "notes": [
+      "Lector de pantalla (regla 4): el título es un encabezado de verdad, y su nivel se elige con headingLevel por la estructura de la pantalla (un nivel más que el encabezado bajo el que va), nunca por el tamaño. Así se puede saltar de tarjeta en tarjeta por encabezados.",
+      "Su icono es decorativo y está oculto (aria-hidden): no lleva texto alternativo porque el título ya dice lo mismo.",
+      "La tarjeta no es un control: no le pongas onClick ni tabIndex. Las acciones van en el pie, con Button. Hoy sus tipos todavía los aceptan, a diferencia de Badge, que ya los rechaza.",
+      "Teclado (regla 2): pasa su historia Teclado, que recorre los botones del pie con Tab y comprueba que la tarjeta no se queda con el foco.",
+      "Contraste (regla 1): sus 5 parejas pasan en docs/contraste.md: el título y la descripción sobre el fondo blanco y sobre el gris suave de filled, y el icono sobre su cuadrado de marca. El borde de outlined es decorativo y está exento.",
+      "Zona táctil (regla 5): no se pulsa. Los botones del pie cumplen por sí mismos.",
+      "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 7 historias, con la regla target-size activada."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una rejilla o en un flex.",
+      "Elegir entre las variantes, tamaños e iconos que ya ofrece con sus props.",
+      "Lo que va dentro (children) y en el pie (footer), siempre con componentes de Faro.",
+      "El nivel del título (headingLevel), según la estructura de la pantalla."
+    ],
+    "mustEscalateToDS": [
+      "Una variante nueva, o una tarjeta que se pulsa entera.",
+      "Cualquier color, medida, radio, borde, sombra o texto: se cambian en los tokens component.card.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {},
+  "content": {}
+}

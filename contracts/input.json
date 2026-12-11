@@ -36,23 +36,31 @@
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Texto de ayuda debajo del campo. Se une al campo con aria-describedby. Si hay error, el error lo sustituye.",
+      "description": "Texto de ayuda debajo del campo. Se une al campo con aria-describedby. Si se muestra el errorMessage, lo sustituye.",
       "inherited": false
     },
     {
-      "name": "error",
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, el valor no es válido: el borde se pone rojo y el campo se marca como no válido (aria-invalid).",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
       "type": "string",
       "default": null,
       "required": false,
-      "description": "Mensaje de error. Si existe, el borde se pone rojo, el campo se marca como no válido (aria-invalid) y el mensaje se anuncia con role=\"alert\".",
+      "description": "Texto que explica el error y cómo arreglarlo. Solo se muestra si invalid es true: entonces sustituye a la ayuda y se anuncia con role=\"alert\". Sin invalid, la consola avisa al desarrollar («Faro · Input»).",
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
-      "description": "Icono de Tabler decorativo dentro del campo, a la izquierda.",
+      "description": "Icono de Tabler decorativo dentro del campo, delante del texto.",
       "inherited": false
     },
     {
@@ -140,7 +148,7 @@
     "intrinsic": [
       {
         "name": "hover",
-        "description": "Con el ratón encima, el borde se oscurece. No cambia si está desactivado o con error.",
+        "description": "Con el ratón encima, el borde se oscurece. No cambia si está desactivado o no es válido.",
         "tokens": [
           "component.input.border.neutral.hover"
         ]
@@ -166,9 +174,9 @@
         ]
       },
       {
-        "name": "error",
-        "prop": "error",
-        "description": "Borde rojo y, debajo, el mensaje de error en rojo con un icono de alerta, en lugar de la ayuda. Se anuncia al lector de pantalla en cuanto aparece.",
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde rojo y aria-invalid. Si además hay errorMessage, aparece debajo en rojo con un icono de alerta, en lugar de la ayuda, y se anuncia al lector de pantalla en cuanto aparece.",
         "tokens": [
           "component.input.border.error",
           "component.input.text.error",
@@ -198,10 +206,10 @@
       "description": "Caja con el borde, el fondo, el radio y el anillo de foco. Un clic en cualquier parte de ella pone el foco en el campo."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "TablerIcon",
       "optional": true,
-      "description": "Icono decorativo (aria-hidden) a la izquierda del texto, dentro de la caja."
+      "description": "Icono decorativo (aria-hidden) delante del texto, dentro de la caja (iconStart)."
     },
     {
       "part": "control",
@@ -213,13 +221,13 @@
       "part": "message",
       "element": "p",
       "optional": true,
-      "description": "Ayuda (hint) o error debajo de la caja. Aparece solo si hay alguno de los dos."
+      "description": "Ayuda (hint) o error (errorMessage, solo con invalid) debajo de la caja. Aparece solo si hay alguno de los dos."
     },
     {
       "part": "message-icon",
       "element": "IconAlertCircle",
       "optional": true,
-      "description": "Icono de alerta decorativo (aria-hidden) delante del error. Solo aparece con error."
+      "description": "Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error."
     }
   ],
   "tokens": [
@@ -285,8 +293,8 @@
     "notes": [
       "El rol es textbox con los tipos de texto (text, email, password…). Otros tipos cambian el rol que anuncia el lector: number es spinbutton y search es searchbox.",
       "Nombre accesible (regla 3): es siempre su label visible. TypeScript da error si falta el label o si se pone aria-label o aria-labelledby. Una etiqueta vacía la avisa la consola al desarrollar («Faro · Input»). El placeholder es solo un ejemplo.",
-      "Lector de pantalla (regla 4): la ayuda y el error se leen con el campo (aria-describedby). El error marca el campo como no válido (aria-invalid) y se anuncia en cuanto aparece (role=\"alert\"), también al pasar de ayuda a error. Sus iconos son decorativos y están ocultos.",
-      "El error no depende solo del color: lleva un icono de alerta y un texto. El texto tiene que decir qué falla y cómo arreglarlo.",
+      "Lector de pantalla (regla 4): la ayuda y el error se leen con el campo (aria-describedby). invalid marca el campo como no válido (aria-invalid), y el errorMessage se anuncia en cuanto aparece (role=\"alert\"), también al pasar de ayuda a error. Sus iconos son decorativos y están ocultos.",
+      "El error no depende solo del color: el errorMessage lleva un icono de alerta y un texto, que tiene que decir qué falla y cómo arreglarlo. Usa invalid sin errorMessage solo si el error ya se explica en otro sitio visible de la pantalla: si no, solo lo marcaría el color del borde.",
       "El componente no marca los campos obligatorios: si lo es, dilo en el label o en la ayuda.",
       "Teclado (regla 2): el anillo lo pinta la caja (focus-within), así que rodea también el icono. Pasa su historia Teclado: Tab, escribir, el foco visible y el campo desactivado, que se salta.",
       "Contraste (regla 1): sus 9 parejas pasan en docs/contraste.md: texto, placeholder, ayuda y error con 4,5:1 o más; el icono y los bordes (reposo, hover, error y foco) con 3:1 o más. Lo desactivado está exento.",

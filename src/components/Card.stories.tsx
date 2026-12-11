@@ -41,7 +41,7 @@ export const ConIconoYPie: Story = {
   name: 'Con icono y pie',
   args: {
     icon: IconBarbell,
-    footer: <Button size="sm" icon={IconPlayerPlay}>Empezar</Button>,
+    footer: <Button size="sm" iconStart={IconPlayerPlay}>Empezar</Button>,
   },
 }
 
@@ -77,7 +77,7 @@ export const Teclado: Story = {
     icon: IconBarbell,
     footer: (
       <>
-        <Button size="sm" icon={IconPlayerPlay}>Empezar</Button>
+        <Button size="sm" iconStart={IconPlayerPlay}>Empezar</Button>
         <Button size="sm" variant="ghost">Más tarde</Button>
       </>
     ),

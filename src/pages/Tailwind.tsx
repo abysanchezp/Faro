@@ -174,17 +174,16 @@ function Tailwind() {
 
         <h3 className="mb-3 text-lg font-semibold">Button</h3>
         <div className="flex flex-wrap items-center gap-3">
-          <Button icon={IconPlus}>Solid</Button>
-          <Button variant="soft">Soft</Button>
-          <Button variant="outline">Outline</Button>
+          <Button iconStart={IconPlus}>Primary</Button>
+          <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="danger" icon={IconTrash}>Danger</Button>
+          <Button variant="error" iconStart={IconTrash}>Error</Button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <Button size="sm">Pequeño</Button>
           <Button size="md">Mediano</Button>
-          <Button size="lg" icon={IconPlayerPlay} iconPosition="right">Grande</Button>
-          <Button loading>Guardando</Button>
+          <Button size="lg" iconEnd={IconPlayerPlay}>Grande</Button>
+          <Button isLoading>Guardando</Button>
           <Button disabled>Desactivado</Button>
         </div>
 
@@ -203,7 +202,7 @@ function Tailwind() {
             icon={IconBarbell}
             title="Fuerza: tren inferior"
             description="45 minutos · 6 ejercicios"
-            footer={<Button size="sm" icon={IconPlayerPlay}>Empezar</Button>}
+            footer={<Button size="sm" iconStart={IconPlayerPlay}>Empezar</Button>}
           >
             <p className="text-sm">Sentadillas, zancadas y puente de glúteo para cuidar la densidad ósea.</p>
           </Card>

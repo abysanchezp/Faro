@@ -143,9 +143,6 @@
   --color-button-background-brand: var(--component-button-background-brand-default);
   --color-button-background-brand-hover: var(--component-button-background-brand-hover);
   --color-button-background-brand-pressed: var(--component-button-background-brand-pressed);
-  --color-button-background-brand-subtle: var(--component-button-background-brand-subtle-default);
-  --color-button-background-brand-subtle-hover: var(--component-button-background-brand-subtle-hover);
-  --color-button-background-brand-subtle-pressed: var(--component-button-background-brand-subtle-pressed);
   --color-button-background-neutral-hover: var(--component-button-background-neutral-hover);
   --color-button-background-neutral-pressed: var(--component-button-background-neutral-pressed);
   --color-button-background-neutral-disabled: var(--component-button-background-neutral-disabled);

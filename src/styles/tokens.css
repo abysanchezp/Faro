@@ -315,9 +315,6 @@
   --component-button-background-brand-default: var(--semantic-color-background-brand-default);
   --component-button-background-brand-hover: var(--semantic-color-background-brand-hover);
   --component-button-background-brand-pressed: var(--semantic-color-background-brand-pressed);
-  --component-button-background-brand-subtle-default: var(--semantic-color-background-brand-subtle-default);
-  --component-button-background-brand-subtle-hover: var(--semantic-color-background-brand-subtle-hover);
-  --component-button-background-brand-subtle-pressed: var(--semantic-color-background-brand-subtle-pressed);
   --component-button-background-neutral-hover: var(--semantic-color-background-neutral-hover);
   --component-button-background-neutral-pressed: var(--semantic-color-background-neutral-pressed);
   --component-button-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);

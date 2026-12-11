@@ -119,7 +119,7 @@ function Antes() {
         <h1 className="flex-1 text-lg font-semibold">Asistente</h1>
         <Badge color="success" size="sm">En línea</Badge>
         {!vacio && (
-          <Button variant="ghost" size="sm" icon={IconTrash} onClick={vaciar}>
+          <Button variant="ghost" size="sm" iconStart={IconTrash} onClick={vaciar}>
             Vaciar
           </Button>
         )}
@@ -134,7 +134,7 @@ function Antes() {
               title="¿En qué te ayudo hoy?"
               description="Pregúntame por tus entrenamientos, tus comidas o cómo te sientes."
               footer={sugerencias.map(({ texto, icono }) => (
-                <Button key={texto} variant="outline" size="sm" icon={icono} onClick={() => enviar(texto)}>
+                <Button key={texto} variant="secondary" size="sm" iconStart={icono} onClick={() => enviar(texto)}>
                   {texto}
                 </Button>
               ))}
@@ -172,7 +172,7 @@ function Antes() {
           iconOnly
           icon={IconSend}
           aria-label="Enviar"
-          loading={pensando}
+          isLoading={pensando}
           disabled={!borrador.trim()}
         />
       </form>

@@ -213,7 +213,7 @@ function Tailwind() {
             icon={IconApple}
             title="Comida"
             description="Rica en hierro"
-            footer={<Badge color="error" icon={IconDroplet}>Hierro</Badge>}
+            footer={<Badge color="brand" icon={IconDroplet}>Hierro</Badge>}
           >
             <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>
           </Card>

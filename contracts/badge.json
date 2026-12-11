@@ -41,10 +41,10 @@
     },
     {
       "name": "variant",
-      "type": "'soft' | 'solid' | 'outline'",
-      "default": "soft",
+      "type": "'primary' | 'secondary' | 'ghost'",
+      "default": "ghost",
       "required": false,
-      "description": "Aspecto: fondo suave (soft), fondo fuerte con texto blanco (solid) o solo borde (outline).",
+      "description": "Peso visual, según docs/prop-map.md. El rol lo da color; variant solo cambia cómo se pinta: fondo fuerte con texto blanco (primary), solo borde (secondary) o fondo suave (ghost).",
       "inherited": false
     },
     {
@@ -56,7 +56,7 @@
       "inherited": false
     },
     {
-      "name": "icon",
+      "name": "iconStart",
       "type": "TablerIcon",
       "default": null,
       "required": false,
@@ -84,10 +84,10 @@
       "description": "La etiqueta. Lleva el fondo o el borde, el radio y el relleno. Su texto no se parte en dos líneas."
     },
     {
-      "part": "icon",
+      "part": "icon-start",
       "element": "TablerIcon",
       "optional": true,
-      "description": "Icono decorativo (aria-hidden) delante del texto."
+      "description": "Icono decorativo (aria-hidden) delante del texto (iconStart)."
     },
     {
       "part": "label",
@@ -157,7 +157,7 @@
       "No es un control (reglas 2 y 5): no acepta onClick ni tabIndex (TypeScript da error), así que nunca recibe el foco. Si algo se tiene que pulsar, es un Button. Su historia Teclado comprueba que Tab se la salta.",
       "Nombre y lector de pantalla (reglas 3 y 4): el texto es obligatorio y su icono es decorativo y está oculto (aria-hidden).",
       "El color no es lo único que da la información: el texto tiene que decir el estado por sí mismo («Completado», no un punto verde).",
-      "Contraste (regla 1): sus 42 parejas pasan en docs/contraste.md: texto e icono sobre su fondo suave (soft) y sobre su fondo fuerte (solid), y texto, icono y borde sobre el blanco (outline), en los seis colores.",
+      "Contraste (regla 1): sus 42 parejas pasan en docs/contraste.md: texto e icono sobre su fondo suave (ghost) y sobre su fondo fuerte (primary), y texto, icono y borde sobre el blanco (secondary), en los seis colores.",
       "Zona táctil (regla 5): no se aplica, porque no se pulsa. La regla target-size no la marca.",
       "Su texto no se parte en dos líneas: con un texto largo, en una pantalla estrecha, podría salirse. Mantén el texto corto.",
       "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 6 historias, con la regla target-size activada."

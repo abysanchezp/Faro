@@ -19,12 +19,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
   - Card usa un grupo: `card.gap.content`, `card.gap.header`…
   - Input mezcla un token suelto con nombres compuestos: `input.gap`, `input.gap-icon` e `input.gap-message`. Además, `input.gap` (el hueco entre la etiqueta y la caja) no dice qué separa.
 - **Valores repetidos:** `button.icon-size.lg` e `input.icon-size.lg` valen lo mismo que `md`, y `button.gap.lg` vale lo mismo que `gap.md`. Hay que confirmar si es a propósito.
-- **El grosor del trazo de los iconos es un número fijo:**
-  - `stroke={2}` en Button, Badge y el icono de error de Input;
-  - `stroke={1.75}` en el icono de Input y en Card.
-
-  Debería salir de un token.
-- **No hay tokens de movimiento.** `transition-colors` usa la duración de Tailwind, y la rueda de carga de Button usa `animate-spin`.
 
 ## Componentes
 
@@ -45,6 +39,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Documentación
 
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.
+- **Las páginas «Primitivos» y «Semánticos» de Storybook no enseñan los tokens nuevos** de grosor de trazo, movimiento y ancho máximo. Solo aparecen en la sección de tokens de componente. Hay que añadirles una sección propia.
 - **La tabla «Estado del proyecto» del `README.md` está desactualizada:** marca como pendientes la configuración, los tokens y los componentes base, que ya están hechos.
 
 ## Repositorio

@@ -7,6 +7,7 @@ Cada token semántico y de componente tiene una **clase de Tailwind** con su nom
 - **La clase de la tabla es la principal**, pero la misma variable sirve con otras utilidades del mismo tipo. Por ejemplo, un color de fondo también funciona con `text-` o `border-`, y un espaciado con `p-`, `m-`, `gap-`, `w-` o `h-`.
 - **El valor en reposo (`default`) no se repite en la clase:** `semantic.color.background.brand.default` es `bg-background-brand`.
 - **Los tres tokens de un estilo de texto (tamaño, interlineado y peso) comparten una clase:** `text-heading` aplica los tres a la vez.
+- **Los dos tokens de una rueda de carga (duración y curva) comparten una clase:** `animate-button-spinner` la hace girar con los dos.
 - **Los tokens primitivos no tienen clase:** solo existen como variables CSS en `src/styles/tokens.css`, para que los usen los otros niveles.
 
 ## Anillo de foco
@@ -19,7 +20,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `focus-ring-button` | `component.button.border.focus.default` | `component.button.border.focus.inverted` | `component.button.border-width.focus` |
 | `focus-ring-input` | `component.input.border.focus.default` | `component.input.border.focus.inverted` | `component.input.border-width.focus` |
 
-## Semánticos (108)
+## Semánticos (115)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -128,11 +129,18 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.size.icon.md` | `size-size-icon-md` | `--semantic-size-icon-md` |
 | `semantic.size.icon.lg` | `size-size-icon-lg` | `--semantic-size-icon-lg` |
 | `semantic.size.icon-container` | `size-size-icon-container` | `--semantic-size-icon-container` |
+| `semantic.size.container.sm` | `max-w-size-container-sm` | `--semantic-size-container-sm` |
 | `semantic.elevation.sm` | `shadow-elevation-sm` | `--semantic-elevation-sm` |
 | `semantic.elevation.md` | `shadow-elevation-md` | `--semantic-elevation-md` |
 | `semantic.elevation.lg` | `shadow-elevation-lg` | `--semantic-elevation-lg` |
+| `semantic.stroke-width.default` | `stroke-width-default` | `--semantic-stroke-width-default` |
+| `semantic.stroke-width.thin` | `stroke-width-thin` | `--semantic-stroke-width-thin` |
+| `semantic.motion.duration.fast` | `duration-motion-fast` | `--semantic-motion-duration-fast` |
+| `semantic.motion.duration.slow` | `duration-motion-slow` | `--semantic-motion-duration-slow` |
+| `semantic.motion.easing.standard` | `ease-motion-standard` | `--semantic-motion-easing-standard` |
+| `semantic.motion.easing.linear` | `ease-motion-linear` | `--semantic-motion-easing-linear` |
 
-## Componentes (152)
+## Componentes (163)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -175,6 +183,11 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.button.font-size` | `text-button` | `--component-button-font-size` |
 | `component.button.line-height` | `text-button` | `--component-button-line-height` |
 | `component.button.font-weight` | `text-button` | `--component-button-font-weight` |
+| `component.button.icon-stroke` | `stroke-width-button-icon-stroke` | `--component-button-icon-stroke` |
+| `component.button.transition.duration` | `duration-button-transition` | `--component-button-transition-duration` |
+| `component.button.transition.easing` | `ease-button-transition` | `--component-button-transition-easing` |
+| `component.button.spinner.duration` | `animate-button-spinner` | `--component-button-spinner-duration` |
+| `component.button.spinner.easing` | `animate-button-spinner` | `--component-button-spinner-easing` |
 | `component.input.background.neutral.default` | `bg-input-background-neutral` | `--component-input-background-neutral-default` |
 | `component.input.background.neutral.disabled` | `bg-input-background-neutral-disabled` | `--component-input-background-neutral-disabled` |
 | `component.input.text.neutral.default` | `text-input-text-neutral` | `--component-input-text-neutral-default` |
@@ -213,6 +226,10 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.input.font-weight.label` | `text-input-label` | `--component-input-font-weight-label` |
 | `component.input.font-weight.value` | `text-input-value` | `--component-input-font-weight-value` |
 | `component.input.font-weight.message` | `text-input-message` | `--component-input-font-weight-message` |
+| `component.input.icon-stroke` | `stroke-width-input-icon-stroke` | `--component-input-icon-stroke` |
+| `component.input.message-icon-stroke` | `stroke-width-input-message-icon-stroke` | `--component-input-message-icon-stroke` |
+| `component.input.transition.duration` | `duration-input-transition` | `--component-input-transition-duration` |
+| `component.input.transition.easing` | `ease-input-transition` | `--component-input-transition-easing` |
 | `component.card.background.neutral.default` | `bg-card-background-neutral` | `--component-card-background-neutral-default` |
 | `component.card.background.neutral.subtle` | `bg-card-background-neutral-subtle` | `--component-card-background-neutral-subtle` |
 | `component.card.background.brand.subtle` | `bg-card-background-brand-subtle` | `--component-card-background-brand-subtle` |
@@ -237,6 +254,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.card.font-weight.title` | `text-card-title` | `--component-card-font-weight-title` |
 | `component.card.font-weight.description` | `text-card-description` | `--component-card-font-weight-description` |
 | `component.card.elevation` | `shadow-card-elevation` | `--component-card-elevation` |
+| `component.card.icon-stroke` | `stroke-width-card-icon-stroke` | `--component-card-icon-stroke` |
 | `component.badge.background.neutral.subtle` | `bg-badge-background-neutral-subtle` | `--component-badge-background-neutral-subtle` |
 | `component.badge.background.neutral.inverted` | `bg-badge-background-neutral-inverted` | `--component-badge-background-neutral-inverted` |
 | `component.badge.background.brand.subtle` | `bg-badge-background-brand-subtle` | `--component-badge-background-brand-subtle` |
@@ -288,3 +306,4 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.badge.font-size` | `text-badge` | `--component-badge-font-size` |
 | `component.badge.line-height` | `text-badge` | `--component-badge-line-height` |
 | `component.badge.font-weight` | `text-badge` | `--component-badge-font-weight` |
+| `component.badge.icon-stroke` | `stroke-width-badge-icon-stroke` | `--component-badge-icon-stroke` |

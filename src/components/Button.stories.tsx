@@ -32,7 +32,7 @@ export const PorDefecto: Story = {}
 
 export const Variantes: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button {...args} variant="primary">Primary</Button>
       <Button {...args} variant="secondary">Secondary</Button>
       <Button {...args} variant="ghost">Ghost</Button>
@@ -44,7 +44,7 @@ export const Variantes: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button {...args} size="sm">Pequeño</Button>
       <Button {...args} size="md">Mediano</Button>
       <Button {...args} size="lg">Grande</Button>
@@ -55,7 +55,7 @@ export const Tamanos: Story = {
 export const ConIcono: Story = {
   name: 'Con icono',
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button iconStart={IconPlus}>Icono delante</Button>
       <Button iconEnd={IconArrowRight}>Icono detrás</Button>
       <Button variant="secondary" iconStart={IconPlayerPlay} iconEnd={IconArrowRight}>Los dos</Button>
@@ -66,7 +66,7 @@ export const ConIcono: Story = {
 
 export const Estados: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button {...args}>Normal</Button>
       <Button {...args} isLoading>Guardando</Button>
       <Button variant="secondary" iconEnd={IconArrowRight} isLoading>Siguiente</Button>
@@ -87,7 +87,7 @@ export const SoloIcono: Story = {
 export const SoloIconoVariantes: Story = {
   name: 'Solo icono: variantes',
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button iconOnly icon={IconPlus} aria-label="Añadir" variant="primary" />
       <Button iconOnly icon={IconPlayerPlay} aria-label="Empezar" variant="secondary" />
       <Button iconOnly icon={IconSettings} aria-label="Ajustes" variant="ghost" />
@@ -99,7 +99,7 @@ export const SoloIconoVariantes: Story = {
 export const SoloIconoTamanos: Story = {
   name: 'Solo icono: tamaños y estados',
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button iconOnly icon={IconPlus} aria-label="Añadir" size="sm" />
       <Button iconOnly icon={IconPlus} aria-label="Añadir" size="md" />
       <Button iconOnly icon={IconPlus} aria-label="Añadir" size="lg" />
@@ -124,7 +124,7 @@ const alGuardarCargando = fn()
  */
 export const Teclado: Story = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-space-md">
       <Button onClick={alGuardar}>Guardar</Button>
       <Button variant="secondary">Cancelar</Button>
       <Button variant="error" iconOnly icon={IconTrash} aria-label="Borrar" />

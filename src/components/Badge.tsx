@@ -90,7 +90,7 @@ export function Badge({
       className={`inline-flex items-center rounded-badge-radius text-badge whitespace-nowrap ${estilo.etiqueta} ${etiqueta} ${className}`}
       {...resto}
     >
-      {Icono && <Icono stroke={2} aria-hidden="true" className={`size-badge-icon-size shrink-0 ${estilo.icono}`} />}
+      {Icono && <Icono aria-hidden="true" className={`size-badge-icon-size shrink-0 stroke-width-badge-icon-stroke ${estilo.icono}`} />}
       {children}
     </span>
   )

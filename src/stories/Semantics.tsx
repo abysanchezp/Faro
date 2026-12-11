@@ -406,6 +406,12 @@ function ComponentSample({ path, type, value }: { path: string; type?: string; v
   if (type === 'fontWeight') {
     return <span style={{ fontFamily: sans, fontWeight: resolve<number>(value), fontSize: '1.25rem' }}>Aa</span>
   }
+  if (type === 'number') {
+    return <IconHeartbeat className="size-8 text-gray-900" stroke={resolve<number>(value)} aria-hidden />
+  }
+  if (type === 'duration' || type === 'cubicBezier') {
+    return null
+  }
   const dimension = cssDimension(resolve<DtcgDimension>(value))
   if (path.includes('radius')) {
     return <div className="size-10 border-2 border-blue-600 bg-blue-100" style={{ borderRadius: dimension }} />
@@ -426,6 +432,9 @@ function valueLabel(type: string | undefined, value: unknown) {
   if (type === 'color') return resolve<DtcgColor>(value).hex
   if (type === 'fontWeight') return String(resolve<number>(value))
   if (type === 'dimension') return pxLabel(resolve<DtcgDimension>(value))
+  if (type === 'number') return String(resolve<number>(value))
+  if (type === 'duration') return cssDimension(resolve<DtcgDimension>(value))
+  if (type === 'cubicBezier') return `cubic-bezier(${resolve<number[]>(value).join(', ')})`
   return ''
 }
 

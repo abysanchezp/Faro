@@ -63,7 +63,7 @@ export function Card({
         <header className="flex items-start gap-card-gap-header">
           {Icono && (
             <span className="flex size-card-icon-container-size shrink-0 items-center justify-center rounded-card-radius-icon bg-card-background-brand-subtle text-card-icon-brand">
-              <Icono stroke={1.75} aria-hidden="true" className="size-card-icon-size" />
+              <Icono aria-hidden="true" className="size-card-icon-size stroke-width-card-icon-stroke" />
             </span>
           )}
           <div className="flex flex-col gap-card-gap-title">

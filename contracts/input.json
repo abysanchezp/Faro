@@ -268,7 +268,11 @@
     "component.input.line-height.message",
     "component.input.font-weight.label",
     "component.input.font-weight.value",
-    "component.input.font-weight.message"
+    "component.input.font-weight.message",
+    "component.input.icon-stroke",
+    "component.input.message-icon-stroke",
+    "component.input.transition.duration",
+    "component.input.transition.easing"
   ],
   "a11y": {
     "role": "textbox",

@@ -33,10 +33,10 @@
     },
     {
       "name": "color",
-      "type": "'gray' | 'teal' | 'green' | 'amber' | 'red' | 'blue'",
-      "default": "gray",
+      "type": "'neutral' | 'brand' | 'success' | 'warning' | 'error' | 'info'",
+      "default": "neutral",
       "required": false,
-      "description": "Color de la etiqueta. Cada uno usa un rol semántico: gray → neutral, teal → brand, green → success, amber → warning, red → error y blue → info.",
+      "description": "Rol de color de la etiqueta, con el mismo nombre que sus tokens: neutral (gris), brand (marca), success (hecho o correcto), warning (pendiente o atención), error (problema) e info (información). Elige por lo que significa, no por el color que se ve.",
       "inherited": false
     },
     {

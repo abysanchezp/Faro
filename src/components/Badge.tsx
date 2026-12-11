@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react'
 // Los colores, medidas, radios y textos salen de los tokens de componente de
 // tokens/tokens.json (component.badge). La tabla de clases está en docs/tokens.md.
 
-type Color = 'gray' | 'teal' | 'green' | 'amber' | 'red' | 'blue'
+type Color = 'neutral' | 'brand' | 'success' | 'warning' | 'error' | 'info'
 type Variante = 'soft' | 'solid' | 'outline'
 type Tamano = 'sm' | 'md'
 
@@ -12,7 +12,7 @@ type Tamano = 'sm' | 'md'
 // sin que se pueda usar con el teclado (reglas 2 y 5 de docs/accesibilidad.md).
 // Si algo tiene que pulsarse, es un Button.
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onClick' | 'tabIndex'> {
-  /** Color de la etiqueta. Por defecto, 'gray'. */
+  /** Rol de color de la etiqueta: el mismo nombre que sus tokens. Por defecto, 'neutral'. */
   color?: Color
   /** Aspecto de la etiqueta. Por defecto, 'soft'. */
   variant?: Variante
@@ -28,35 +28,35 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onCli
 }
 
 // Las clases van escritas enteras para que Tailwind las encuentre.
-// Cada color de la prop color usa los tokens de su rol semántico:
-// gray → neutral, teal → brand, green → success, amber → warning, red → error y blue → info.
+// Cada valor de la prop color es un rol semántico y usa los tokens de ese mismo rol
+// (por ejemplo, color="success" usa component.badge.*.success).
 const colores: Record<Color, Record<Variante, { etiqueta: string; icono: string }>> = {
-  gray: {
+  neutral: {
     soft: { etiqueta: 'bg-badge-background-neutral-subtle text-badge-text-neutral', icono: 'text-badge-icon-neutral' },
     solid: { etiqueta: 'bg-badge-background-neutral-inverted text-badge-text-neutral-inverted', icono: 'text-badge-icon-neutral-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-neutral text-badge-text-neutral', icono: 'text-badge-icon-neutral' },
   },
-  teal: {
+  brand: {
     soft: { etiqueta: 'bg-badge-background-brand-subtle text-badge-text-brand', icono: 'text-badge-icon-brand' },
     solid: { etiqueta: 'bg-badge-background-brand text-badge-text-brand-inverted', icono: 'text-badge-icon-brand-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-brand text-badge-text-brand', icono: 'text-badge-icon-brand' },
   },
-  green: {
+  success: {
     soft: { etiqueta: 'bg-badge-background-success-subtle text-badge-text-success', icono: 'text-badge-icon-success' },
     solid: { etiqueta: 'bg-badge-background-success text-badge-text-success-inverted', icono: 'text-badge-icon-success-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-success text-badge-text-success', icono: 'text-badge-icon-success' },
   },
-  amber: {
+  warning: {
     soft: { etiqueta: 'bg-badge-background-warning-subtle text-badge-text-warning', icono: 'text-badge-icon-warning' },
     solid: { etiqueta: 'bg-badge-background-warning text-badge-text-warning-inverted', icono: 'text-badge-icon-warning-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-warning text-badge-text-warning', icono: 'text-badge-icon-warning' },
   },
-  red: {
+  error: {
     soft: { etiqueta: 'bg-badge-background-error-subtle text-badge-text-error', icono: 'text-badge-icon-error' },
     solid: { etiqueta: 'bg-badge-background-error text-badge-text-error-inverted', icono: 'text-badge-icon-error-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-error text-badge-text-error', icono: 'text-badge-icon-error' },
   },
-  blue: {
+  info: {
     soft: { etiqueta: 'bg-badge-background-info-subtle text-badge-text-info', icono: 'text-badge-icon-info' },
     solid: { etiqueta: 'bg-badge-background-info text-badge-text-info-inverted', icono: 'text-badge-icon-info-inverted' },
     outline: { etiqueta: 'border-solid border-width-badge-border-width border-badge-border-info text-badge-text-info', icono: 'text-badge-icon-info' },
@@ -70,7 +70,7 @@ const tamanos: Record<Tamano, string> = {
 }
 
 export function Badge({
-  color = 'gray',
+  color = 'neutral',
   variant = 'soft',
   size = 'md',
   icon: Icono,

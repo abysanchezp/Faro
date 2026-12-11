@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abysanchezp/Faro/contracts/contract.schema.json",
+  "title": "Contrato de componente de Faro",
+  "description": "Define cómo es el contrato de cualquier componente de Faro: qué es, cuándo se usa y cuándo no, qué acepta, cómo está hecho, qué tokens usa, cómo es accesible y quién puede cambiarlo. Cada componente de src/components tiene un contrato en contracts/<Nombre>.json que cumple este esquema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "file",
+    "import",
+    "purpose",
+    "neverUseFor",
+    "props",
+    "states",
+    "anatomy",
+    "tokens",
+    "a11y",
+    "usage",
+    "governance"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Ruta a este esquema, para que los editores validen el contrato mientras se escribe. Por ejemplo, ./contract.schema.json.",
+      "type": "string"
+    },
+    "name": {
+      "description": "Nombre del componente, en inglés y en PascalCase, igual que en el código. Por ejemplo, Button.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "file": {
+      "description": "Archivo del componente, desde la raíz del repositorio. Por ejemplo, src/components/Button.tsx.",
+      "type": "string",
+      "pattern": "^src/components/[A-Z][A-Za-z0-9]*\\.tsx$"
+    },
+    "import": {
+      "description": "Línea con la que se importa el componente. Por ejemplo, import { Button } from '../components'.",
+      "type": "string",
+      "pattern": "^import \\{ [A-Z][A-Za-z0-9]*(, [A-Za-z][A-Za-z0-9]*)* \\} from '[^']+'$"
+    },
+    "purpose": {
+      "description": "Para qué sirve el componente, en una o dos frases en español.",
+      "type": "string",
+      "minLength": 10
+    },
+    "neverUseFor": {
+      "description": "Casos en los que no se usa este componente, y qué usar en su lugar.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case", "useInstead"],
+        "properties": {
+          "case": {
+            "description": "Situación en la que no se usa el componente.",
+            "type": "string",
+            "minLength": 1
+          },
+          "useInstead": {
+            "description": "Qué usar en su lugar: otro componente de Faro, un elemento HTML o «nada». Si aún no existe, se dice.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "props": {
+      "description": "Propiedades que acepta el componente, tanto las propias como las que hereda de HTML.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "default", "required", "description", "inherited"],
+        "properties": {
+          "name": {
+            "description": "Nombre del prop, tal como se escribe en el código. Por ejemplo, variant o aria-label.",
+            "type": "string",
+            "pattern": "^([a-z][A-Za-z0-9]*|aria-[a-z]+|data-[a-z-]+)$"
+          },
+          "type": {
+            "description": "Tipo de TypeScript del prop. Por ejemplo, 'solid' | 'outline' o boolean.",
+            "type": "string",
+            "minLength": 1
+          },
+          "default": {
+            "description": "Valor por defecto. null si no tiene.",
+            "type": ["string", "number", "boolean", "null"]
+          },
+          "required": {
+            "description": "true si el prop es obligatorio. Puede depender de otro prop: entonces se explica en description.",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Qué hace el prop, en español.",
+            "type": "string",
+            "minLength": 1
+          },
+          "inherited": {
+            "description": "true si el prop viene de HTML (por ejemplo onClick o disabled de <button>); false si es propio de Faro.",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "states": {
+      "description": "Estados en los que puede estar el componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intrinsic", "authored"],
+      "properties": {
+        "intrinsic": {
+          "description": "Estados que pone el navegador por la interacción de la persona: ratón encima, pulsado, foco… No se controlan con props.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/state" }
+        },
+        "authored": {
+          "description": "Estados que decide quien usa el componente, con un prop: desactivado, cargando, error…",
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/state" },
+              { "required": ["prop"] }
+            ]
+          }
+        }
+      }
+    },
+    "anatomy": {
+      "description": "Partes de las que está hecho el componente, de fuera hacia dentro.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part", "element", "optional", "description"],
+        "properties": {
+          "part": {
+            "description": "Nombre de la parte, en inglés y en minúsculas. Por ejemplo, root, icon o label.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "element": {
+            "description": "Elemento HTML o componente que la dibuja. Por ejemplo, button, span o TablerIcon.",
+            "type": "string",
+            "minLength": 1
+          },
+          "optional": {
+            "description": "true si la parte solo aparece en algunos casos (por ejemplo, el icono).",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Qué es la parte y cuándo aparece, en español.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "tokens": {
+      "description": "Tokens de la capa component de tokens/tokens.json que usa el componente, con su ruta completa. Por ejemplo, component.button.background.brand.default.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^component\\.[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+      }
+    },
+    "a11y": {
+      "description": "Cómo es accesible el componente, según docs/accesibilidad.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "keyboard", "notes"],
+      "properties": {
+        "role": {
+          "description": "Rol que anuncia el lector de pantalla (button, textbox, article…), o none si no tiene un rol propio.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keyboard": {
+          "description": "Teclas con las que se usa y qué hace cada una. Vacío si no se puede usar con el teclado porque no es interactivo.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "action"],
+            "properties": {
+              "key": {
+                "description": "Tecla o combinación. Por ejemplo, Tab, Enter, Espacio, Esc o Mayúsculas + Tab.",
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "description": "Qué hace esa tecla en el componente.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "notes": {
+          "description": "Otras decisiones de accesibilidad: nombre accesible, iconos ocultos, anuncios al lector, zona táctil…",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "usage": {
+      "description": "Si el componente sirve en cualquier pantalla o solo en algunas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope"],
+      "properties": {
+        "scope": {
+          "description": "general: se puede usar en cualquier pantalla. specific: solo tiene sentido en algunos sitios, que se indican en where.",
+          "enum": ["general", "specific"]
+        },
+        "where": {
+          "description": "Dónde tiene sentido el componente si es specific. Por ejemplo, la pantalla del asistente.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "if": { "properties": { "scope": { "const": "specific" } } },
+      "then": { "required": ["where"] },
+      "else": { "not": { "required": ["where"] } }
+    },
+    "governance": {
+      "description": "Quién puede cambiar qué: lo que se puede adaptar en una pantalla y lo que hay que pedir al design system.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mayExtendLocally", "mustEscalateToDS"],
+      "properties": {
+        "mayExtendLocally": {
+          "description": "Lo que una pantalla puede ajustar por su cuenta, sin cambiar el componente. Por ejemplo, su colocación con className.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "mustEscalateToDS": {
+          "description": "Lo que no se cambia en una pantalla: hay que pedirlo al design system, con una PR sobre el componente o sus tokens.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "composedOf": {
+      "description": "Otros componentes de Faro que usa por dentro. Por ejemplo, Card puede llevar Button en su pie.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+    },
+    "exceptions": {
+      "description": "Reglas del design system que el componente no cumple todavía, o que cumple de otra forma, y por qué.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "description", "reason"],
+        "properties": {
+          "rule": {
+            "description": "Regla afectada. Por ejemplo, ADR-001 principio 1 o docs/accesibilidad.md regla 2.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "description": "Qué es lo que no cumple, o cómo lo cumple de otra forma.",
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "description": "Por qué se acepta la excepción y, si es temporal, qué falta para quitarla.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "guidelines": {
+      "description": "Cómo se usa bien el componente y cómo se combina con otros.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "do": {
+          "description": "Buenas prácticas al usarlo.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dont": {
+          "description": "Errores que hay que evitar al usarlo.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "combinations": {
+          "description": "Cómo se combina con otros componentes.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["with", "guidance"],
+            "properties": {
+              "with": {
+                "description": "Componente con el que se combina.",
+                "type": "string",
+                "pattern": "^[A-Z][A-Za-z0-9]*$"
+              },
+              "guidance": {
+                "description": "Cómo se combinan bien.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "content": {
+      "description": "Cómo se escribe el texto del componente: tono, longitud, mayúsculas…",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "description": "Reglas de escritura del texto.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "maxLength": {
+          "description": "Número máximo de caracteres recomendado, si lo hay.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "examples": {
+          "description": "Ejemplos de texto bien y mal escrito.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["correct", "incorrect"],
+            "properties": {
+              "correct": {
+                "description": "Texto bien escrito.",
+                "type": "string",
+                "minLength": 1
+              },
+              "incorrect": {
+                "description": "Texto mal escrito que hay que evitar.",
+                "type": "string",
+                "minLength": 1
+              },
+              "why": {
+                "description": "Por qué uno es mejor que el otro.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "description": "Un estado del componente.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "description": "Nombre del estado, en inglés. Por ejemplo, hover, pressed, focus-visible, disabled, loading o error.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*$"
+        },
+        "description": {
+          "description": "Qué cambia en el componente en este estado.",
+          "type": "string",
+          "minLength": 1
+        },
+        "prop": {
+          "description": "Prop que activa el estado. Obligatorio en los estados authored. Por ejemplo, loading.",
+          "type": "string"
+        },
+        "tokens": {
+          "description": "Tokens de la capa component que cambian en este estado.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^component\\.[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          }
+        }
+      }
+    }
+  }
+}

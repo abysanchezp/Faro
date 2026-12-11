@@ -31,8 +31,9 @@ Las decisiones del design system viven en `docs/adr/`, cada una en su propio arc
 
 - **Léelas antes de proponer** cualquier cambio que afecte al alcance de Faro o a sus principios.
 - **Nunca las contradigas sin escribir un ADR nuevo.** Si un cambio va en contra de una decisión, no lo hagas: avisa y propón un ADR que la sustituya o la amplíe.
-- **Apunta cada ADR nuevo en esta lista**, en la misma PR que lo crea.
+- **Apunta cada ADR nuevo en esta tabla**, con una fila por ADR, en la misma PR que lo crea.
 
 | ADR | Título | Estado |
 |---|---|---|
 | [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |
+| [ADR-002](docs/adr/002-api.md) | Nombres de props y variantes | Propuesto |

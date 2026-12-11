@@ -9,6 +9,7 @@ import { useId, useRef, type InputHTMLAttributes } from 'react'
 
 type Tamano = 'sm' | 'md' | 'lg'
 
+// Nombres de props según docs/prop-map.md.
 // Nombre accesible (regla 3 de docs/accesibilidad.md): el nombre del campo es siempre su
 // etiqueta visible (label). No acepta aria-label ni aria-labelledby, que la taparían y harían
 // que el lector de pantalla dijera algo distinto de lo que se ve.
@@ -22,10 +23,15 @@ export interface InputProps
   'aria-labelledby'?: never
   /** Texto de ayuda que aparece debajo del campo. */
   hint?: string
-  /** Mensaje de error. Si existe, el campo se marca en rojo y sustituye a la ayuda. */
-  error?: string
-  /** Icono de Tabler opcional dentro del campo, a la izquierda. */
-  icon?: TablerIcon
+  /** Si es true, el valor no es válido: el borde se pone rojo y el campo se marca con aria-invalid. */
+  invalid?: boolean
+  /**
+   * Texto que explica el error y cómo arreglarlo. Solo se muestra si invalid es true;
+   * entonces sustituye a la ayuda y se anuncia al lector de pantalla.
+   */
+  errorMessage?: string
+  /** Icono de Tabler opcional dentro del campo, delante del texto. */
+  iconStart?: TablerIcon
   /** Tamaño del campo. Por defecto, 'md'. */
   size?: Tamano
 }
@@ -40,8 +46,9 @@ const tamanos: Record<Tamano, { caja: string; icono: string }> = {
 export function Input({
   label,
   hint,
-  error,
-  icon: Icono,
+  invalid = false,
+  errorMessage,
+  iconStart: Icono,
   size = 'md',
   id,
   className = '',
@@ -50,6 +57,8 @@ export function Input({
   const idAutomatico = useId()
   const idCampo = id ?? idAutomatico
   const idMensaje = `${idCampo}-mensaje`
+  // El error solo se muestra si el campo está marcado como no válido.
+  const error = invalid && errorMessage ? errorMessage : undefined
   const mensaje = error ?? hint
   const { caja, icono } = tamanos[size]
   const campoRef = useRef<HTMLInputElement>(null)
@@ -57,6 +66,9 @@ export function Input({
   // Una etiqueta vacía ('' o solo espacios) no la puede detectar TypeScript: se avisa al desarrollar.
   if (import.meta.env.DEV && !label.trim()) {
     console.error('Faro · Input: el campo no tiene nombre accesible. Escribe su label, que diga qué hay que escribir.')
+  }
+  if (import.meta.env.DEV && errorMessage && !invalid) {
+    console.warn('Faro · Input: errorMessage no se muestra porque invalid no es true.')
   }
 
   return (
@@ -74,7 +86,7 @@ export function Input({
           // cuando el campo que lleva dentro tiene el foco.
           'focus-within:focus-ring-input',
           'has-disabled:cursor-not-allowed has-disabled:bg-input-background-neutral-disabled',
-          error
+          invalid
             ? 'border-input-border-error'
             : 'border-input-border-neutral has-enabled:hover:border-input-border-neutral-hover focus-within:border-input-border-focus',
           caja,
@@ -86,7 +98,7 @@ export function Input({
         <input
           ref={campoRef}
           id={idCampo}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={mensaje ? idMensaje : undefined}
           className={[
             'h-full min-w-0 flex-1 bg-transparent text-input-value text-input-text-neutral placeholder:text-input-text-neutral-subtle',

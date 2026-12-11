@@ -28,7 +28,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Componentes
 
-- **Input, Card y Badge no cumplen todavía [docs/prop-map.md](prop-map.md).** Usan nombres prohibidos por el mapa, como `error`, `icon` en lugar de `iconStart`, o `solid`, `soft` y `outline`. La lista completa está en la PR que crea el mapa. Al cambiarlos, hay que actualizar también sus contratos. Button ya lo cumple.
+- **Card y Badge no cumplen todavía [docs/prop-map.md](prop-map.md).** Usan nombres prohibidos por el mapa, como `icon` en lugar de `iconStart`, o `solid`, `soft`, `outline`, `outlined` y `filled`. La lista completa está en la PR que crea el mapa. Al cambiarlos, hay que actualizar también sus contratos. Button e Input ya lo cumplen.
 - **Card acepta `onClick` y `tabIndex`.** Badge ya los rechaza. Una tarjeta con `onClick` no se podría usar con el teclado.
 - **Las variantes tienen nombres distintos para lo mismo:**
   - `outline` en Button y Badge, frente a `outlined` en Card;

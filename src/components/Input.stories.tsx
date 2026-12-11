@@ -10,7 +10,7 @@ const meta = {
   title: 'Componentes/Input',
   component: Input,
   args: { label: 'Nombre', placeholder: 'Escribe tu nombre' },
-  argTypes: { icon: controlIcono },
+  argTypes: { iconStart: { ...controlIcono, description: 'Icono delante del texto, dentro del campo.' } },
   decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
 } satisfies Meta<typeof Input>
 
@@ -27,7 +27,7 @@ export const ConAyuda: Story = {
 
 export const ConIcono: Story = {
   name: 'Con icono',
-  args: { label: 'Correo', type: 'email', placeholder: 'nombre@correo.com', icon: IconMail },
+  args: { label: 'Correo', type: 'email', placeholder: 'nombre@correo.com', iconStart: IconMail },
 }
 
 export const Tamanos: Story = {
@@ -45,7 +45,8 @@ export const Estados: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
       <Input {...args} label="Normal" />
-      <Input {...args} label="Con error" type="number" icon={IconScale} defaultValue="0" error="Escribe un peso válido." />
+      <Input {...args} label="Con error" type="number" iconStart={IconScale} defaultValue="0" invalid errorMessage="Escribe un peso mayor que 0." />
+      <Input {...args} label="No válido, sin mensaje" defaultValue="Ana" invalid hint="Solo letras y espacios." />
       <Input {...args} label="Desactivado" disabled defaultValue="No se puede editar" />
     </div>
   ),
@@ -59,7 +60,7 @@ export const Teclado: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
       <Input {...args} label="Nombre" />
-      <Input {...args} label="Correo" type="email" icon={IconMail} placeholder="nombre@correo.com" />
+      <Input {...args} label="Correo" type="email" iconStart={IconMail} placeholder="nombre@correo.com" />
       <Input {...args} label="Desactivado" disabled defaultValue="No se puede editar" />
       <Button>Enviar</Button>
     </div>

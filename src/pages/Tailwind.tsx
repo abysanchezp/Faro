@@ -190,8 +190,8 @@ function Tailwind() {
         <h3 className="mt-10 mb-3 text-lg font-semibold">Input</h3>
         <div className="grid max-w-3xl gap-6 md:grid-cols-2">
           <Input label="Nombre" placeholder="Escribe tu nombre" />
-          <Input label="Correo" type="email" icon={IconMail} placeholder="nombre@correo.com" hint="No lo compartiremos con nadie." />
-          <Input label="Peso (kg)" type="number" icon={IconScale} defaultValue="0" error="Escribe un peso válido." />
+          <Input label="Correo" type="email" iconStart={IconMail} placeholder="nombre@correo.com" hint="No lo compartiremos con nadie." />
+          <Input label="Peso (kg)" type="number" iconStart={IconScale} defaultValue="0" invalid errorMessage="Escribe un peso mayor que 0." />
           <Input label="Desactivado" disabled defaultValue="No se puede editar" />
         </div>
 

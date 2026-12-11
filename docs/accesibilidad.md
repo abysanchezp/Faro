@@ -237,7 +237,7 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 | Componente | Cómo cumple esta regla |
 |---|---|
 | `Card` | Su título es un encabezado cuyo nivel se elige con `headingLevel` (por defecto, `h3`): un nivel más que el encabezado bajo el que va la tarjeta. Su icono es decorativo y está oculto |
-| `Input` | El mensaje de error se anuncia en cuanto aparece (`role="alert"`) y va unido al campo (`aria-describedby`). Sus iconos son decorativos y están ocultos |
+| `Input` | Con `invalid`, el campo se marca como no válido (`aria-invalid`). Su `errorMessage` se anuncia en cuanto aparece (`role="alert"`) y va unido al campo (`aria-describedby`). Sus iconos son decorativos y están ocultos |
 | `Button` y `Badge` | Sus iconos son decorativos y están ocultos: el nombre lo da el texto o el `aria-label` |
 
 ---

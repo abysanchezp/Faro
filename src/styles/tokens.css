@@ -155,6 +155,17 @@
   --primitive-breakpoint-400: 1280px;
   --primitive-breakpoint-500: 1536px;
 
+  --primitive-stroke-width-175: 1.75;
+  --primitive-stroke-width-200: 2;
+
+  --primitive-duration-150: 150ms;
+  --primitive-duration-1000: 1000ms;
+
+  --primitive-easing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --primitive-easing-linear: cubic-bezier(0, 0, 1, 1);
+
+  --primitive-container-100: 24rem;
+
   /* Semánticos: para qué se usa cada valor. Apuntan a los primitivos. */
   --semantic-color-background-neutral-default: var(--primitive-color-white);
   --semantic-color-background-neutral-subtle: var(--primitive-color-gray-100);
@@ -305,11 +316,23 @@
 
   --semantic-size-icon-container: var(--primitive-spacing-1000);
 
+  --semantic-size-container-sm: var(--primitive-container-100);
+
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
 
   --semantic-elevation-md: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-400) var(--primitive-shadow-blur-800) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
 
   --semantic-elevation-lg: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-800) var(--primitive-shadow-blur-1600) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
+
+  --semantic-stroke-width-default: var(--primitive-stroke-width-200);
+
+  --semantic-stroke-width-thin: var(--primitive-stroke-width-175);
+
+  --semantic-motion-duration-fast: var(--primitive-duration-150);
+  --semantic-motion-duration-slow: var(--primitive-duration-1000);
+
+  --semantic-motion-easing-standard: var(--primitive-easing-ease-in-out);
+  --semantic-motion-easing-linear: var(--primitive-easing-linear);
 
   /* Componentes: las decisiones de cada componente. Apuntan a los semánticos. */
   --component-button-background-brand-default: var(--semantic-color-background-brand-default);
@@ -363,6 +386,14 @@
   --component-button-line-height: var(--semantic-line-height-label);
 
   --component-button-font-weight: var(--semantic-font-weight-label);
+
+  --component-button-icon-stroke: var(--semantic-stroke-width-default);
+
+  --component-button-transition-duration: var(--semantic-motion-duration-fast);
+  --component-button-transition-easing: var(--semantic-motion-easing-standard);
+
+  --component-button-spinner-duration: var(--semantic-motion-duration-slow);
+  --component-button-spinner-easing: var(--semantic-motion-easing-linear);
 
   --component-input-background-neutral-default: var(--semantic-color-background-neutral-default);
   --component-input-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
@@ -418,6 +449,13 @@
   --component-input-font-weight-value: var(--semantic-font-weight-body);
   --component-input-font-weight-message: var(--semantic-font-weight-caption);
 
+  --component-input-icon-stroke: var(--semantic-stroke-width-thin);
+
+  --component-input-message-icon-stroke: var(--semantic-stroke-width-default);
+
+  --component-input-transition-duration: var(--semantic-motion-duration-fast);
+  --component-input-transition-easing: var(--semantic-motion-easing-standard);
+
   --component-card-background-neutral-default: var(--semantic-color-background-neutral-default);
   --component-card-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);
   --component-card-background-brand-subtle: var(--semantic-color-background-brand-subtle-default);
@@ -455,6 +493,8 @@
   --component-card-font-weight-description: var(--semantic-font-weight-body);
 
   --component-card-elevation: var(--semantic-elevation-md);
+
+  --component-card-icon-stroke: var(--semantic-stroke-width-thin);
 
   --component-badge-background-neutral-subtle: var(--semantic-color-background-neutral-subtle);
   --component-badge-background-neutral-inverted: var(--semantic-color-background-neutral-inverted);
@@ -518,4 +558,6 @@
   --component-badge-line-height: var(--semantic-line-height-label);
 
   --component-badge-font-weight: var(--semantic-font-weight-label);
+
+  --component-badge-icon-stroke: var(--semantic-stroke-width-default);
 }

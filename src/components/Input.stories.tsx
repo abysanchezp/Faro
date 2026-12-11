@@ -11,7 +11,7 @@ const meta = {
   component: Input,
   args: { label: 'Nombre', placeholder: 'Escribe tu nombre' },
   argTypes: { iconStart: { ...controlIcono, description: 'Icono delante del texto, dentro del campo.' } },
-  decorators: [(Story) => <div className="max-w-sm"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-size-container-sm"><Story /></div>],
 } satisfies Meta<typeof Input>
 
 export default meta

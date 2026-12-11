@@ -147,7 +147,8 @@
     "component.badge.icon-size",
     "component.badge.font-size",
     "component.badge.line-height",
-    "component.badge.font-weight"
+    "component.badge.font-weight",
+    "component.badge.icon-stroke"
   ],
   "a11y": {
     "role": "none",

@@ -126,14 +126,13 @@ export function Button({
   const pintarIcono = (Componente: TablerIcon | undefined, gira = false) =>
     Componente && (
       <Componente
-        stroke={2}
         aria-hidden="true"
         className={[
-          'shrink-0',
+          'shrink-0 stroke-width-button-icon-stroke',
           icono,
           variantes[variant].icono,
           'group-disabled:text-button-icon-neutral-disabled group-aria-disabled:text-button-icon-neutral-disabled',
-          gira ? 'animate-spin' : '',
+          gira ? 'animate-button-spinner' : '',
         ].join(' ')}
       />
     )
@@ -158,7 +157,7 @@ export function Button({
       }}
       title={iconOnly ? resto['aria-label'] : undefined}
       className={[
-        'group inline-flex shrink-0 items-center justify-center rounded-button-radius text-button transition-colors',
+        'group inline-flex shrink-0 items-center justify-center rounded-button-radius text-button transition-colors duration-button-transition ease-button-transition',
         // Anillo de foco doble (hueco blanco, anillo de color y anillo blanco por fuera), solo al usar el teclado.
         'focus-visible:focus-ring-button',
         'disabled:cursor-not-allowed disabled:text-button-text-neutral-disabled',

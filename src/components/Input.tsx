@@ -81,7 +81,7 @@ export function Input({
       <div
         onClick={() => campoRef.current?.focus()}
         className={[
-          'flex w-full cursor-text items-center gap-input-gap-icon rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral transition-colors',
+          'flex w-full cursor-text items-center gap-input-gap-icon rounded-input-radius border-solid border-width-input-border-width bg-input-background-neutral transition-colors duration-input-transition ease-input-transition',
           // Anillo de foco doble en la caja (hueco blanco, anillo de color y anillo blanco por fuera),
           // cuando el campo que lleva dentro tiene el foco.
           'focus-within:focus-ring-input',
@@ -93,7 +93,7 @@ export function Input({
         ].join(' ')}
       >
         {Icono && (
-          <Icono stroke={1.75} aria-hidden="true" className={`shrink-0 text-input-icon-neutral ${icono}`} />
+          <Icono aria-hidden="true" className={`shrink-0 stroke-width-input-icon-stroke text-input-icon-neutral ${icono}`} />
         )}
         <input
           ref={campoRef}
@@ -120,7 +120,7 @@ export function Input({
           id={idMensaje}
           className={`flex items-center gap-input-gap-message text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
         >
-          {error && <IconAlertCircle stroke={2} aria-hidden="true" className="size-input-message-icon-size shrink-0 text-input-icon-error" />}
+          {error && <IconAlertCircle aria-hidden="true" className="size-input-message-icon-size shrink-0 stroke-width-input-message-icon-stroke text-input-icon-error" />}
           {mensaje}
         </p>
       )}

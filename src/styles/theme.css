@@ -133,11 +133,22 @@
   --spacing-size-icon-md: var(--semantic-size-icon-md);
   --spacing-size-icon-lg: var(--semantic-size-icon-lg);
   --spacing-size-icon-container: var(--semantic-size-icon-container);
+  --spacing-size-container-sm: var(--semantic-size-container-sm);
 
   /* semantic.elevation */
   --shadow-elevation-sm: var(--semantic-elevation-sm);
   --shadow-elevation-md: var(--semantic-elevation-md);
   --shadow-elevation-lg: var(--semantic-elevation-lg);
+
+  /* semantic.stroke-width */
+  --icon-stroke-width-default: var(--semantic-stroke-width-default);
+  --icon-stroke-width-thin: var(--semantic-stroke-width-thin);
+
+  /* semantic.motion */
+  --transition-duration-motion-fast: var(--semantic-motion-duration-fast);
+  --transition-duration-motion-slow: var(--semantic-motion-duration-slow);
+  --ease-motion-standard: var(--semantic-motion-easing-standard);
+  --ease-motion-linear: var(--semantic-motion-easing-linear);
 
   /* component.button */
   --color-button-background-brand: var(--component-button-background-brand-default);
@@ -179,6 +190,9 @@
   --text-button: var(--component-button-font-size);
   --text-button--line-height: var(--component-button-line-height);
   --text-button--font-weight: var(--component-button-font-weight);
+  --icon-stroke-width-button-icon-stroke: var(--component-button-icon-stroke);
+  --transition-duration-button-transition: var(--component-button-transition-duration);
+  --ease-button-transition: var(--component-button-transition-easing);
 
   /* component.input */
   --color-input-background-neutral: var(--component-input-background-neutral-default);
@@ -219,6 +233,10 @@
   --text-input-label--font-weight: var(--component-input-font-weight-label);
   --text-input-value--font-weight: var(--component-input-font-weight-value);
   --text-input-message--font-weight: var(--component-input-font-weight-message);
+  --icon-stroke-width-input-icon-stroke: var(--component-input-icon-stroke);
+  --icon-stroke-width-input-message-icon-stroke: var(--component-input-message-icon-stroke);
+  --transition-duration-input-transition: var(--component-input-transition-duration);
+  --ease-input-transition: var(--component-input-transition-easing);
 
   /* component.card */
   --color-card-background-neutral: var(--component-card-background-neutral-default);
@@ -245,6 +263,7 @@
   --text-card-title--font-weight: var(--component-card-font-weight-title);
   --text-card-description--font-weight: var(--component-card-font-weight-description);
   --shadow-card-elevation: var(--component-card-elevation);
+  --icon-stroke-width-card-icon-stroke: var(--component-card-icon-stroke);
 
   /* component.badge */
   --color-badge-background-neutral-subtle: var(--component-badge-background-neutral-subtle);
@@ -298,6 +317,10 @@
   --text-badge: var(--component-badge-font-size);
   --text-badge--line-height: var(--component-badge-line-height);
   --text-badge--font-weight: var(--component-badge-font-weight);
+  --icon-stroke-width-badge-icon-stroke: var(--component-badge-icon-stroke);
+
+  /* Ruedas de carga: giran con la duración y la curva de sus tokens. */
+  --animate-button-spinner: spin var(--component-button-spinner-duration) var(--component-button-spinner-easing) infinite;
 }
 
 /* Anillo de foco doble: de color por dentro y blanco por fuera (semantic.color). */
@@ -328,4 +351,9 @@
 
 @utility outline-width-* {
   outline-width: --value(--border-width-*);
+}
+
+/* Grosor del trazo de los iconos. Gana al atributo stroke-width que pone Tabler. Su variable no empieza por --stroke- para que no la tome la clase de color stroke-*. */
+@utility stroke-width-* {
+  stroke-width: --value(--icon-stroke-width-*);
 }

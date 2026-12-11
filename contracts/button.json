@@ -186,7 +186,9 @@
           "component.button.background.neutral.disabled",
           "component.button.text.neutral.disabled",
           "component.button.icon.neutral.disabled",
-          "component.button.border.neutral.disabled"
+          "component.button.border.neutral.disabled",
+          "component.button.spinner.duration",
+          "component.button.spinner.easing"
         ]
       }
     ]
@@ -268,7 +270,12 @@
     "component.button.icon-size.lg",
     "component.button.font-size",
     "component.button.line-height",
-    "component.button.font-weight"
+    "component.button.font-weight",
+    "component.button.icon-stroke",
+    "component.button.transition.duration",
+    "component.button.transition.easing",
+    "component.button.spinner.duration",
+    "component.button.spinner.easing"
   ],
   "a11y": {
     "role": "button",

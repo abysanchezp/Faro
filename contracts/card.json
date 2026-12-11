@@ -174,7 +174,8 @@
     "component.card.line-height.description",
     "component.card.font-weight.title",
     "component.card.font-weight.description",
-    "component.card.elevation"
+    "component.card.elevation",
+    "component.card.icon-stroke"
   ],
   "a11y": {
     "role": "article",

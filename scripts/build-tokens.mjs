@@ -79,7 +79,12 @@ function cssValue(token) {
     case 'dimension':
       return `${value.value}${value.unit}`
     case 'fontWeight':
+    case 'number':
       return String(value)
+    case 'duration':
+      return `${value.value}${value.unit}`
+    case 'cubicBezier':
+      return `cubic-bezier(${value.join(', ')})`
     case 'fontFamily':
       return value.map((name) => (/[\s]/.test(name) ? `'${name}'` : name)).join(', ')
     case 'shadow':
@@ -123,14 +128,24 @@ function tailwindName(token) {
     if (first in TYPE_PROPS) return { themeVar: `--text-${rest[0]}${TYPE_PROPS[first]}`, className: `text-${rest[0]}` }
     if (first === 'space') return { themeVar: `--spacing-space-${rest.join('-')}`, className: `p-space-${rest.join('-')}` }
     if (first === 'size') {
-      // Las alturas de control se usan con h-; los tamaños de icono y de contenedor, con size- (alto y ancho).
-      return { themeVar: `--spacing-size-${rest.join('-')}`, className: `${rest[0] === 'control' ? 'h' : 'size'}-size-${rest.join('-')}` }
+      // Las alturas de control se usan con h-; los anchos máximos, con max-w-;
+      // y los tamaños de icono y de contenedor de icono, con size- (alto y ancho).
+      const prefix = { control: 'h', container: 'max-w' }[rest[0]] ?? 'size'
+      return { themeVar: `--spacing-size-${rest.join('-')}`, className: `${prefix}-size-${rest.join('-')}` }
     }
     if (first === 'radius') return { themeVar: `--radius-radius-${rest.join('-')}`, className: `rounded-radius-${rest.join('-')}` }
     if (first === 'border-width') {
       return { themeVar: `--border-width-${rest.join('-')}`, className: `${rest[0] === 'focus' ? 'outline-width' : 'border-width'}-${rest.join('-')}` }
     }
     if (first === 'elevation') return { themeVar: `--shadow-elevation-${rest.join('-')}`, className: `shadow-elevation-${rest.join('-')}` }
+    if (first === 'stroke-width') {
+      return { themeVar: `--icon-stroke-width-${rest.join('-')}`, className: `stroke-width-${rest.join('-')}` }
+    }
+    if (first === 'motion') {
+      const [kind, ...name] = rest
+      if (kind === 'duration') return { themeVar: `--transition-duration-motion-${name.join('-')}`, className: `duration-motion-${name.join('-')}` }
+      if (kind === 'easing') return { themeVar: `--ease-motion-${name.join('-')}`, className: `ease-motion-${name.join('-')}` }
+    }
   }
 
   if (layer === 'component') {
@@ -162,6 +177,19 @@ function tailwindName(token) {
       return { themeVar: `--border-width-${name}`, className: `${keys[0] === 'focus' ? 'outline-width' : 'border-width'}-${name}` }
     }
     if (prop === 'elevation') return { themeVar: `--shadow-${name}`, className: `shadow-${name}` }
+    if (prop === 'icon-stroke' || prop === 'message-icon-stroke') {
+      return { themeVar: `--icon-stroke-width-${name}`, className: `stroke-width-${name}` }
+    }
+    if (prop === 'transition') {
+      // La duración y la curva del cambio de color: duration-<componente>-transition y ease-<componente>-transition.
+      const base = `${component}-transition`
+      if (keys[0] === 'duration') return { themeVar: `--transition-duration-${base}`, className: `duration-${base}` }
+      if (keys[0] === 'easing') return { themeVar: `--ease-${base}`, className: `ease-${base}` }
+    }
+    if (prop === 'spinner' && ['duration', 'easing'].includes(keys[0])) {
+      // Los dos tokens de la rueda de carga forman una sola animación: animate-<componente>-spinner.
+      return { themeVar: null, className: `animate-${component}-spinner` }
+    }
   }
 
   errors.push(`${token.path.join('.')}: no sé qué clase de Tailwind le corresponde.`)
@@ -181,6 +209,7 @@ const tailwindTheme = readFileSync(join(root, 'node_modules/tailwindcss/theme.cs
 const tailwindVars = new Set([...tailwindTheme.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((match) => match[1]))
 const seen = new Map()
 for (const { token, themeVar } of themed) {
+  if (themeVar === null) continue
   if (tailwindVars.has(themeVar)) errors.push(`${token.path.join('.')}: ${themeVar} ya existe en Tailwind.`)
   const other = seen.get(themeVar)
   if (other) errors.push(`${token.path.join('.')} y ${other} generarían la misma variable ${themeVar}.`)
@@ -201,6 +230,18 @@ if (errors.length) {
 // y focus-ring-<componente>. Pinta, del elemento hacia fuera y cada franja del grosor de
 // border-width.focus: un hueco blanco, el anillo de color (outline) y el anillo blanco.
 // El hueco evita que el anillo de color se confunda con un elemento de su mismo color.
+// Una animación de rueda de carga por cada componente que tiene spinner.duration y spinner.easing:
+// --animate-<componente>-spinner, que crea la clase animate-<componente>-spinner.
+const spinners = Object.keys(tokens.component ?? {})
+  .filter((name) => !name.startsWith('$'))
+  .filter((name) => ['duration', 'easing'].every((key) => byPath.has(['component', name, 'spinner', key].join('.'))))
+  .map((name) => ({
+    themeVar: `--animate-${name}-spinner`,
+    className: `animate-${name}-spinner`,
+    duration: ['component', name, 'spinner', 'duration'],
+    easing: ['component', name, 'spinner', 'easing'],
+  }))
+
 const focusRings = [
   { className: 'focus-ring', color: ['semantic', 'color', 'border', 'focus'], width: ['semantic', 'border-width', 'focus'] },
   ...Object.keys(tokens.component ?? {})
@@ -262,10 +303,15 @@ function themeCss() {
   ]
   let group = ''
   for (const { token, themeVar } of themed) {
+    if (themeVar === null) continue
     const current = token.path.slice(0, 2).join('.')
     if (current !== group) lines.push('', `  /* ${current} */`)
     group = current
     lines.push(`  ${themeVar}: var(${cssVar(token.path)});`)
+  }
+  if (spinners.length) lines.push('', '  /* Ruedas de carga: giran con la duración y la curva de sus tokens. */')
+  for (const spinner of spinners) {
+    lines.push(`  ${spinner.themeVar}: spin var(${cssVar(spinner.duration)}) var(${cssVar(spinner.easing)}) infinite;`)
   }
   lines.push('}', '')
   for (const ring of focusRings) {
@@ -289,6 +335,11 @@ function themeCss() {
     '@utility outline-width-* {',
     '  outline-width: --value(--border-width-*);',
     '}',
+    '',
+    '/* Grosor del trazo de los iconos. Gana al atributo stroke-width que pone Tabler. Su variable no empieza por --stroke- para que no la tome la clase de color stroke-*. */',
+    '@utility stroke-width-* {',
+    '  stroke-width: --value(--icon-stroke-width-*);',
+    '}',
   )
   return lines.join('\n') + '\n'
 }
@@ -309,6 +360,7 @@ function tokensMd() {
     '- **La clase de la tabla es la principal**, pero la misma variable sirve con otras utilidades del mismo tipo. Por ejemplo, un color de fondo también funciona con `text-` o `border-`, y un espaciado con `p-`, `m-`, `gap-`, `w-` o `h-`.',
     '- **El valor en reposo (`default`) no se repite en la clase:** `semantic.color.background.brand.default` es `bg-background-brand`.',
     '- **Los tres tokens de un estilo de texto (tamaño, interlineado y peso) comparten una clase:** `text-heading` aplica los tres a la vez.',
+    '- **Los dos tokens de una rueda de carga (duración y curva) comparten una clase:** `animate-button-spinner` la hace girar con los dos.',
     '- **Los tokens primitivos no tienen clase:** solo existen como variables CSS en `src/styles/tokens.css`, para que los usen los otros niveles.',
     '',
   ]

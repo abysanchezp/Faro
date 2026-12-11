@@ -21,7 +21,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 // Limita el ancho de las historias que enseñan una sola tarjeta.
-const estrecho: Story['decorators'] = [(Story) => <div className="max-w-sm"><Story /></div>]
+const estrecho: Story['decorators'] = [(Story) => <div className="max-w-size-container-sm"><Story /></div>]
 
 /** Tarjeta por defecto. Prueba a cambiar sus opciones en el panel de controles. */
 export const PorDefecto: Story = { decorators: estrecho }

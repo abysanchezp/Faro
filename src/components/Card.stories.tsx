@@ -10,7 +10,7 @@ const meta = {
   title: 'Componentes/Card',
   component: Card,
   args: {
-    title: 'Fuerza: tren inferior',
+    heading: 'Fuerza: tren inferior',
     description: '45 minutos · 6 ejercicios',
     children: <p className="text-sm">Sentadillas, zancadas y puente de glúteo.</p>,
   },
@@ -29,9 +29,9 @@ export const PorDefecto: Story = { decorators: estrecho }
 export const Variantes: Story = {
   render: (args) => (
     <div className="grid gap-6 md:grid-cols-3">
-      <Card {...args} variant="outlined" title="Outlined" />
-      <Card {...args} variant="elevated" title="Elevated" />
-      <Card {...args} variant="filled" title="Filled" />
+      <Card {...args} variant="primary" heading="Primary" description="Con sombra" />
+      <Card {...args} variant="secondary" heading="Secondary" description="Con borde (por defecto)" />
+      <Card {...args} variant="ghost" heading="Ghost" description="Con fondo gris suave" />
     </div>
   ),
 }
@@ -48,9 +48,9 @@ export const ConIconoYPie: Story = {
 export const Comida: Story = {
   decorators: estrecho,
   args: {
-    variant: 'elevated',
+    variant: 'primary',
     icon: IconApple,
-    title: 'Comida',
+    heading: 'Comida',
     description: 'Rica en hierro',
     children: <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>,
     footer: <Badge color="brand" iconStart={IconDroplet}>Hierro</Badge>,
@@ -61,7 +61,7 @@ export const SoloContenido: Story = {
   decorators: estrecho,
   name: 'Solo contenido',
   args: {
-    title: undefined,
+    heading: undefined,
     description: undefined,
     children: <p className="text-sm">Una tarjeta sin cabecera ni pie.</p>,
   },
@@ -98,8 +98,8 @@ export const NivelDelTitulo: Story = {
   render: (args) => (
     <section className="flex flex-col gap-4">
       <h2 className="text-heading">Entrenamientos de hoy</h2>
-      <Card {...args} headingLevel={3} title="Fuerza: tren inferior" />
-      <Card {...args} headingLevel={3} title="Paseo suave" description="20 minutos" />
+      <Card {...args} headingLevel={3} heading="Fuerza: tren inferior" />
+      <Card {...args} headingLevel={3} heading="Paseo suave" description="20 minutos" />
     </section>
   ),
 }

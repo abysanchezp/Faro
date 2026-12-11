@@ -4,11 +4,17 @@ import type { HTMLAttributes, ReactNode } from 'react'
 // Los colores, medidas, radios, textos y la sombra salen de los tokens de componente de
 // tokens/tokens.json (component.card). La tabla de clases está en docs/tokens.md.
 
-type Variante = 'outlined' | 'elevated' | 'filled'
+// Nombres de props y de variantes según docs/prop-map.md.
+type Variante = 'primary' | 'secondary' | 'ghost'
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** Título de la tarjeta. */
-  title?: ReactNode
+  /** Título de la tarjeta. Se pinta como encabezado del nivel de headingLevel. */
+  heading?: ReactNode
+  /**
+   * No se usa: el título de la tarjeta va en heading. (Declarado para que TypeScript lo rechace
+   * y nadie lo confunda con el título: en HTML, title es el texto que aparece al dejar el ratón encima.)
+   */
+  title?: never
   /**
    * Nivel de encabezado del título: h2, h3, h4, h5 o h6. Por defecto, 3.
    * Elígelo por la estructura de la pantalla, no por el tamaño (el tamaño lo dan los tokens):
@@ -21,28 +27,31 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   icon?: TablerIcon
   /** Contenido de la parte inferior, por ejemplo botones. */
   footer?: ReactNode
-  /** Aspecto de la tarjeta. Por defecto, 'outlined'. */
+  /**
+   * Aspecto de la tarjeta. Por defecto, 'secondary'.
+   * primary: con sombra (la que más destaca). secondary: con borde. ghost: con fondo gris suave.
+   */
   variant?: Variante
 }
 
 const variantes: Record<Variante, string> = {
-  outlined: 'border-solid border-width-card-border-width border-card-border-neutral bg-card-background-neutral',
-  elevated: 'bg-card-background-neutral shadow-card-elevation',
-  filled: 'bg-card-background-neutral-subtle',
+  secondary: 'border-solid border-width-card-border-width border-card-border-neutral bg-card-background-neutral',
+  primary: 'bg-card-background-neutral shadow-card-elevation',
+  ghost: 'bg-card-background-neutral-subtle',
 }
 
 export function Card({
-  title,
+  heading,
   description,
   icon: Icono,
   footer,
-  variant = 'outlined',
+  variant = 'secondary',
   headingLevel = 3,
   className = '',
   children,
   ...resto
 }: CardProps) {
-  const tieneCabecera = title || description || Icono
+  const tieneCabecera = heading || description || Icono
   const Encabezado = `h${headingLevel}` as const
 
   return (
@@ -58,7 +67,7 @@ export function Card({
             </span>
           )}
           <div className="flex flex-col gap-card-gap-title">
-            {title && <Encabezado className="text-card-title">{title}</Encabezado>}
+            {heading && <Encabezado className="text-card-title">{heading}</Encabezado>}
             {description && <p className="text-card-description text-card-text-neutral-subtle">{description}</p>}
           </div>
         </header>

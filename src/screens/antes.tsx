@@ -129,9 +129,9 @@ function Antes() {
         {vacio ? (
           <div className="flex h-full items-center justify-center">
             <Card
-              variant="filled"
+              variant="ghost"
               icon={IconMessageChatbot}
-              title="¿En qué te ayudo hoy?"
+              heading="¿En qué te ayudo hoy?"
               description="Pregúntame por tus entrenamientos, tus comidas o cómo te sientes."
               footer={sugerencias.map(({ texto, icono }) => (
                 <Button key={texto} variant="secondary" size="sm" iconStart={icono} onClick={() => enviar(texto)}>

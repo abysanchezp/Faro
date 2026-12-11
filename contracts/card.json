@@ -24,12 +24,20 @@
   ],
   "props": [
     {
-      "name": "title",
+      "name": "heading",
       "type": "ReactNode",
       "default": null,
       "required": false,
       "description": "Título de la tarjeta. Se pinta como encabezado del nivel de headingLevel.",
       "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el título de la tarjeta va en heading. TypeScript da error para que no se confunda con el atributo title de HTML.",
+      "inherited": true
     },
     {
       "name": "headingLevel",
@@ -65,10 +73,10 @@
     },
     {
       "name": "variant",
-      "type": "'outlined' | 'elevated' | 'filled'",
-      "default": "outlined",
+      "type": "'primary' | 'secondary' | 'ghost'",
+      "default": "secondary",
       "required": false,
-      "description": "Aspecto: con borde (outlined), con sombra (elevated) o con fondo gris suave (filled).",
+      "description": "Peso visual, según docs/prop-map.md: con sombra (primary, la que más destaca), con borde (secondary) o con fondo gris suave (ghost).",
       "inherited": false
     },
     {
@@ -118,10 +126,10 @@
       "description": "Icono decorativo (aria-hidden)."
     },
     {
-      "part": "title",
+      "part": "heading",
       "element": "h2 | h3 | h4 | h5 | h6",
       "optional": true,
-      "description": "Título, con el nivel de headingLevel."
+      "description": "Título (heading), con el nivel de headingLevel."
     },
     {
       "part": "description",
@@ -185,7 +193,7 @@
       "Su icono es decorativo y está oculto (aria-hidden): no lleva texto alternativo porque el título ya dice lo mismo.",
       "La tarjeta no es un control: no le pongas onClick ni tabIndex. Las acciones van en el pie, con Button. Hoy sus tipos todavía los aceptan, a diferencia de Badge, que ya los rechaza.",
       "Teclado (regla 2): pasa su historia Teclado, que recorre los botones del pie con Tab y comprueba que la tarjeta no se queda con el foco.",
-      "Contraste (regla 1): sus 5 parejas pasan en docs/contraste.md: el título y la descripción sobre el fondo blanco y sobre el gris suave de filled, y el icono sobre su cuadrado de marca. El borde de outlined es decorativo y está exento.",
+      "Contraste (regla 1): sus 5 parejas pasan en docs/contraste.md: el título y la descripción sobre el fondo blanco y sobre el gris suave de ghost, y el icono sobre su cuadrado de marca. El borde de secondary es decorativo y está exento.",
       "Zona táctil (regla 5): no se pulsa. Los botones del pie cumplen por sí mismos.",
       "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 7 historias, con la regla target-size activada."
     ]

@@ -23,6 +23,7 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 - **Ramas y PR:** cada cambio se hace en una rama propia y se propone con una Pull Request. No subas cambios directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, para que lo entienda alguien que no programa.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) y súbelo en la misma PR.
+- **Pendientes:** lo que queda por resolver está en [docs/pendientes.md](docs/pendientes.md). Si arreglas un punto, quítalo de la lista en la misma PR; si encuentras algo nuevo que no vas a arreglar, apúntalo ahí.
 
 ## Decisiones
 

@@ -29,11 +29,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Componentes
 
 - **Card acepta `onClick` y `tabIndex`.** Badge ya los rechaza. Una tarjeta con `onClick` no se podría usar con el teclado.
-- **Las variantes tienen nombres distintos para lo mismo:**
-  - `outline` en Button y Badge, frente a `outlined` en Card;
-  - `solid` en Button y Badge, frente a `filled` en Card.
-
-  Hay que unificarlos.
 - **Nombres internos en español dentro del código.** Por ejemplo, `Variante`, `Tamano`, `tamanos`, `colores`, `resto` o `Icono`. El principio 5 del [ADR-001](adr/001-alcance.md) pide el código en inglés, así que hay que pasarlos.
 - **La rueda de carga de Button no se para** si la persona pidió menos animaciones en su sistema (movimiento reducido, fuera de las cinco reglas).
 - **Badge no parte su texto en dos líneas.** Con un texto largo, en una pantalla estrecha, podría salirse.

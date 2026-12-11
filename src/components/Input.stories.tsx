@@ -33,7 +33,7 @@ export const ConIcono: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-space-lg">
       <Input {...args} size="sm" label="Pequeño" />
       <Input {...args} size="md" label="Mediano" />
       <Input {...args} size="lg" label="Grande" />
@@ -43,7 +43,7 @@ export const Tamanos: Story = {
 
 export const Estados: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-space-lg">
       <Input {...args} label="Normal" />
       <Input {...args} label="Con error" type="number" iconStart={IconScale} defaultValue="0" invalid errorMessage="Escribe un peso mayor que 0." />
       <Input {...args} label="No válido, sin mensaje" defaultValue="Ana" invalid hint="Solo letras y espacios." />
@@ -58,7 +58,7 @@ export const Estados: Story = {
  */
 export const Teclado: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-space-lg">
       <Input {...args} label="Nombre" />
       <Input {...args} label="Correo" type="email" iconStart={IconMail} placeholder="nombre@correo.com" />
       <Input {...args} label="Desactivado" disabled defaultValue="No se puede editar" />

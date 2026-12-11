@@ -4,6 +4,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Tokens
 
+- **No hay un token de ancho máximo.** Las historias de Card e Input limitan su ancho con `max-w-sm` (24 rem), un valor de la escala de Tailwind. Hace falta un token (por ejemplo, `size.container.sm`) para quitarlo.
 - **`component.button.border.neutral.disabled` apunta a `semantic.color.border.neutral.default`.** El nombre dice «disabled», pero no existe un borde semántico desactivado. Hay que crear `semantic.color.border.neutral.disabled` o renombrar el token de Button.
 - **Tokens de componente que pierden el modificador del semántico.** Pasa en tres:
   - `component.input.border.neutral.default` apunta a `border.neutral.strong`;

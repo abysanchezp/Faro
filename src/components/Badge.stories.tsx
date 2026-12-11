@@ -22,7 +22,7 @@ export const PorDefecto: Story = {}
 
 export const Colores: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-space-sm">
       {colores.map((color) => (
         <Badge key={color} {...args} color={color}>{color}</Badge>
       ))}
@@ -32,9 +32,9 @@ export const Colores: Story = {
 
 export const Variantes: Story = {
   render: (args) => (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-space-md">
       {(['ghost', 'primary', 'secondary'] as const).map((variant) => (
-        <div key={variant} className="flex flex-wrap items-center gap-2">
+        <div key={variant} className="flex flex-wrap items-center gap-space-sm">
           {colores.map((color) => (
             <Badge key={color} {...args} variant={variant} color={color}>{variant}</Badge>
           ))}
@@ -47,7 +47,7 @@ export const Variantes: Story = {
 export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-space-sm">
       <Badge {...args} color="brand" size="sm">Pequeño</Badge>
       <Badge {...args} color="brand" size="md">Mediano</Badge>
     </div>
@@ -57,7 +57,7 @@ export const Tamanos: Story = {
 export const ConIcono: Story = {
   name: 'Con icono',
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-space-sm">
       <Badge {...args} color="success" iconStart={IconCheck}>Completado</Badge>
       <Badge {...args} color="warning" iconStart={IconAlertTriangle}>Pendiente</Badge>
     </div>
@@ -70,7 +70,7 @@ export const ConIcono: Story = {
  */
 export const Teclado: Story = {
   render: (args) => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-space-sm">
       <Badge {...args} color="success" iconStart={IconCheck}>Completado</Badge>
       <Badge {...args} color="warning" iconStart={IconAlertTriangle}>Pendiente</Badge>
       <Button size="sm">Ver detalle</Button>

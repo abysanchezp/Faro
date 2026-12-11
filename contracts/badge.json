@@ -1,0 +1,183 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Badge",
+  "file": "src/components/Badge.tsx",
+  "import": "import { Badge } from '../components'",
+  "purpose": "Etiqueta corta que marca el estado o la categoría de algo: Completado, Pendiente, Hierro… Solo informa: no se pulsa.",
+  "neverUseFor": [
+    {
+      "case": "Algo que se pulsa, como quitar un filtro o abrir un detalle.",
+      "useInstead": "Button."
+    },
+    {
+      "case": "Un aviso largo o un mensaje de error.",
+      "useInstead": "Un componente de aviso (Faro aún no lo tiene) o el error de Input."
+    },
+    {
+      "case": "Un número de notificaciones sobre un icono.",
+      "useInstead": "Un contador. Faro aún no lo tiene."
+    },
+    {
+      "case": "Un texto de más de dos o tres palabras.",
+      "useInstead": "Texto normal."
+    }
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto de la etiqueta. Obligatorio: es lo único que lee el lector de pantalla.",
+      "inherited": false
+    },
+    {
+      "name": "color",
+      "type": "'neutral' | 'brand' | 'success' | 'warning' | 'error' | 'info'",
+      "default": "neutral",
+      "required": false,
+      "description": "Rol de color de la etiqueta, con el mismo nombre que sus tokens: neutral (gris), brand (marca), success (hecho o correcto), warning (pendiente o atención), error (problema) e info (información). Elige por lo que significa, no por el color que se ve.",
+      "inherited": false
+    },
+    {
+      "name": "variant",
+      "type": "'soft' | 'solid' | 'outline'",
+      "default": "soft",
+      "required": false,
+      "description": "Aspecto: fondo suave (soft), fondo fuerte con texto blanco (solid) o solo borde (outline).",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño. Solo cambia el relleno lateral; el texto mide lo mismo en los dos.",
+      "inherited": false
+    },
+    {
+      "name": "icon",
+      "type": "TablerIcon",
+      "default": null,
+      "required": false,
+      "description": "Icono de Tabler decorativo delante del texto.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar la etiqueta en la pantalla. Se añaden al final de las del componente.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "span",
+      "optional": false,
+      "description": "La etiqueta. Lleva el fondo o el borde, el radio y el relleno. Su texto no se parte en dos líneas."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono decorativo (aria-hidden) delante del texto."
+    },
+    {
+      "part": "label",
+      "element": "texto (children)",
+      "optional": false,
+      "description": "Texto de la etiqueta."
+    }
+  ],
+  "tokens": [
+    "component.badge.background.neutral.subtle",
+    "component.badge.background.neutral.inverted",
+    "component.badge.background.brand.subtle",
+    "component.badge.background.brand.default",
+    "component.badge.background.success.subtle",
+    "component.badge.background.success.default",
+    "component.badge.background.warning.subtle",
+    "component.badge.background.warning.default",
+    "component.badge.background.error.subtle",
+    "component.badge.background.error.default",
+    "component.badge.background.info.subtle",
+    "component.badge.background.info.default",
+    "component.badge.text.neutral.default",
+    "component.badge.text.neutral.inverted",
+    "component.badge.text.brand.default",
+    "component.badge.text.brand.inverted",
+    "component.badge.text.success.default",
+    "component.badge.text.success.inverted",
+    "component.badge.text.warning.default",
+    "component.badge.text.warning.inverted",
+    "component.badge.text.error.default",
+    "component.badge.text.error.inverted",
+    "component.badge.text.info.default",
+    "component.badge.text.info.inverted",
+    "component.badge.icon.neutral.default",
+    "component.badge.icon.neutral.inverted",
+    "component.badge.icon.brand.default",
+    "component.badge.icon.brand.inverted",
+    "component.badge.icon.success.default",
+    "component.badge.icon.success.inverted",
+    "component.badge.icon.warning.default",
+    "component.badge.icon.warning.inverted",
+    "component.badge.icon.error.default",
+    "component.badge.icon.error.inverted",
+    "component.badge.icon.info.default",
+    "component.badge.icon.info.inverted",
+    "component.badge.border.neutral",
+    "component.badge.border.brand",
+    "component.badge.border.success",
+    "component.badge.border.warning",
+    "component.badge.border.error",
+    "component.badge.border.info",
+    "component.badge.border-width",
+    "component.badge.radius",
+    "component.badge.padding-x.sm",
+    "component.badge.padding-x.md",
+    "component.badge.gap",
+    "component.badge.icon-size",
+    "component.badge.font-size",
+    "component.badge.line-height",
+    "component.badge.font-weight"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "No tiene un rol propio: el lector de pantalla lee su texto como parte del texto que la rodea.",
+      "No es un control (reglas 2 y 5): no acepta onClick ni tabIndex (TypeScript da error), así que nunca recibe el foco. Si algo se tiene que pulsar, es un Button. Su historia Teclado comprueba que Tab se la salta.",
+      "Nombre y lector de pantalla (reglas 3 y 4): el texto es obligatorio y su icono es decorativo y está oculto (aria-hidden).",
+      "El color no es lo único que da la información: el texto tiene que decir el estado por sí mismo («Completado», no un punto verde).",
+      "Contraste (regla 1): sus 42 parejas pasan en docs/contraste.md: texto e icono sobre su fondo suave (soft) y sobre su fondo fuerte (solid), y texto, icono y borde sobre el blanco (outline), en los seis colores.",
+      "Zona táctil (regla 5): no se aplica, porque no se pulsa. La regla target-size no la marca.",
+      "Su texto no se parte en dos líneas: con un texto largo, en una pantalla estrecha, podría salirse. Mantén el texto corto.",
+      "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 6 historias, con la regla target-size activada."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una rejilla o en un flex.",
+      "Elegir entre las variantes, tamaños e iconos que ya ofrece con sus props."
+    ],
+    "mustEscalateToDS": [
+      "Un color, una variante o un tamaño nuevo.",
+      "Cualquier color, medida, radio, borde o texto: se cambian en los tokens component.badge.",
+      "Hacer que se pueda pulsar o quitar.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {},
+  "content": {}
+}

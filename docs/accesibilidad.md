@@ -196,7 +196,7 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 <h2>Entrenamiento de hoy</h2>
 <Card title="Fuerza: tren inferior" /> {/* Card usa <h3> para su título */}
 
-<Badge color="green" icon={IconCheck}>Completado</Badge>
+<Badge color="success" icon={IconCheck}>Completado</Badge>
 // El icono repite lo que dice el texto: es decorativo y está oculto (aria-hidden).
 
 <img src="grafica-peso.png" alt="Tu peso ha bajado 2 kg en el último mes" />
@@ -270,7 +270,7 @@ En Faro, la altura de Button e Input sale de los tokens `size.control` (32, 40 y
 <IconTrash size={16} onClick={borrar} />
 // Solo responde el icono: 16 × 16 px. Además, no se puede usar con el teclado (regla 2).
 
-<Badge color="red" onClick={quitarFiltro}>Hierro ✕</Badge>
+<Badge color="error" onClick={quitarFiltro}>Hierro ✕</Badge>
 // Badge no es un control: no tiene altura de control ni se puede usar con el teclado.
 
 <div className="flex gap-0.5">

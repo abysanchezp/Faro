@@ -213,7 +213,7 @@ function Tailwind() {
             icon={IconApple}
             title="Comida"
             description="Rica en hierro"
-            footer={<Badge color="red" icon={IconDroplet}>Hierro</Badge>}
+            footer={<Badge color="brand" icon={IconDroplet}>Hierro</Badge>}
           >
             <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>
           </Card>
@@ -224,17 +224,17 @@ function Tailwind() {
 
         <h3 className="mt-10 mb-3 text-lg font-semibold">Badge</h3>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge>Gris</Badge>
-          <Badge color="teal">Teal</Badge>
-          <Badge color="green" icon={IconCheck}>Completado</Badge>
-          <Badge color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
-          <Badge color="red">Rojo</Badge>
-          <Badge color="blue">Azul</Badge>
+          <Badge>Neutral</Badge>
+          <Badge color="brand">Marca</Badge>
+          <Badge color="success" icon={IconCheck}>Completado</Badge>
+          <Badge color="warning" icon={IconAlertTriangle}>Pendiente</Badge>
+          <Badge color="error">Error</Badge>
+          <Badge color="info">Información</Badge>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Badge color="teal" variant="solid">Solid</Badge>
-          <Badge color="teal" variant="outline">Outline</Badge>
-          <Badge color="teal" size="sm">Pequeño</Badge>
+          <Badge color="brand" variant="solid">Solid</Badge>
+          <Badge color="brand" variant="outline">Outline</Badge>
+          <Badge color="brand" size="sm">Pequeño</Badge>
         </div>
       </Seccion>
     </main>

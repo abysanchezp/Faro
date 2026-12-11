@@ -5,7 +5,7 @@ import { Button } from './Button'
 import { controlIcono } from '../stories/iconos'
 import { Badge } from './Badge'
 
-const colores = ['gray', 'teal', 'green', 'amber', 'red', 'blue'] as const
+const colores = ['neutral', 'brand', 'success', 'warning', 'error', 'info'] as const
 
 const meta = {
   title: 'Componentes/Badge',
@@ -48,8 +48,8 @@ export const Tamanos: Story = {
   name: 'Tamaños',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} color="teal" size="sm">Pequeño</Badge>
-      <Badge {...args} color="teal" size="md">Mediano</Badge>
+      <Badge {...args} color="brand" size="sm">Pequeño</Badge>
+      <Badge {...args} color="brand" size="md">Mediano</Badge>
     </div>
   ),
 }
@@ -58,8 +58,8 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} color="green" icon={IconCheck}>Completado</Badge>
-      <Badge {...args} color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
+      <Badge {...args} color="success" icon={IconCheck}>Completado</Badge>
+      <Badge {...args} color="warning" icon={IconAlertTriangle}>Pendiente</Badge>
     </div>
   ),
 }
@@ -71,8 +71,8 @@ export const ConIcono: Story = {
 export const Teclado: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} color="green" icon={IconCheck}>Completado</Badge>
-      <Badge {...args} color="amber" icon={IconAlertTriangle}>Pendiente</Badge>
+      <Badge {...args} color="success" icon={IconCheck}>Completado</Badge>
+      <Badge {...args} color="warning" icon={IconAlertTriangle}>Pendiente</Badge>
       <Button size="sm">Ver detalle</Button>
     </div>
   ),

@@ -53,7 +53,7 @@ export const Comida: Story = {
     title: 'Comida',
     description: 'Rica en hierro',
     children: <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>,
-    footer: <Badge color="red" icon={IconDroplet}>Hierro</Badge>,
+    footer: <Badge color="brand" icon={IconDroplet}>Hierro</Badge>,
   },
 }
 

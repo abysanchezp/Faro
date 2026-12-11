@@ -117,7 +117,7 @@ function Antes() {
     <div className="mx-auto flex h-full max-w-3xl flex-col">
       <header className="flex shrink-0 items-center gap-3 border-b border-gray-200 px-4 py-3">
         <h1 className="flex-1 text-lg font-semibold">Asistente</h1>
-        <Badge color="green" size="sm">En línea</Badge>
+        <Badge color="success" size="sm">En línea</Badge>
         {!vacio && (
           <Button variant="ghost" size="sm" icon={IconTrash} onClick={vaciar}>
             Vaciar

@@ -200,7 +200,7 @@ function Tailwind() {
           <Card
             headingLevel={4}
             icon={IconBarbell}
-            title="Fuerza: tren inferior"
+            heading="Fuerza: tren inferior"
             description="45 minutos · 6 ejercicios"
             footer={<Button size="sm" iconStart={IconPlayerPlay}>Empezar</Button>}
           >
@@ -208,15 +208,15 @@ function Tailwind() {
           </Card>
           <Card
             headingLevel={4}
-            variant="elevated"
+            variant="primary"
             icon={IconApple}
-            title="Comida"
+            heading="Comida"
             description="Rica en hierro"
             footer={<Badge color="brand" iconStart={IconDroplet}>Hierro</Badge>}
           >
             <p className="text-sm">Lentejas con espinacas y un cítrico de postre.</p>
           </Card>
-          <Card headingLevel={4} variant="filled" title="Revisión mensual" description="Peso, volumen y análisis">
+          <Card headingLevel={4} variant="ghost" heading="Revisión mensual" description="Peso, volumen y análisis">
             <p className="text-sm">Próxima revisión dentro de 12 días.</p>
           </Card>
         </div>

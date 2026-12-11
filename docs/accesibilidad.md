@@ -194,7 +194,7 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 ```tsx
 <h1>Asistente</h1>
 <h2>Entrenamiento de hoy</h2>
-<Card title="Fuerza: tren inferior" /> {/* Card usa <h3> para su título */}
+<Card heading="Fuerza: tren inferior" /> {/* Card usa <h3> para su título */}
 
 <Badge color="success" iconStart={IconCheck}>Completado</Badge>
 // El icono repite lo que dice el texto: es decorativo y está oculto (aria-hidden).
@@ -236,7 +236,7 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 
 | Componente | Cómo cumple esta regla |
 |---|---|
-| `Card` | Su título es un encabezado cuyo nivel se elige con `headingLevel` (por defecto, `h3`): un nivel más que el encabezado bajo el que va la tarjeta. Su icono es decorativo y está oculto |
+| `Card` | Su título (`heading`) es un encabezado cuyo nivel se elige con `headingLevel` (por defecto, `h3`): un nivel más que el encabezado bajo el que va la tarjeta. Su icono es decorativo y está oculto |
 | `Input` | Con `invalid`, el campo se marca como no válido (`aria-invalid`). Su `errorMessage` se anuncia en cuanto aparece (`role="alert"`) y va unido al campo (`aria-describedby`). Sus iconos son decorativos y están ocultos |
 | `Button` y `Badge` | Sus iconos son decorativos y están ocultos: el nombre lo da el texto o el `aria-label` |
 

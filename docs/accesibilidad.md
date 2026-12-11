@@ -196,7 +196,7 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 <h2>Entrenamiento de hoy</h2>
 <Card title="Fuerza: tren inferior" /> {/* Card usa <h3> para su título */}
 
-<Badge color="success" icon={IconCheck}>Completado</Badge>
+<Badge color="success" iconStart={IconCheck}>Completado</Badge>
 // El icono repite lo que dice el texto: es decorativo y está oculto (aria-hidden).
 
 <img src="grafica-peso.png" alt="Tu peso ha bajado 2 kg en el último mes" />

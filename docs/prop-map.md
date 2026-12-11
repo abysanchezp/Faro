@@ -22,15 +22,18 @@ Los nombres son los que un agente escribiría por defecto. Cuando dos nombres di
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `prefixIcon`, `icon` con `iconPosition="left"` | Icono **delante** del texto. Se dice «start» y no «left» porque en los idiomas que se escriben de derecha a izquierda va a la derecha. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight`, `suffixIcon`, `icon` con `iconPosition="right"` | Icono **detrás** del texto. Si un componente admite los dos, son dos props independientes, no un icono más una posición. |
 | `icon` | `iconStart` o `iconEnd` sin texto, `iconName`, `glyph` | Icono de un control que **no tiene texto**, como el botón de solo icono (`<Button iconOnly icon={IconTrash} aria-label="Borrar" />`). Como no hay texto, no hay lado. En un control con texto, `icon` está prohibido: se usa `iconStart` o `iconEnd`. |
+| `color` | `tone`, `intent`, `status`, `severity`, `colorScheme`, `kind` | Rol de color de un componente que puede tener varios, como Badge. Sus valores son los roles de los tokens: `neutral`, `brand`, `success`, `warning`, `error` e `info`. Prohibidos los nombres de la paleta (`gray`, `teal`, `green`, `amber`, `red`, `blue`) y `danger` o `primary` como valores. |
 
 ## 2. Valores de variant
 
+`variant` dice **cuánto peso visual** tiene el componente. En los componentes que tienen `color` (como Badge), el rol de tokens lo elige `color`, y `variant` solo cambia cómo se pinta ese rol. En las notas, «Button» y «Badge» dicen cómo es cada valor en cada componente.
+
 | Correcto | Prohibido | Notas |
 |---|---|---|
-| `primary` | `solid`, `filled`, `default`, `main` | La acción principal de la pantalla. Usa los tokens del rol **brand**: fondo `background.brand` y texto e icono `brand.inverted`, y en hover y pressed se oscurece con `background.brand.hover` y `background.brand.pressed`. |
-| `secondary` | `soft`, `outline`, `outlined`, `subtle`, `tonal` | Las acciones que acompañan a la principal. Usa los tokens del rol **brand**: texto e icono `brand` sobre el fondo suave `background.brand.subtle`, o sobre un borde `border.brand`. |
-| `ghost` | `text`, `link`, `plain`, `tertiary`, `transparent` | Las acciones con menos peso. Usa los tokens del rol **brand** para el texto y el icono, sin fondo ni borde, y el fondo gris del rol **neutral** (`background.neutral.hover` y `background.neutral.pressed`) al pasar el ratón y al pulsar. |
-| `error` | `danger`, `destructive`, `critical`, `negative`, `warning` | Las acciones que borran o no tienen vuelta atrás. Usa los tokens del rol **error**: fondo `background.error` y texto e icono `error.inverted`. `warning` es otro rol (aviso) y no sustituye a `error`. |
+| `primary` | `solid`, `filled`, `default`, `main` | El máximo peso: fondo fuerte y texto blanco. **Button:** la acción principal de la pantalla. Usa los tokens del rol **brand**: fondo `background.brand` y texto e icono `brand.inverted`, y en hover y pressed se oscurece con `background.brand.hover` y `background.brand.pressed`. **Badge:** fondo `background.<rol>` y texto e icono `<rol>.inverted`, con el rol de `color`. |
+| `secondary` | `outline`, `outlined`, `bordered`, `stroke` | Solo borde, sin fondo. **Button:** las acciones que acompañan a la principal. Usa los tokens del rol **brand**: borde `border.brand` y texto e icono `brand`, y el fondo gris del rol **neutral** al pasar el ratón y al pulsar. **Badge:** borde `border.<rol>` y texto e icono `<rol>`, con el rol de `color`. |
+| `ghost` | `soft`, `subtle`, `tonal`, `text`, `link`, `plain`, `tertiary`, `transparent` | El menor peso. **Button:** las acciones con menos importancia. Usa los tokens del rol **brand** para el texto y el icono, sin fondo ni borde, y el fondo gris del rol **neutral** (`background.neutral.hover` y `background.neutral.pressed`) al pasar el ratón y al pulsar. **Badge:** fondo suave `background.<rol>.subtle` y texto e icono `<rol>`, con el rol de `color`. Es la variante por defecto de Badge. |
+| `error` | `danger`, `destructive`, `critical`, `negative`, `warning` | **Button:** las acciones que borran o no tienen vuelta atrás. Usa los tokens del rol **error**: fondo `background.error` y texto e icono `error.inverted`. `warning` es otro rol (aviso) y no sustituye a `error`. **Badge** no tiene esta variante: una etiqueta de error es `color="error"`, con cualquier `variant`. |
 
 ## 3. Excepciones
 

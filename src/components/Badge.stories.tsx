@@ -11,7 +11,7 @@ const meta = {
   title: 'Componentes/Badge',
   component: Badge,
   args: { children: 'Etiqueta' },
-  argTypes: { icon: controlIcono },
+  argTypes: { iconStart: { ...controlIcono, description: 'Icono delante del texto.' } },
 } satisfies Meta<typeof Badge>
 
 export default meta
@@ -33,7 +33,7 @@ export const Colores: Story = {
 export const Variantes: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
-      {(['soft', 'solid', 'outline'] as const).map((variant) => (
+      {(['ghost', 'primary', 'secondary'] as const).map((variant) => (
         <div key={variant} className="flex flex-wrap items-center gap-2">
           {colores.map((color) => (
             <Badge key={color} {...args} variant={variant} color={color}>{variant}</Badge>
@@ -58,8 +58,8 @@ export const ConIcono: Story = {
   name: 'Con icono',
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} color="success" icon={IconCheck}>Completado</Badge>
-      <Badge {...args} color="warning" icon={IconAlertTriangle}>Pendiente</Badge>
+      <Badge {...args} color="success" iconStart={IconCheck}>Completado</Badge>
+      <Badge {...args} color="warning" iconStart={IconAlertTriangle}>Pendiente</Badge>
     </div>
   ),
 }
@@ -71,8 +71,8 @@ export const ConIcono: Story = {
 export const Teclado: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge {...args} color="success" icon={IconCheck}>Completado</Badge>
-      <Badge {...args} color="warning" icon={IconAlertTriangle}>Pendiente</Badge>
+      <Badge {...args} color="success" iconStart={IconCheck}>Completado</Badge>
+      <Badge {...args} color="warning" iconStart={IconAlertTriangle}>Pendiente</Badge>
       <Button size="sm">Ver detalle</Button>
     </div>
   ),

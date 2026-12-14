@@ -33,6 +33,10 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
   - los de la pantalla del asistente y de la pantalla «después»;
   - los que citan los contratos como alternativa y aún no existen: enlace (Link), interruptor y casilla, selector y contador.
 
+## Skills
+
+- **Faltan `icons-to-figma` y `components-to-figma`.** La skill `tokens-to-figma` las cita para los iconos y los componentes, pero aún no existen.
+
 ## Contratos
 
 - **El nombre de los archivos no coincide con el esquema.** Los contratos se llaman en minúsculas (`contracts/button.json`), pero la descripción de `contracts/contract.schema.json` dice `contracts/<Nombre>.json`. Hay que ajustar esa frase.

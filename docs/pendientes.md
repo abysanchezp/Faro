@@ -4,6 +4,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Tokens
 
+- **Nombres viejos de variantes en los textos de los tokens.** `tokens/README.md` y varias `$description` de `tokens/tokens.json` (los tokens de Button, el fondo suave de marca y la sombra de Card) siguen diciendo `solid`, `soft`, `outline`, `danger` o `elevated`. Desde el ADR-002 son `primary`, `secondary`, `ghost` y `error`.
 - **`component.button.border.neutral.disabled` apunta a `semantic.color.border.neutral.default`.** El nombre dice «disabled», pero no existe un borde semántico desactivado. Hay que crear `semantic.color.border.neutral.disabled` o renombrar el token de Button.
 - **Tokens de componente que pierden el modificador del semántico.** Pasa en tres:
   - `component.input.border.neutral.default` apunta a `border.neutral.strong`;

@@ -23,6 +23,7 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 - **Ramas y PR:** cada cambio se hace en una rama propia y se propone con una Pull Request. No subas cambios directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, para que lo entienda alguien que no programa.
 - **Imports de componentes:** se importan siempre desde `@/components` (el archivo `src/components/index.ts`), nunca desde su archivo suelto ni con rutas relativas. Por ejemplo, `import { Button, type ButtonProps } from '@/components'`. Cada componente nuevo se añade a ese archivo, con su tipo de props. El alias `@` apunta a `src/` y está configurado en `vite.config.ts`, `tsconfig.app.json` y `.storybook/main.ts`.
+- **Pruebas:** cada componente tiene un archivo de pruebas de lógica junto a él (`Button.test.tsx`), que comprueba lo que hace cada prop y cada estado de su contrato. Se ejecutan con `npm test`. Las pruebas de teclado y de accesibilidad no van ahí: están en las historias de Storybook. Si cambias un componente o su contrato, cambia también sus pruebas.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) y súbelo en la misma PR.
 - **Pendientes:** lo que queda por resolver está en [docs/pendientes.md](docs/pendientes.md). Si arreglas un punto, quítalo de la lista en la misma PR; si encuentras algo nuevo que no vas a arreglar, apúntalo ahí.
 

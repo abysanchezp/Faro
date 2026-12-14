@@ -1,0 +1,5230 @@
+{
+  "syncedAt": "2026-12-14T17:37:09Z",
+  "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
+  "collections": {
+    "Primitives": [
+      {
+        "name": "color/white",
+        "token": "primitive.color.white",
+        "id": "VariableID:4:3",
+        "type": "COLOR",
+        "value": "#ffffff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-white)"
+      },
+      {
+        "name": "color/gray/50",
+        "token": "primitive.color.gray.50",
+        "id": "VariableID:4:4",
+        "type": "COLOR",
+        "value": "#f9fafb",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-50)"
+      },
+      {
+        "name": "color/gray/100",
+        "token": "primitive.color.gray.100",
+        "id": "VariableID:4:5",
+        "type": "COLOR",
+        "value": "#f3f4f6",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-100)"
+      },
+      {
+        "name": "color/gray/200",
+        "token": "primitive.color.gray.200",
+        "id": "VariableID:4:6",
+        "type": "COLOR",
+        "value": "#e5e7eb",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-200)"
+      },
+      {
+        "name": "color/gray/300",
+        "token": "primitive.color.gray.300",
+        "id": "VariableID:4:7",
+        "type": "COLOR",
+        "value": "#d1d5dc",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-300)"
+      },
+      {
+        "name": "color/gray/400",
+        "token": "primitive.color.gray.400",
+        "id": "VariableID:4:8",
+        "type": "COLOR",
+        "value": "#99a1af",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-400)"
+      },
+      {
+        "name": "color/gray/500",
+        "token": "primitive.color.gray.500",
+        "id": "VariableID:4:9",
+        "type": "COLOR",
+        "value": "#6a7282",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-500)"
+      },
+      {
+        "name": "color/gray/600",
+        "token": "primitive.color.gray.600",
+        "id": "VariableID:4:10",
+        "type": "COLOR",
+        "value": "#4a5565",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-600)"
+      },
+      {
+        "name": "color/gray/700",
+        "token": "primitive.color.gray.700",
+        "id": "VariableID:4:11",
+        "type": "COLOR",
+        "value": "#364153",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-700)"
+      },
+      {
+        "name": "color/gray/800",
+        "token": "primitive.color.gray.800",
+        "id": "VariableID:4:12",
+        "type": "COLOR",
+        "value": "#1e2939",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-800)"
+      },
+      {
+        "name": "color/gray/900",
+        "token": "primitive.color.gray.900",
+        "id": "VariableID:4:13",
+        "type": "COLOR",
+        "value": "#101828",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-900)"
+      },
+      {
+        "name": "color/gray/950",
+        "token": "primitive.color.gray.950",
+        "id": "VariableID:4:14",
+        "type": "COLOR",
+        "value": "#030712",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-gray-950)"
+      },
+      {
+        "name": "color/blue/50",
+        "token": "primitive.color.blue.50",
+        "id": "VariableID:4:15",
+        "type": "COLOR",
+        "value": "#eff6ff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-50)"
+      },
+      {
+        "name": "color/blue/100",
+        "token": "primitive.color.blue.100",
+        "id": "VariableID:4:16",
+        "type": "COLOR",
+        "value": "#dbeafe",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-100)"
+      },
+      {
+        "name": "color/blue/200",
+        "token": "primitive.color.blue.200",
+        "id": "VariableID:4:17",
+        "type": "COLOR",
+        "value": "#bedbff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-200)"
+      },
+      {
+        "name": "color/blue/300",
+        "token": "primitive.color.blue.300",
+        "id": "VariableID:4:18",
+        "type": "COLOR",
+        "value": "#91c5ff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-300)"
+      },
+      {
+        "name": "color/blue/400",
+        "token": "primitive.color.blue.400",
+        "id": "VariableID:4:19",
+        "type": "COLOR",
+        "value": "#57a2ff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-400)"
+      },
+      {
+        "name": "color/blue/500",
+        "token": "primitive.color.blue.500",
+        "id": "VariableID:4:20",
+        "type": "COLOR",
+        "value": "#3280ff",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-500)"
+      },
+      {
+        "name": "color/blue/600",
+        "token": "primitive.color.blue.600",
+        "id": "VariableID:4:21",
+        "type": "COLOR",
+        "value": "#155dfc",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-600)"
+      },
+      {
+        "name": "color/blue/700",
+        "token": "primitive.color.blue.700",
+        "id": "VariableID:4:22",
+        "type": "COLOR",
+        "value": "#1447e6",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-700)"
+      },
+      {
+        "name": "color/blue/800",
+        "token": "primitive.color.blue.800",
+        "id": "VariableID:4:23",
+        "type": "COLOR",
+        "value": "#193cb8",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-800)"
+      },
+      {
+        "name": "color/blue/900",
+        "token": "primitive.color.blue.900",
+        "id": "VariableID:4:24",
+        "type": "COLOR",
+        "value": "#1c398e",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-900)"
+      },
+      {
+        "name": "color/blue/950",
+        "token": "primitive.color.blue.950",
+        "id": "VariableID:4:25",
+        "type": "COLOR",
+        "value": "#162456",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-blue-950)"
+      },
+      {
+        "name": "color/red/50",
+        "token": "primitive.color.red.50",
+        "id": "VariableID:4:26",
+        "type": "COLOR",
+        "value": "#fef2f2",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-50)"
+      },
+      {
+        "name": "color/red/100",
+        "token": "primitive.color.red.100",
+        "id": "VariableID:4:27",
+        "type": "COLOR",
+        "value": "#ffe2e2",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-100)"
+      },
+      {
+        "name": "color/red/200",
+        "token": "primitive.color.red.200",
+        "id": "VariableID:4:28",
+        "type": "COLOR",
+        "value": "#ffcaca",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-200)"
+      },
+      {
+        "name": "color/red/300",
+        "token": "primitive.color.red.300",
+        "id": "VariableID:4:29",
+        "type": "COLOR",
+        "value": "#ffa3a4",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-300)"
+      },
+      {
+        "name": "color/red/400",
+        "token": "primitive.color.red.400",
+        "id": "VariableID:4:30",
+        "type": "COLOR",
+        "value": "#ff6568",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-400)"
+      },
+      {
+        "name": "color/red/500",
+        "token": "primitive.color.red.500",
+        "id": "VariableID:4:31",
+        "type": "COLOR",
+        "value": "#fb2c36",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-500)"
+      },
+      {
+        "name": "color/red/600",
+        "token": "primitive.color.red.600",
+        "id": "VariableID:4:32",
+        "type": "COLOR",
+        "value": "#e30117",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-600)"
+      },
+      {
+        "name": "color/red/700",
+        "token": "primitive.color.red.700",
+        "id": "VariableID:4:33",
+        "type": "COLOR",
+        "value": "#be0010",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-700)"
+      },
+      {
+        "name": "color/red/800",
+        "token": "primitive.color.red.800",
+        "id": "VariableID:4:34",
+        "type": "COLOR",
+        "value": "#9f0712",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-800)"
+      },
+      {
+        "name": "color/red/900",
+        "token": "primitive.color.red.900",
+        "id": "VariableID:4:35",
+        "type": "COLOR",
+        "value": "#82181a",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-900)"
+      },
+      {
+        "name": "color/red/950",
+        "token": "primitive.color.red.950",
+        "id": "VariableID:4:36",
+        "type": "COLOR",
+        "value": "#460809",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-red-950)"
+      },
+      {
+        "name": "color/orange/50",
+        "token": "primitive.color.orange.50",
+        "id": "VariableID:4:37",
+        "type": "COLOR",
+        "value": "#fff7ed",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-50)"
+      },
+      {
+        "name": "color/orange/100",
+        "token": "primitive.color.orange.100",
+        "id": "VariableID:4:38",
+        "type": "COLOR",
+        "value": "#ffedd5",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-100)"
+      },
+      {
+        "name": "color/orange/200",
+        "token": "primitive.color.orange.200",
+        "id": "VariableID:4:39",
+        "type": "COLOR",
+        "value": "#ffd7a8",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-200)"
+      },
+      {
+        "name": "color/orange/300",
+        "token": "primitive.color.orange.300",
+        "id": "VariableID:4:40",
+        "type": "COLOR",
+        "value": "#ffb970",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-300)"
+      },
+      {
+        "name": "color/orange/400",
+        "token": "primitive.color.orange.400",
+        "id": "VariableID:4:41",
+        "type": "COLOR",
+        "value": "#ff8b1f",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-400)"
+      },
+      {
+        "name": "color/orange/500",
+        "token": "primitive.color.orange.500",
+        "id": "VariableID:4:42",
+        "type": "COLOR",
+        "value": "#fc7101",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-500)"
+      },
+      {
+        "name": "color/orange/600",
+        "token": "primitive.color.orange.600",
+        "id": "VariableID:4:43",
+        "type": "COLOR",
+        "value": "#eb5601",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-600)"
+      },
+      {
+        "name": "color/orange/700",
+        "token": "primitive.color.orange.700",
+        "id": "VariableID:4:44",
+        "type": "COLOR",
+        "value": "#c43e00",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-700)"
+      },
+      {
+        "name": "color/orange/800",
+        "token": "primitive.color.orange.800",
+        "id": "VariableID:4:45",
+        "type": "COLOR",
+        "value": "#9f2e00",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-800)"
+      },
+      {
+        "name": "color/orange/900",
+        "token": "primitive.color.orange.900",
+        "id": "VariableID:4:46",
+        "type": "COLOR",
+        "value": "#7e2a0c",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-900)"
+      },
+      {
+        "name": "color/orange/950",
+        "token": "primitive.color.orange.950",
+        "id": "VariableID:4:47",
+        "type": "COLOR",
+        "value": "#441306",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-orange-950)"
+      },
+      {
+        "name": "color/green/50",
+        "token": "primitive.color.green.50",
+        "id": "VariableID:4:48",
+        "type": "COLOR",
+        "value": "#f0fdf4",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-50)"
+      },
+      {
+        "name": "color/green/100",
+        "token": "primitive.color.green.100",
+        "id": "VariableID:4:49",
+        "type": "COLOR",
+        "value": "#dcfce7",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-100)"
+      },
+      {
+        "name": "color/green/200",
+        "token": "primitive.color.green.200",
+        "id": "VariableID:4:50",
+        "type": "COLOR",
+        "value": "#b9f8cf",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-200)"
+      },
+      {
+        "name": "color/green/300",
+        "token": "primitive.color.green.300",
+        "id": "VariableID:4:51",
+        "type": "COLOR",
+        "value": "#7bf1a8",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-300)"
+      },
+      {
+        "name": "color/green/400",
+        "token": "primitive.color.green.400",
+        "id": "VariableID:4:52",
+        "type": "COLOR",
+        "value": "#05df72",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-400)"
+      },
+      {
+        "name": "color/green/500",
+        "token": "primitive.color.green.500",
+        "id": "VariableID:4:53",
+        "type": "COLOR",
+        "value": "#01c65a",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-500)"
+      },
+      {
+        "name": "color/green/600",
+        "token": "primitive.color.green.600",
+        "id": "VariableID:4:54",
+        "type": "COLOR",
+        "value": "#00a447",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-600)"
+      },
+      {
+        "name": "color/green/700",
+        "token": "primitive.color.green.700",
+        "id": "VariableID:4:55",
+        "type": "COLOR",
+        "value": "#00813a",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-700)"
+      },
+      {
+        "name": "color/green/800",
+        "token": "primitive.color.green.800",
+        "id": "VariableID:4:56",
+        "type": "COLOR",
+        "value": "#016630",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-800)"
+      },
+      {
+        "name": "color/green/900",
+        "token": "primitive.color.green.900",
+        "id": "VariableID:4:57",
+        "type": "COLOR",
+        "value": "#0d542b",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-900)"
+      },
+      {
+        "name": "color/green/950",
+        "token": "primitive.color.green.950",
+        "id": "VariableID:4:58",
+        "type": "COLOR",
+        "value": "#032e15",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-green-950)"
+      },
+      {
+        "name": "color/brand/50",
+        "token": "primitive.color.brand.50",
+        "id": "VariableID:4:59",
+        "type": "COLOR",
+        "value": "#fdf1f3",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-50)"
+      },
+      {
+        "name": "color/brand/100",
+        "token": "primitive.color.brand.100",
+        "id": "VariableID:4:60",
+        "type": "COLOR",
+        "value": "#fce5e8",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-100)"
+      },
+      {
+        "name": "color/brand/200",
+        "token": "primitive.color.brand.200",
+        "id": "VariableID:4:61",
+        "type": "COLOR",
+        "value": "#faced5",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-200)"
+      },
+      {
+        "name": "color/brand/300",
+        "token": "primitive.color.brand.300",
+        "id": "VariableID:4:62",
+        "type": "COLOR",
+        "value": "#faa6b4",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-300)"
+      },
+      {
+        "name": "color/brand/400",
+        "token": "primitive.color.brand.400",
+        "id": "VariableID:4:63",
+        "type": "COLOR",
+        "value": "#f66f8e",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-400)"
+      },
+      {
+        "name": "color/brand/500",
+        "token": "primitive.color.brand.500",
+        "id": "VariableID:4:64",
+        "type": "COLOR",
+        "value": "#f04174",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-500)"
+      },
+      {
+        "name": "color/brand/600",
+        "token": "primitive.color.brand.600",
+        "id": "VariableID:4:65",
+        "type": "COLOR",
+        "value": "#d81b5f",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-600)"
+      },
+      {
+        "name": "color/brand/700",
+        "token": "primitive.color.brand.700",
+        "id": "VariableID:4:66",
+        "type": "COLOR",
+        "value": "#b91b52",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-700)"
+      },
+      {
+        "name": "color/brand/800",
+        "token": "primitive.color.brand.800",
+        "id": "VariableID:4:67",
+        "type": "COLOR",
+        "value": "#9a1c45",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-800)"
+      },
+      {
+        "name": "color/brand/900",
+        "token": "primitive.color.brand.900",
+        "id": "VariableID:4:68",
+        "type": "COLOR",
+        "value": "#831d3c",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-900)"
+      },
+      {
+        "name": "color/brand/950",
+        "token": "primitive.color.brand.950",
+        "id": "VariableID:4:69",
+        "type": "COLOR",
+        "value": "#480c1e",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-brand-950)"
+      },
+      {
+        "name": "color/black-alpha/500",
+        "token": "primitive.color.black-alpha.500",
+        "id": "VariableID:4:70",
+        "type": "COLOR",
+        "value": "#00000080",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-color-black-alpha-500)"
+      },
+      {
+        "name": "spacing/0",
+        "token": "primitive.spacing.0",
+        "id": "VariableID:4:71",
+        "type": "FLOAT",
+        "value": 0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-0)"
+      },
+      {
+        "name": "spacing/050",
+        "token": "primitive.spacing.050",
+        "id": "VariableID:4:72",
+        "type": "FLOAT",
+        "value": 2.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-050)"
+      },
+      {
+        "name": "spacing/100",
+        "token": "primitive.spacing.100",
+        "id": "VariableID:4:73",
+        "type": "FLOAT",
+        "value": 4.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-100)"
+      },
+      {
+        "name": "spacing/150",
+        "token": "primitive.spacing.150",
+        "id": "VariableID:4:74",
+        "type": "FLOAT",
+        "value": 6.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-150)"
+      },
+      {
+        "name": "spacing/200",
+        "token": "primitive.spacing.200",
+        "id": "VariableID:4:75",
+        "type": "FLOAT",
+        "value": 8.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-200)"
+      },
+      {
+        "name": "spacing/300",
+        "token": "primitive.spacing.300",
+        "id": "VariableID:4:76",
+        "type": "FLOAT",
+        "value": 12.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-300)"
+      },
+      {
+        "name": "spacing/400",
+        "token": "primitive.spacing.400",
+        "id": "VariableID:4:77",
+        "type": "FLOAT",
+        "value": 16,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-400)"
+      },
+      {
+        "name": "spacing/500",
+        "token": "primitive.spacing.500",
+        "id": "VariableID:4:78",
+        "type": "FLOAT",
+        "value": 20.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-500)"
+      },
+      {
+        "name": "spacing/600",
+        "token": "primitive.spacing.600",
+        "id": "VariableID:4:79",
+        "type": "FLOAT",
+        "value": 24.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-600)"
+      },
+      {
+        "name": "spacing/800",
+        "token": "primitive.spacing.800",
+        "id": "VariableID:4:80",
+        "type": "FLOAT",
+        "value": 32,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-800)"
+      },
+      {
+        "name": "spacing/1000",
+        "token": "primitive.spacing.1000",
+        "id": "VariableID:4:81",
+        "type": "FLOAT",
+        "value": 40.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-1000)"
+      },
+      {
+        "name": "spacing/1200",
+        "token": "primitive.spacing.1200",
+        "id": "VariableID:4:82",
+        "type": "FLOAT",
+        "value": 48,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-1200)"
+      },
+      {
+        "name": "spacing/1600",
+        "token": "primitive.spacing.1600",
+        "id": "VariableID:4:83",
+        "type": "FLOAT",
+        "value": 64,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-1600)"
+      },
+      {
+        "name": "spacing/2000",
+        "token": "primitive.spacing.2000",
+        "id": "VariableID:4:84",
+        "type": "FLOAT",
+        "value": 80,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-2000)"
+      },
+      {
+        "name": "spacing/2400",
+        "token": "primitive.spacing.2400",
+        "id": "VariableID:4:85",
+        "type": "FLOAT",
+        "value": 96,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-spacing-2400)"
+      },
+      {
+        "name": "radius/0",
+        "token": "primitive.radius.0",
+        "id": "VariableID:4:86",
+        "type": "FLOAT",
+        "value": 0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-0)"
+      },
+      {
+        "name": "radius/050",
+        "token": "primitive.radius.050",
+        "id": "VariableID:4:87",
+        "type": "FLOAT",
+        "value": 2.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-050)"
+      },
+      {
+        "name": "radius/100",
+        "token": "primitive.radius.100",
+        "id": "VariableID:4:88",
+        "type": "FLOAT",
+        "value": 4.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-100)"
+      },
+      {
+        "name": "radius/150",
+        "token": "primitive.radius.150",
+        "id": "VariableID:4:89",
+        "type": "FLOAT",
+        "value": 6.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-150)"
+      },
+      {
+        "name": "radius/200",
+        "token": "primitive.radius.200",
+        "id": "VariableID:4:90",
+        "type": "FLOAT",
+        "value": 8.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-200)"
+      },
+      {
+        "name": "radius/300",
+        "token": "primitive.radius.300",
+        "id": "VariableID:4:91",
+        "type": "FLOAT",
+        "value": 12.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-300)"
+      },
+      {
+        "name": "radius/400",
+        "token": "primitive.radius.400",
+        "id": "VariableID:4:92",
+        "type": "FLOAT",
+        "value": 16,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-400)"
+      },
+      {
+        "name": "radius/600",
+        "token": "primitive.radius.600",
+        "id": "VariableID:4:93",
+        "type": "FLOAT",
+        "value": 24.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-600)"
+      },
+      {
+        "name": "radius/full",
+        "token": "primitive.radius.full",
+        "id": "VariableID:4:94",
+        "type": "FLOAT",
+        "value": 9999,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-radius-full)"
+      },
+      {
+        "name": "border-width/0",
+        "token": "primitive.border-width.0",
+        "id": "VariableID:4:95",
+        "type": "FLOAT",
+        "value": 0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-border-width-0)"
+      },
+      {
+        "name": "border-width/1",
+        "token": "primitive.border-width.1",
+        "id": "VariableID:4:96",
+        "type": "FLOAT",
+        "value": 1,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-border-width-1)"
+      },
+      {
+        "name": "border-width/2",
+        "token": "primitive.border-width.2",
+        "id": "VariableID:4:97",
+        "type": "FLOAT",
+        "value": 2,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-border-width-2)"
+      },
+      {
+        "name": "border-width/4",
+        "token": "primitive.border-width.4",
+        "id": "VariableID:4:98",
+        "type": "FLOAT",
+        "value": 4,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-border-width-4)"
+      },
+      {
+        "name": "border-width/8",
+        "token": "primitive.border-width.8",
+        "id": "VariableID:4:99",
+        "type": "FLOAT",
+        "value": 8,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-border-width-8)"
+      },
+      {
+        "name": "font-family/sans",
+        "token": "primitive.font-family.sans",
+        "id": "VariableID:4:100",
+        "type": "STRING",
+        "value": "Nunito",
+        "scopes": [],
+        "codeSyntax": "var(--default-font-family)"
+      },
+      {
+        "name": "font-family/mono",
+        "token": "primitive.font-family.mono",
+        "id": "VariableID:4:101",
+        "type": "STRING",
+        "value": "SFMono-Regular",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-family-mono)"
+      },
+      {
+        "name": "font-size/xs",
+        "token": "primitive.font-size.xs",
+        "id": "VariableID:4:102",
+        "type": "FLOAT",
+        "value": 12.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-xs)"
+      },
+      {
+        "name": "font-size/sm",
+        "token": "primitive.font-size.sm",
+        "id": "VariableID:4:103",
+        "type": "FLOAT",
+        "value": 14.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-sm)"
+      },
+      {
+        "name": "font-size/base",
+        "token": "primitive.font-size.base",
+        "id": "VariableID:4:104",
+        "type": "FLOAT",
+        "value": 16,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-base)"
+      },
+      {
+        "name": "font-size/lg",
+        "token": "primitive.font-size.lg",
+        "id": "VariableID:4:105",
+        "type": "FLOAT",
+        "value": 18.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-lg)"
+      },
+      {
+        "name": "font-size/xl",
+        "token": "primitive.font-size.xl",
+        "id": "VariableID:4:106",
+        "type": "FLOAT",
+        "value": 20.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-xl)"
+      },
+      {
+        "name": "font-size/2xl",
+        "token": "primitive.font-size.2xl",
+        "id": "VariableID:4:107",
+        "type": "FLOAT",
+        "value": 24.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-2xl)"
+      },
+      {
+        "name": "font-size/3xl",
+        "token": "primitive.font-size.3xl",
+        "id": "VariableID:4:108",
+        "type": "FLOAT",
+        "value": 30.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-3xl)"
+      },
+      {
+        "name": "font-size/4xl",
+        "token": "primitive.font-size.4xl",
+        "id": "VariableID:4:109",
+        "type": "FLOAT",
+        "value": 36.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-4xl)"
+      },
+      {
+        "name": "font-size/5xl",
+        "token": "primitive.font-size.5xl",
+        "id": "VariableID:4:110",
+        "type": "FLOAT",
+        "value": 48,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-size-5xl)"
+      },
+      {
+        "name": "font-weight/400",
+        "token": "primitive.font-weight.400",
+        "id": "VariableID:4:111",
+        "type": "FLOAT",
+        "value": 400,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-weight-400)"
+      },
+      {
+        "name": "font-weight/500",
+        "token": "primitive.font-weight.500",
+        "id": "VariableID:4:112",
+        "type": "FLOAT",
+        "value": 500,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-weight-500)"
+      },
+      {
+        "name": "font-weight/600",
+        "token": "primitive.font-weight.600",
+        "id": "VariableID:4:113",
+        "type": "FLOAT",
+        "value": 600,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-weight-600)"
+      },
+      {
+        "name": "font-weight/700",
+        "token": "primitive.font-weight.700",
+        "id": "VariableID:4:114",
+        "type": "FLOAT",
+        "value": 700,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-font-weight-700)"
+      },
+      {
+        "name": "line-height/400",
+        "token": "primitive.line-height.400",
+        "id": "VariableID:4:115",
+        "type": "FLOAT",
+        "value": 16,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-400)"
+      },
+      {
+        "name": "line-height/500",
+        "token": "primitive.line-height.500",
+        "id": "VariableID:4:116",
+        "type": "FLOAT",
+        "value": 20.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-500)"
+      },
+      {
+        "name": "line-height/600",
+        "token": "primitive.line-height.600",
+        "id": "VariableID:4:117",
+        "type": "FLOAT",
+        "value": 24.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-600)"
+      },
+      {
+        "name": "line-height/700",
+        "token": "primitive.line-height.700",
+        "id": "VariableID:4:118",
+        "type": "FLOAT",
+        "value": 28.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-700)"
+      },
+      {
+        "name": "line-height/800",
+        "token": "primitive.line-height.800",
+        "id": "VariableID:4:119",
+        "type": "FLOAT",
+        "value": 32,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-800)"
+      },
+      {
+        "name": "line-height/900",
+        "token": "primitive.line-height.900",
+        "id": "VariableID:4:120",
+        "type": "FLOAT",
+        "value": 36.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-900)"
+      },
+      {
+        "name": "line-height/1000",
+        "token": "primitive.line-height.1000",
+        "id": "VariableID:4:121",
+        "type": "FLOAT",
+        "value": 40.0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-1000)"
+      },
+      {
+        "name": "line-height/1200",
+        "token": "primitive.line-height.1200",
+        "id": "VariableID:4:122",
+        "type": "FLOAT",
+        "value": 48,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-line-height-1200)"
+      },
+      {
+        "name": "shadow/offset/0",
+        "token": "primitive.shadow.offset.0",
+        "id": "VariableID:4:123",
+        "type": "FLOAT",
+        "value": 0,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-offset-0)"
+      },
+      {
+        "name": "shadow/offset/100",
+        "token": "primitive.shadow.offset.100",
+        "id": "VariableID:4:124",
+        "type": "FLOAT",
+        "value": 1,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-offset-100)"
+      },
+      {
+        "name": "shadow/offset/200",
+        "token": "primitive.shadow.offset.200",
+        "id": "VariableID:4:125",
+        "type": "FLOAT",
+        "value": 2,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-offset-200)"
+      },
+      {
+        "name": "shadow/offset/400",
+        "token": "primitive.shadow.offset.400",
+        "id": "VariableID:4:126",
+        "type": "FLOAT",
+        "value": 4,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-offset-400)"
+      },
+      {
+        "name": "shadow/offset/800",
+        "token": "primitive.shadow.offset.800",
+        "id": "VariableID:4:127",
+        "type": "FLOAT",
+        "value": 8,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-offset-800)"
+      },
+      {
+        "name": "shadow/blur/100",
+        "token": "primitive.shadow.blur.100",
+        "id": "VariableID:4:128",
+        "type": "FLOAT",
+        "value": 1,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-blur-100)"
+      },
+      {
+        "name": "shadow/blur/200",
+        "token": "primitive.shadow.blur.200",
+        "id": "VariableID:4:129",
+        "type": "FLOAT",
+        "value": 2,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-blur-200)"
+      },
+      {
+        "name": "shadow/blur/400",
+        "token": "primitive.shadow.blur.400",
+        "id": "VariableID:4:130",
+        "type": "FLOAT",
+        "value": 4,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-blur-400)"
+      },
+      {
+        "name": "shadow/blur/800",
+        "token": "primitive.shadow.blur.800",
+        "id": "VariableID:4:131",
+        "type": "FLOAT",
+        "value": 8,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-blur-800)"
+      },
+      {
+        "name": "shadow/blur/1600",
+        "token": "primitive.shadow.blur.1600",
+        "id": "VariableID:4:132",
+        "type": "FLOAT",
+        "value": 16,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-blur-1600)"
+      },
+      {
+        "name": "shadow/color/5",
+        "token": "primitive.shadow.color.5",
+        "id": "VariableID:4:133",
+        "type": "COLOR",
+        "value": "#0000000d",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-color-5)"
+      },
+      {
+        "name": "shadow/color/10",
+        "token": "primitive.shadow.color.10",
+        "id": "VariableID:4:134",
+        "type": "COLOR",
+        "value": "#0000001a",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-color-10)"
+      },
+      {
+        "name": "shadow/color/25",
+        "token": "primitive.shadow.color.25",
+        "id": "VariableID:4:135",
+        "type": "COLOR",
+        "value": "#00000040",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-shadow-color-25)"
+      },
+      {
+        "name": "stroke-width/175",
+        "token": "primitive.stroke-width.175",
+        "id": "VariableID:4:136",
+        "type": "FLOAT",
+        "value": 1.75,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-stroke-width-175)"
+      },
+      {
+        "name": "stroke-width/200",
+        "token": "primitive.stroke-width.200",
+        "id": "VariableID:4:137",
+        "type": "FLOAT",
+        "value": 2,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-stroke-width-200)"
+      },
+      {
+        "name": "duration/150",
+        "token": "primitive.duration.150",
+        "id": "VariableID:4:138",
+        "type": "FLOAT",
+        "value": 150,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-duration-150)"
+      },
+      {
+        "name": "duration/1000",
+        "token": "primitive.duration.1000",
+        "id": "VariableID:4:139",
+        "type": "FLOAT",
+        "value": 1000,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-duration-1000)"
+      },
+      {
+        "name": "easing/ease-in-out",
+        "token": "primitive.easing.ease-in-out",
+        "id": "VariableID:4:140",
+        "type": "STRING",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-easing-ease-in-out)"
+      },
+      {
+        "name": "easing/linear",
+        "token": "primitive.easing.linear",
+        "id": "VariableID:4:141",
+        "type": "STRING",
+        "value": "cubic-bezier(0, 0, 1, 1)",
+        "scopes": [],
+        "codeSyntax": "var(--primitive-easing-linear)"
+      },
+      {
+        "name": "container/100",
+        "token": "primitive.container.100",
+        "id": "VariableID:4:142",
+        "type": "FLOAT",
+        "value": 384,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-container-100)"
+      },
+      {
+        "name": "container/200",
+        "token": "primitive.container.200",
+        "id": "VariableID:4:143",
+        "type": "FLOAT",
+        "value": 512,
+        "scopes": [],
+        "codeSyntax": "var(--primitive-container-200)"
+      }
+    ],
+    "Semantic": [
+      {
+        "name": "color/background/neutral/default",
+        "token": "semantic.color.background.neutral.default",
+        "id": "VariableID:5:3",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral)"
+      },
+      {
+        "name": "color/background/neutral/subtle",
+        "token": "semantic.color.background.neutral.subtle",
+        "id": "VariableID:5:4",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/100",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-subtle)"
+      },
+      {
+        "name": "color/background/neutral/strong",
+        "token": "semantic.color.background.neutral.strong",
+        "id": "VariableID:5:5",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/200",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-strong)"
+      },
+      {
+        "name": "color/background/neutral/inverted",
+        "token": "semantic.color.background.neutral.inverted",
+        "id": "VariableID:5:6",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/900",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-inverted)"
+      },
+      {
+        "name": "color/background/neutral/hover",
+        "token": "semantic.color.background.neutral.hover",
+        "id": "VariableID:5:7",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/100",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-hover)"
+      },
+      {
+        "name": "color/background/neutral/pressed",
+        "token": "semantic.color.background.neutral.pressed",
+        "id": "VariableID:5:8",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/200",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-pressed)"
+      },
+      {
+        "name": "color/background/neutral/disabled",
+        "token": "semantic.color.background.neutral.disabled",
+        "id": "VariableID:5:9",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/100",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-neutral-disabled)"
+      },
+      {
+        "name": "color/background/brand/default",
+        "token": "semantic.color.background.brand.default",
+        "id": "VariableID:5:10",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/600",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand)"
+      },
+      {
+        "name": "color/background/brand/subtle/default",
+        "token": "semantic.color.background.brand.subtle.default",
+        "id": "VariableID:5:11",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/50",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand-subtle)"
+      },
+      {
+        "name": "color/background/brand/subtle/hover",
+        "token": "semantic.color.background.brand.subtle.hover",
+        "id": "VariableID:5:12",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/100",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand-subtle-hover)"
+      },
+      {
+        "name": "color/background/brand/subtle/pressed",
+        "token": "semantic.color.background.brand.subtle.pressed",
+        "id": "VariableID:5:13",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/100",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand-subtle-pressed)"
+      },
+      {
+        "name": "color/background/brand/hover",
+        "token": "semantic.color.background.brand.hover",
+        "id": "VariableID:5:14",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/700",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand-hover)"
+      },
+      {
+        "name": "color/background/brand/pressed",
+        "token": "semantic.color.background.brand.pressed",
+        "id": "VariableID:5:15",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/800",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-brand-pressed)"
+      },
+      {
+        "name": "color/background/info/default",
+        "token": "semantic.color.background.info.default",
+        "id": "VariableID:5:16",
+        "type": "COLOR",
+        "alias": "Primitives/color/blue/600",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-info)"
+      },
+      {
+        "name": "color/background/info/subtle",
+        "token": "semantic.color.background.info.subtle",
+        "id": "VariableID:5:17",
+        "type": "COLOR",
+        "alias": "Primitives/color/blue/50",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-info-subtle)"
+      },
+      {
+        "name": "color/background/success/default",
+        "token": "semantic.color.background.success.default",
+        "id": "VariableID:5:18",
+        "type": "COLOR",
+        "alias": "Primitives/color/green/700",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-success)"
+      },
+      {
+        "name": "color/background/success/subtle",
+        "token": "semantic.color.background.success.subtle",
+        "id": "VariableID:5:19",
+        "type": "COLOR",
+        "alias": "Primitives/color/green/50",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-success-subtle)"
+      },
+      {
+        "name": "color/background/warning/default",
+        "token": "semantic.color.background.warning.default",
+        "id": "VariableID:5:20",
+        "type": "COLOR",
+        "alias": "Primitives/color/orange/700",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-warning)"
+      },
+      {
+        "name": "color/background/warning/subtle",
+        "token": "semantic.color.background.warning.subtle",
+        "id": "VariableID:5:21",
+        "type": "COLOR",
+        "alias": "Primitives/color/orange/50",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-warning-subtle)"
+      },
+      {
+        "name": "color/background/error/default",
+        "token": "semantic.color.background.error.default",
+        "id": "VariableID:5:22",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/800",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-error)"
+      },
+      {
+        "name": "color/background/error/subtle",
+        "token": "semantic.color.background.error.subtle",
+        "id": "VariableID:5:23",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/50",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-error-subtle)"
+      },
+      {
+        "name": "color/background/error/hover",
+        "token": "semantic.color.background.error.hover",
+        "id": "VariableID:5:24",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/900",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-error-hover)"
+      },
+      {
+        "name": "color/background/error/pressed",
+        "token": "semantic.color.background.error.pressed",
+        "id": "VariableID:5:25",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/950",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-error-pressed)"
+      },
+      {
+        "name": "color/background/overlay",
+        "token": "semantic.color.background.overlay",
+        "id": "VariableID:5:26",
+        "type": "COLOR",
+        "alias": "Primitives/color/black-alpha/500",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-background-overlay)"
+      },
+      {
+        "name": "color/text/neutral/default",
+        "token": "semantic.color.text.neutral.default",
+        "id": "VariableID:5:27",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/900",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-neutral)"
+      },
+      {
+        "name": "color/text/neutral/subtle",
+        "token": "semantic.color.text.neutral.subtle",
+        "id": "VariableID:5:28",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/600",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-neutral-subtle)"
+      },
+      {
+        "name": "color/text/neutral/inverted",
+        "token": "semantic.color.text.neutral.inverted",
+        "id": "VariableID:5:29",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-neutral-inverted)"
+      },
+      {
+        "name": "color/text/neutral/disabled",
+        "token": "semantic.color.text.neutral.disabled",
+        "id": "VariableID:5:30",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/400",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-neutral-disabled)"
+      },
+      {
+        "name": "color/text/brand/default",
+        "token": "semantic.color.text.brand.default",
+        "id": "VariableID:5:31",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/700",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-brand)"
+      },
+      {
+        "name": "color/text/brand/inverted",
+        "token": "semantic.color.text.brand.inverted",
+        "id": "VariableID:5:32",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-brand-inverted)"
+      },
+      {
+        "name": "color/text/info/default",
+        "token": "semantic.color.text.info.default",
+        "id": "VariableID:5:33",
+        "type": "COLOR",
+        "alias": "Primitives/color/blue/700",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-info)"
+      },
+      {
+        "name": "color/text/info/inverted",
+        "token": "semantic.color.text.info.inverted",
+        "id": "VariableID:5:34",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-info-inverted)"
+      },
+      {
+        "name": "color/text/success/default",
+        "token": "semantic.color.text.success.default",
+        "id": "VariableID:5:35",
+        "type": "COLOR",
+        "alias": "Primitives/color/green/800",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-success)"
+      },
+      {
+        "name": "color/text/success/inverted",
+        "token": "semantic.color.text.success.inverted",
+        "id": "VariableID:5:36",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-success-inverted)"
+      },
+      {
+        "name": "color/text/warning/default",
+        "token": "semantic.color.text.warning.default",
+        "id": "VariableID:5:37",
+        "type": "COLOR",
+        "alias": "Primitives/color/orange/800",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-warning)"
+      },
+      {
+        "name": "color/text/warning/inverted",
+        "token": "semantic.color.text.warning.inverted",
+        "id": "VariableID:5:38",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-warning-inverted)"
+      },
+      {
+        "name": "color/text/error/default",
+        "token": "semantic.color.text.error.default",
+        "id": "VariableID:5:39",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/700",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-error)"
+      },
+      {
+        "name": "color/text/error/inverted",
+        "token": "semantic.color.text.error.inverted",
+        "id": "VariableID:5:40",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-error-inverted)"
+      },
+      {
+        "name": "color/icon/neutral/default",
+        "token": "semantic.color.icon.neutral.default",
+        "id": "VariableID:5:41",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-neutral)"
+      },
+      {
+        "name": "color/icon/neutral/subtle",
+        "token": "semantic.color.icon.neutral.subtle",
+        "id": "VariableID:5:42",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/500",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-neutral-subtle)"
+      },
+      {
+        "name": "color/icon/neutral/inverted",
+        "token": "semantic.color.icon.neutral.inverted",
+        "id": "VariableID:5:43",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-neutral-inverted)"
+      },
+      {
+        "name": "color/icon/neutral/disabled",
+        "token": "semantic.color.icon.neutral.disabled",
+        "id": "VariableID:5:44",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/400",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-neutral-disabled)"
+      },
+      {
+        "name": "color/icon/brand/default",
+        "token": "semantic.color.icon.brand.default",
+        "id": "VariableID:5:45",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/600",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-brand)"
+      },
+      {
+        "name": "color/icon/brand/inverted",
+        "token": "semantic.color.icon.brand.inverted",
+        "id": "VariableID:5:46",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-brand-inverted)"
+      },
+      {
+        "name": "color/icon/info/default",
+        "token": "semantic.color.icon.info.default",
+        "id": "VariableID:5:47",
+        "type": "COLOR",
+        "alias": "Primitives/color/blue/600",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-info)"
+      },
+      {
+        "name": "color/icon/info/inverted",
+        "token": "semantic.color.icon.info.inverted",
+        "id": "VariableID:5:48",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-info-inverted)"
+      },
+      {
+        "name": "color/icon/success/default",
+        "token": "semantic.color.icon.success.default",
+        "id": "VariableID:5:49",
+        "type": "COLOR",
+        "alias": "Primitives/color/green/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-success)"
+      },
+      {
+        "name": "color/icon/success/inverted",
+        "token": "semantic.color.icon.success.inverted",
+        "id": "VariableID:5:50",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-success-inverted)"
+      },
+      {
+        "name": "color/icon/warning/default",
+        "token": "semantic.color.icon.warning.default",
+        "id": "VariableID:5:51",
+        "type": "COLOR",
+        "alias": "Primitives/color/orange/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-warning)"
+      },
+      {
+        "name": "color/icon/warning/inverted",
+        "token": "semantic.color.icon.warning.inverted",
+        "id": "VariableID:5:52",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-warning-inverted)"
+      },
+      {
+        "name": "color/icon/error/default",
+        "token": "semantic.color.icon.error.default",
+        "id": "VariableID:5:53",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-error)"
+      },
+      {
+        "name": "color/icon/error/inverted",
+        "token": "semantic.color.icon.error.inverted",
+        "id": "VariableID:5:54",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-icon-error-inverted)"
+      },
+      {
+        "name": "color/border/neutral/default",
+        "token": "semantic.color.border.neutral.default",
+        "id": "VariableID:5:55",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/200",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-neutral)"
+      },
+      {
+        "name": "color/border/neutral/strong",
+        "token": "semantic.color.border.neutral.strong",
+        "id": "VariableID:5:56",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/500",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-neutral-strong)"
+      },
+      {
+        "name": "color/border/neutral/hover",
+        "token": "semantic.color.border.neutral.hover",
+        "id": "VariableID:5:57",
+        "type": "COLOR",
+        "alias": "Primitives/color/gray/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-neutral-hover)"
+      },
+      {
+        "name": "color/border/brand",
+        "token": "semantic.color.border.brand",
+        "id": "VariableID:5:58",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/600",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-brand)"
+      },
+      {
+        "name": "color/border/info",
+        "token": "semantic.color.border.info",
+        "id": "VariableID:5:59",
+        "type": "COLOR",
+        "alias": "Primitives/color/blue/600",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-info)"
+      },
+      {
+        "name": "color/border/success",
+        "token": "semantic.color.border.success",
+        "id": "VariableID:5:60",
+        "type": "COLOR",
+        "alias": "Primitives/color/green/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-success)"
+      },
+      {
+        "name": "color/border/warning",
+        "token": "semantic.color.border.warning",
+        "id": "VariableID:5:61",
+        "type": "COLOR",
+        "alias": "Primitives/color/orange/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-warning)"
+      },
+      {
+        "name": "color/border/error",
+        "token": "semantic.color.border.error",
+        "id": "VariableID:5:62",
+        "type": "COLOR",
+        "alias": "Primitives/color/red/700",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-error)"
+      },
+      {
+        "name": "color/border/focus/default",
+        "token": "semantic.color.border.focus.default",
+        "id": "VariableID:5:63",
+        "type": "COLOR",
+        "alias": "Primitives/color/brand/600",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-focus)"
+      },
+      {
+        "name": "color/border/focus/inverted",
+        "token": "semantic.color.border.focus.inverted",
+        "id": "VariableID:5:64",
+        "type": "COLOR",
+        "alias": "Primitives/color/white",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-border-focus-inverted)"
+      },
+      {
+        "name": "font-size/display",
+        "token": "semantic.font-size.display",
+        "id": "VariableID:5:65",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/4xl",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-display)"
+      },
+      {
+        "name": "font-size/heading",
+        "token": "semantic.font-size.heading",
+        "id": "VariableID:5:66",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/2xl",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-heading)"
+      },
+      {
+        "name": "font-size/title",
+        "token": "semantic.font-size.title",
+        "id": "VariableID:5:67",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/xl",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-title)"
+      },
+      {
+        "name": "font-size/body",
+        "token": "semantic.font-size.body",
+        "id": "VariableID:5:68",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/base",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-body)"
+      },
+      {
+        "name": "font-size/label",
+        "token": "semantic.font-size.label",
+        "id": "VariableID:5:69",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/base",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-label)"
+      },
+      {
+        "name": "font-size/caption",
+        "token": "semantic.font-size.caption",
+        "id": "VariableID:5:70",
+        "type": "FLOAT",
+        "alias": "Primitives/font-size/base",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-caption)"
+      },
+      {
+        "name": "line-height/display",
+        "token": "semantic.line-height.display",
+        "id": "VariableID:5:71",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/1000",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-display--line-height)"
+      },
+      {
+        "name": "line-height/heading",
+        "token": "semantic.line-height.heading",
+        "id": "VariableID:5:72",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/800",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading--line-height)"
+      },
+      {
+        "name": "line-height/title",
+        "token": "semantic.line-height.title",
+        "id": "VariableID:5:73",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/700",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-title--line-height)"
+      },
+      {
+        "name": "line-height/body",
+        "token": "semantic.line-height.body",
+        "id": "VariableID:5:74",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/600",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-body--line-height)"
+      },
+      {
+        "name": "line-height/label",
+        "token": "semantic.line-height.label",
+        "id": "VariableID:5:75",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/600",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-label--line-height)"
+      },
+      {
+        "name": "line-height/caption",
+        "token": "semantic.line-height.caption",
+        "id": "VariableID:5:76",
+        "type": "FLOAT",
+        "alias": "Primitives/line-height/500",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-caption--line-height)"
+      },
+      {
+        "name": "font-weight/display",
+        "token": "semantic.font-weight.display",
+        "id": "VariableID:5:77",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/700",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-display--font-weight)"
+      },
+      {
+        "name": "font-weight/heading",
+        "token": "semantic.font-weight.heading",
+        "id": "VariableID:5:78",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/700",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading--font-weight)"
+      },
+      {
+        "name": "font-weight/title",
+        "token": "semantic.font-weight.title",
+        "id": "VariableID:5:79",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/600",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-title--font-weight)"
+      },
+      {
+        "name": "font-weight/body",
+        "token": "semantic.font-weight.body",
+        "id": "VariableID:5:80",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/400",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-body--font-weight)"
+      },
+      {
+        "name": "font-weight/label",
+        "token": "semantic.font-weight.label",
+        "id": "VariableID:5:81",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/500",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-label--font-weight)"
+      },
+      {
+        "name": "font-weight/caption",
+        "token": "semantic.font-weight.caption",
+        "id": "VariableID:5:82",
+        "type": "FLOAT",
+        "alias": "Primitives/font-weight/400",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-caption--font-weight)"
+      },
+      {
+        "name": "space/none",
+        "token": "semantic.space.none",
+        "id": "VariableID:5:83",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/0",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-none)"
+      },
+      {
+        "name": "space/2xs",
+        "token": "semantic.space.2xs",
+        "id": "VariableID:5:84",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/050",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-2xs)"
+      },
+      {
+        "name": "space/xs",
+        "token": "semantic.space.xs",
+        "id": "VariableID:5:85",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/100",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-xs)"
+      },
+      {
+        "name": "space/sm",
+        "token": "semantic.space.sm",
+        "id": "VariableID:5:86",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/200",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-sm)"
+      },
+      {
+        "name": "space/md",
+        "token": "semantic.space.md",
+        "id": "VariableID:5:87",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/300",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-md)"
+      },
+      {
+        "name": "space/lg",
+        "token": "semantic.space.lg",
+        "id": "VariableID:5:88",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/400",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-lg)"
+      },
+      {
+        "name": "space/xl",
+        "token": "semantic.space.xl",
+        "id": "VariableID:5:89",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/600",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-xl)"
+      },
+      {
+        "name": "space/2xl",
+        "token": "semantic.space.2xl",
+        "id": "VariableID:5:90",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/800",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-2xl)"
+      },
+      {
+        "name": "space/3xl",
+        "token": "semantic.space.3xl",
+        "id": "VariableID:5:91",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1200",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-3xl)"
+      },
+      {
+        "name": "space/4xl",
+        "token": "semantic.space.4xl",
+        "id": "VariableID:5:92",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1600",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-space-4xl)"
+      },
+      {
+        "name": "radius/none",
+        "token": "semantic.radius.none",
+        "id": "VariableID:5:93",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/0",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-none)"
+      },
+      {
+        "name": "radius/sm",
+        "token": "semantic.radius.sm",
+        "id": "VariableID:5:94",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/100",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-sm)"
+      },
+      {
+        "name": "radius/md",
+        "token": "semantic.radius.md",
+        "id": "VariableID:5:95",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/200",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-md)"
+      },
+      {
+        "name": "radius/lg",
+        "token": "semantic.radius.lg",
+        "id": "VariableID:5:96",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/300",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-lg)"
+      },
+      {
+        "name": "radius/xl",
+        "token": "semantic.radius.xl",
+        "id": "VariableID:5:97",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/400",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-xl)"
+      },
+      {
+        "name": "radius/full",
+        "token": "semantic.radius.full",
+        "id": "VariableID:5:98",
+        "type": "FLOAT",
+        "alias": "Primitives/radius/full",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-radius-full)"
+      },
+      {
+        "name": "border-width/default",
+        "token": "semantic.border-width.default",
+        "id": "VariableID:5:99",
+        "type": "FLOAT",
+        "alias": "Primitives/border-width/1",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-default)"
+      },
+      {
+        "name": "border-width/strong",
+        "token": "semantic.border-width.strong",
+        "id": "VariableID:5:100",
+        "type": "FLOAT",
+        "alias": "Primitives/border-width/2",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-strong)"
+      },
+      {
+        "name": "border-width/focus",
+        "token": "semantic.border-width.focus",
+        "id": "VariableID:5:101",
+        "type": "FLOAT",
+        "alias": "Primitives/border-width/2",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-focus)"
+      },
+      {
+        "name": "size/control/sm",
+        "token": "semantic.size.control.sm",
+        "id": "VariableID:5:102",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/800",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-control-sm)"
+      },
+      {
+        "name": "size/control/md",
+        "token": "semantic.size.control.md",
+        "id": "VariableID:5:103",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1000",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-control-md)"
+      },
+      {
+        "name": "size/control/lg",
+        "token": "semantic.size.control.lg",
+        "id": "VariableID:5:104",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1200",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-control-lg)"
+      },
+      {
+        "name": "size/icon/sm",
+        "token": "semantic.size.icon.sm",
+        "id": "VariableID:5:105",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/400",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-icon-sm)"
+      },
+      {
+        "name": "size/icon/md",
+        "token": "semantic.size.icon.md",
+        "id": "VariableID:5:106",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/500",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-icon-md)"
+      },
+      {
+        "name": "size/icon/lg",
+        "token": "semantic.size.icon.lg",
+        "id": "VariableID:5:107",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/600",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-icon-lg)"
+      },
+      {
+        "name": "size/icon-container",
+        "token": "semantic.size.icon-container",
+        "id": "VariableID:5:108",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1000",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-icon-container)"
+      },
+      {
+        "name": "size/container/sm",
+        "token": "semantic.size.container.sm",
+        "id": "VariableID:5:109",
+        "type": "FLOAT",
+        "alias": "Primitives/container/100",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-container-sm)"
+      },
+      {
+        "name": "size/container/md",
+        "token": "semantic.size.container.md",
+        "id": "VariableID:5:110",
+        "type": "FLOAT",
+        "alias": "Primitives/container/200",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-container-md)"
+      },
+      {
+        "name": "stroke-width/default",
+        "token": "semantic.stroke-width.default",
+        "id": "VariableID:5:111",
+        "type": "FLOAT",
+        "alias": "Primitives/stroke-width/200",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-default)"
+      },
+      {
+        "name": "stroke-width/thin",
+        "token": "semantic.stroke-width.thin",
+        "id": "VariableID:5:112",
+        "type": "FLOAT",
+        "alias": "Primitives/stroke-width/175",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-thin)"
+      },
+      {
+        "name": "motion/duration/fast",
+        "token": "semantic.motion.duration.fast",
+        "id": "VariableID:5:113",
+        "type": "FLOAT",
+        "alias": "Primitives/duration/150",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-motion-fast)"
+      },
+      {
+        "name": "motion/duration/slow",
+        "token": "semantic.motion.duration.slow",
+        "id": "VariableID:5:114",
+        "type": "FLOAT",
+        "alias": "Primitives/duration/1000",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-motion-slow)"
+      },
+      {
+        "name": "motion/easing/standard",
+        "token": "semantic.motion.easing.standard",
+        "id": "VariableID:5:115",
+        "type": "STRING",
+        "alias": "Primitives/easing/ease-in-out",
+        "scopes": [],
+        "codeSyntax": "var(--ease-motion-standard)"
+      },
+      {
+        "name": "motion/easing/linear",
+        "token": "semantic.motion.easing.linear",
+        "id": "VariableID:5:116",
+        "type": "STRING",
+        "alias": "Primitives/easing/linear",
+        "scopes": [],
+        "codeSyntax": "var(--ease-motion-linear)"
+      }
+    ],
+    "Component": [
+      {
+        "name": "button/background/brand/default",
+        "token": "component.button.background.brand.default",
+        "id": "VariableID:6:3",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-brand)"
+      },
+      {
+        "name": "button/background/brand/hover",
+        "token": "component.button.background.brand.hover",
+        "id": "VariableID:6:4",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/hover",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-brand-hover)"
+      },
+      {
+        "name": "button/background/brand/pressed",
+        "token": "component.button.background.brand.pressed",
+        "id": "VariableID:6:5",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/pressed",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-brand-pressed)"
+      },
+      {
+        "name": "button/background/neutral/hover",
+        "token": "component.button.background.neutral.hover",
+        "id": "VariableID:6:6",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/hover",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-neutral-hover)"
+      },
+      {
+        "name": "button/background/neutral/pressed",
+        "token": "component.button.background.neutral.pressed",
+        "id": "VariableID:6:7",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/pressed",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-neutral-pressed)"
+      },
+      {
+        "name": "button/background/neutral/disabled",
+        "token": "component.button.background.neutral.disabled",
+        "id": "VariableID:6:8",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/disabled",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-neutral-disabled)"
+      },
+      {
+        "name": "button/background/error/default",
+        "token": "component.button.background.error.default",
+        "id": "VariableID:6:9",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/error/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-error)"
+      },
+      {
+        "name": "button/background/error/hover",
+        "token": "component.button.background.error.hover",
+        "id": "VariableID:6:10",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/error/hover",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-error-hover)"
+      },
+      {
+        "name": "button/background/error/pressed",
+        "token": "component.button.background.error.pressed",
+        "id": "VariableID:6:11",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/error/pressed",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-button-background-error-pressed)"
+      },
+      {
+        "name": "button/text/brand/default",
+        "token": "component.button.text.brand.default",
+        "id": "VariableID:6:12",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/brand/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-button-text-brand)"
+      },
+      {
+        "name": "button/text/brand/inverted",
+        "token": "component.button.text.brand.inverted",
+        "id": "VariableID:6:13",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/brand/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-button-text-brand-inverted)"
+      },
+      {
+        "name": "button/text/error/inverted",
+        "token": "component.button.text.error.inverted",
+        "id": "VariableID:6:14",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-button-text-error-inverted)"
+      },
+      {
+        "name": "button/text/neutral/disabled",
+        "token": "component.button.text.neutral.disabled",
+        "id": "VariableID:6:15",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/disabled",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-button-text-neutral-disabled)"
+      },
+      {
+        "name": "button/icon/brand/default",
+        "token": "component.button.icon.brand.default",
+        "id": "VariableID:6:16",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-icon-brand)"
+      },
+      {
+        "name": "button/icon/brand/inverted",
+        "token": "component.button.icon.brand.inverted",
+        "id": "VariableID:6:17",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-icon-brand-inverted)"
+      },
+      {
+        "name": "button/icon/error/inverted",
+        "token": "component.button.icon.error.inverted",
+        "id": "VariableID:6:18",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-icon-error-inverted)"
+      },
+      {
+        "name": "button/icon/neutral/disabled",
+        "token": "component.button.icon.neutral.disabled",
+        "id": "VariableID:6:19",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/disabled",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-icon-neutral-disabled)"
+      },
+      {
+        "name": "button/border/brand",
+        "token": "component.button.border.brand",
+        "id": "VariableID:6:20",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/brand",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-border-brand)"
+      },
+      {
+        "name": "button/border/neutral/disabled",
+        "token": "component.button.border.neutral.disabled",
+        "id": "VariableID:6:21",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-border-neutral-disabled)"
+      },
+      {
+        "name": "button/border/focus/default",
+        "token": "component.button.border.focus.default",
+        "id": "VariableID:6:22",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-border-focus)"
+      },
+      {
+        "name": "button/border/focus/inverted",
+        "token": "component.button.border.focus.inverted",
+        "id": "VariableID:6:23",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-button-border-focus-inverted)"
+      },
+      {
+        "name": "button/border-width/default",
+        "token": "component.button.border-width.default",
+        "id": "VariableID:6:24",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-button-border-width)"
+      },
+      {
+        "name": "button/border-width/focus",
+        "token": "component.button.border-width.focus",
+        "id": "VariableID:6:25",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/focus",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-button-border-width-focus)"
+      },
+      {
+        "name": "button/radius",
+        "token": "component.button.radius",
+        "id": "VariableID:6:26",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/full",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-button-radius)"
+      },
+      {
+        "name": "button/height/sm",
+        "token": "component.button.height.sm",
+        "id": "VariableID:6:27",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-height-sm)"
+      },
+      {
+        "name": "button/height/md",
+        "token": "component.button.height.md",
+        "id": "VariableID:6:28",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-height-md)"
+      },
+      {
+        "name": "button/height/lg",
+        "token": "component.button.height.lg",
+        "id": "VariableID:6:29",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/lg",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-height-lg)"
+      },
+      {
+        "name": "button/padding-x/sm",
+        "token": "component.button.padding-x.sm",
+        "id": "VariableID:6:30",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-padding-x-sm)"
+      },
+      {
+        "name": "button/padding-x/md",
+        "token": "component.button.padding-x.md",
+        "id": "VariableID:6:31",
+        "type": "FLOAT",
+        "alias": "Semantic/space/lg",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-padding-x-md)"
+      },
+      {
+        "name": "button/padding-x/lg",
+        "token": "component.button.padding-x.lg",
+        "id": "VariableID:6:32",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xl",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-padding-x-lg)"
+      },
+      {
+        "name": "button/gap/sm",
+        "token": "component.button.gap.sm",
+        "id": "VariableID:6:33",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-gap-sm)"
+      },
+      {
+        "name": "button/gap/md",
+        "token": "component.button.gap.md",
+        "id": "VariableID:6:34",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-gap-md)"
+      },
+      {
+        "name": "button/gap/lg",
+        "token": "component.button.gap.lg",
+        "id": "VariableID:6:35",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-button-gap-lg)"
+      },
+      {
+        "name": "button/icon-size/sm",
+        "token": "component.button.icon-size.sm",
+        "id": "VariableID:6:36",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-icon-size-sm)"
+      },
+      {
+        "name": "button/icon-size/md",
+        "token": "component.button.icon-size.md",
+        "id": "VariableID:6:37",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-icon-size-md)"
+      },
+      {
+        "name": "button/icon-size/lg",
+        "token": "component.button.icon-size.lg",
+        "id": "VariableID:6:38",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-button-icon-size-lg)"
+      },
+      {
+        "name": "button/font-size",
+        "token": "component.button.font-size",
+        "id": "VariableID:6:39",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/label",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-button)"
+      },
+      {
+        "name": "button/line-height",
+        "token": "component.button.line-height",
+        "id": "VariableID:6:40",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/label",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-button--line-height)"
+      },
+      {
+        "name": "button/font-weight",
+        "token": "component.button.font-weight",
+        "id": "VariableID:6:41",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/label",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-button--font-weight)"
+      },
+      {
+        "name": "button/icon-stroke",
+        "token": "component.button.icon-stroke",
+        "id": "VariableID:6:42",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-button-icon-stroke)"
+      },
+      {
+        "name": "button/transition/duration",
+        "token": "component.button.transition.duration",
+        "id": "VariableID:6:43",
+        "type": "FLOAT",
+        "alias": "Semantic/motion/duration/fast",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-button-transition)"
+      },
+      {
+        "name": "button/transition/easing",
+        "token": "component.button.transition.easing",
+        "id": "VariableID:6:44",
+        "type": "STRING",
+        "alias": "Semantic/motion/easing/standard",
+        "scopes": [],
+        "codeSyntax": "var(--ease-button-transition)"
+      },
+      {
+        "name": "button/spinner/duration",
+        "token": "component.button.spinner.duration",
+        "id": "VariableID:6:45",
+        "type": "FLOAT",
+        "alias": "Semantic/motion/duration/slow",
+        "scopes": [],
+        "codeSyntax": "var(--component-button-spinner-duration)"
+      },
+      {
+        "name": "button/spinner/easing",
+        "token": "component.button.spinner.easing",
+        "id": "VariableID:6:46",
+        "type": "STRING",
+        "alias": "Semantic/motion/easing/linear",
+        "scopes": [],
+        "codeSyntax": "var(--component-button-spinner-easing)"
+      },
+      {
+        "name": "input/background/neutral/default",
+        "token": "component.input.background.neutral.default",
+        "id": "VariableID:6:47",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-input-background-neutral)"
+      },
+      {
+        "name": "input/background/neutral/disabled",
+        "token": "component.input.background.neutral.disabled",
+        "id": "VariableID:6:48",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/disabled",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-input-background-neutral-disabled)"
+      },
+      {
+        "name": "input/text/neutral/default",
+        "token": "component.input.text.neutral.default",
+        "id": "VariableID:6:49",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-input-text-neutral)"
+      },
+      {
+        "name": "input/text/neutral/subtle",
+        "token": "component.input.text.neutral.subtle",
+        "id": "VariableID:6:50",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-input-text-neutral-subtle)"
+      },
+      {
+        "name": "input/text/neutral/disabled",
+        "token": "component.input.text.neutral.disabled",
+        "id": "VariableID:6:51",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/disabled",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-input-text-neutral-disabled)"
+      },
+      {
+        "name": "input/text/error",
+        "token": "component.input.text.error",
+        "id": "VariableID:6:52",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-input-text-error)"
+      },
+      {
+        "name": "input/icon/neutral",
+        "token": "component.input.icon.neutral",
+        "id": "VariableID:6:53",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/subtle",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-icon-neutral)"
+      },
+      {
+        "name": "input/icon/error",
+        "token": "component.input.icon.error",
+        "id": "VariableID:6:54",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-icon-error)"
+      },
+      {
+        "name": "input/border/neutral/default",
+        "token": "component.input.border.neutral.default",
+        "id": "VariableID:6:55",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/strong",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-border-neutral)"
+      },
+      {
+        "name": "input/border/neutral/hover",
+        "token": "component.input.border.neutral.hover",
+        "id": "VariableID:6:56",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/hover",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-border-neutral-hover)"
+      },
+      {
+        "name": "input/border/error",
+        "token": "component.input.border.error",
+        "id": "VariableID:6:57",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/error",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-border-error)"
+      },
+      {
+        "name": "input/border/focus/default",
+        "token": "component.input.border.focus.default",
+        "id": "VariableID:6:58",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-border-focus)"
+      },
+      {
+        "name": "input/border/focus/inverted",
+        "token": "component.input.border.focus.inverted",
+        "id": "VariableID:6:59",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-input-border-focus-inverted)"
+      },
+      {
+        "name": "input/border-width/default",
+        "token": "component.input.border-width.default",
+        "id": "VariableID:6:60",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-input-border-width)"
+      },
+      {
+        "name": "input/border-width/focus",
+        "token": "component.input.border-width.focus",
+        "id": "VariableID:6:61",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/focus",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-input-border-width-focus)"
+      },
+      {
+        "name": "input/radius",
+        "token": "component.input.radius",
+        "id": "VariableID:6:62",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/md",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-input-radius)"
+      },
+      {
+        "name": "input/height/sm",
+        "token": "component.input.height.sm",
+        "id": "VariableID:6:63",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-height-sm)"
+      },
+      {
+        "name": "input/height/md",
+        "token": "component.input.height.md",
+        "id": "VariableID:6:64",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-height-md)"
+      },
+      {
+        "name": "input/height/lg",
+        "token": "component.input.height.lg",
+        "id": "VariableID:6:65",
+        "type": "FLOAT",
+        "alias": "Semantic/size/control/lg",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-height-lg)"
+      },
+      {
+        "name": "input/padding-x/sm",
+        "token": "component.input.padding-x.sm",
+        "id": "VariableID:6:66",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-padding-x-sm)"
+      },
+      {
+        "name": "input/padding-x/md",
+        "token": "component.input.padding-x.md",
+        "id": "VariableID:6:67",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-padding-x-md)"
+      },
+      {
+        "name": "input/padding-x/lg",
+        "token": "component.input.padding-x.lg",
+        "id": "VariableID:6:68",
+        "type": "FLOAT",
+        "alias": "Semantic/space/lg",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-padding-x-lg)"
+      },
+      {
+        "name": "input/gap",
+        "token": "component.input.gap",
+        "id": "VariableID:6:69",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-gap)"
+      },
+      {
+        "name": "input/gap-icon",
+        "token": "component.input.gap-icon",
+        "id": "VariableID:6:70",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-gap-icon)"
+      },
+      {
+        "name": "input/gap-message",
+        "token": "component.input.gap-message",
+        "id": "VariableID:6:71",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-input-gap-message)"
+      },
+      {
+        "name": "input/icon-size/sm",
+        "token": "component.input.icon-size.sm",
+        "id": "VariableID:6:72",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-icon-size-sm)"
+      },
+      {
+        "name": "input/icon-size/md",
+        "token": "component.input.icon-size.md",
+        "id": "VariableID:6:73",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-icon-size-md)"
+      },
+      {
+        "name": "input/icon-size/lg",
+        "token": "component.input.icon-size.lg",
+        "id": "VariableID:6:74",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-icon-size-lg)"
+      },
+      {
+        "name": "input/message-icon-size",
+        "token": "component.input.message-icon-size",
+        "id": "VariableID:6:75",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-input-message-icon-size)"
+      },
+      {
+        "name": "input/font-size/label",
+        "token": "component.input.font-size.label",
+        "id": "VariableID:6:76",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/label",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-input-label)"
+      },
+      {
+        "name": "input/font-size/value",
+        "token": "component.input.font-size.value",
+        "id": "VariableID:6:77",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-input-value)"
+      },
+      {
+        "name": "input/font-size/message",
+        "token": "component.input.font-size.message",
+        "id": "VariableID:6:78",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-input-message)"
+      },
+      {
+        "name": "input/line-height/label",
+        "token": "component.input.line-height.label",
+        "id": "VariableID:6:79",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/label",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-label--line-height)"
+      },
+      {
+        "name": "input/line-height/value",
+        "token": "component.input.line-height.value",
+        "id": "VariableID:6:80",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-value--line-height)"
+      },
+      {
+        "name": "input/line-height/message",
+        "token": "component.input.line-height.message",
+        "id": "VariableID:6:81",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-message--line-height)"
+      },
+      {
+        "name": "input/font-weight/label",
+        "token": "component.input.font-weight.label",
+        "id": "VariableID:6:82",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/label",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-label--font-weight)"
+      },
+      {
+        "name": "input/font-weight/value",
+        "token": "component.input.font-weight.value",
+        "id": "VariableID:6:83",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-value--font-weight)"
+      },
+      {
+        "name": "input/font-weight/message",
+        "token": "component.input.font-weight.message",
+        "id": "VariableID:6:84",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-input-message--font-weight)"
+      },
+      {
+        "name": "input/icon-stroke",
+        "token": "component.input.icon-stroke",
+        "id": "VariableID:6:85",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/thin",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-input-icon-stroke)"
+      },
+      {
+        "name": "input/message-icon-stroke",
+        "token": "component.input.message-icon-stroke",
+        "id": "VariableID:6:86",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-input-message-icon-stroke)"
+      },
+      {
+        "name": "input/transition/duration",
+        "token": "component.input.transition.duration",
+        "id": "VariableID:6:87",
+        "type": "FLOAT",
+        "alias": "Semantic/motion/duration/fast",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-input-transition)"
+      },
+      {
+        "name": "input/transition/easing",
+        "token": "component.input.transition.easing",
+        "id": "VariableID:6:88",
+        "type": "STRING",
+        "alias": "Semantic/motion/easing/standard",
+        "scopes": [],
+        "codeSyntax": "var(--ease-input-transition)"
+      },
+      {
+        "name": "card/background/neutral/default",
+        "token": "component.card.background.neutral.default",
+        "id": "VariableID:6:89",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-card-background-neutral)"
+      },
+      {
+        "name": "card/background/neutral/subtle",
+        "token": "component.card.background.neutral.subtle",
+        "id": "VariableID:6:90",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-card-background-neutral-subtle)"
+      },
+      {
+        "name": "card/background/brand/subtle",
+        "token": "component.card.background.brand.subtle",
+        "id": "VariableID:6:91",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/subtle/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-card-background-brand-subtle)"
+      },
+      {
+        "name": "card/text/neutral/default",
+        "token": "component.card.text.neutral.default",
+        "id": "VariableID:6:92",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-card-text-neutral)"
+      },
+      {
+        "name": "card/text/neutral/subtle",
+        "token": "component.card.text.neutral.subtle",
+        "id": "VariableID:6:93",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-card-text-neutral-subtle)"
+      },
+      {
+        "name": "card/icon/brand",
+        "token": "component.card.icon.brand",
+        "id": "VariableID:6:94",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-card-icon-brand)"
+      },
+      {
+        "name": "card/border/neutral",
+        "token": "component.card.border.neutral",
+        "id": "VariableID:6:95",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-card-border-neutral)"
+      },
+      {
+        "name": "card/border-width",
+        "token": "component.card.border-width",
+        "id": "VariableID:6:96",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-card-border-width)"
+      },
+      {
+        "name": "card/radius/default",
+        "token": "component.card.radius.default",
+        "id": "VariableID:6:97",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-card-radius)"
+      },
+      {
+        "name": "card/radius/icon",
+        "token": "component.card.radius.icon",
+        "id": "VariableID:6:98",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/lg",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-card-radius-icon)"
+      },
+      {
+        "name": "card/padding",
+        "token": "component.card.padding",
+        "id": "VariableID:6:99",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xl",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-card-padding)"
+      },
+      {
+        "name": "card/gap/content",
+        "token": "component.card.gap.content",
+        "id": "VariableID:6:100",
+        "type": "FLOAT",
+        "alias": "Semantic/space/lg",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-card-gap-content)"
+      },
+      {
+        "name": "card/gap/header",
+        "token": "component.card.gap.header",
+        "id": "VariableID:6:101",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-card-gap-header)"
+      },
+      {
+        "name": "card/gap/title",
+        "token": "component.card.gap.title",
+        "id": "VariableID:6:102",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-card-gap-title)"
+      },
+      {
+        "name": "card/gap/footer",
+        "token": "component.card.gap.footer",
+        "id": "VariableID:6:103",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-card-gap-footer)"
+      },
+      {
+        "name": "card/icon-size",
+        "token": "component.card.icon-size",
+        "id": "VariableID:6:104",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/lg",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-card-icon-size)"
+      },
+      {
+        "name": "card/icon-container-size",
+        "token": "component.card.icon-container-size",
+        "id": "VariableID:6:105",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon-container",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-card-icon-container-size)"
+      },
+      {
+        "name": "card/font-size/title",
+        "token": "component.card.font-size.title",
+        "id": "VariableID:6:106",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/title",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-card-title)"
+      },
+      {
+        "name": "card/font-size/description",
+        "token": "component.card.font-size.description",
+        "id": "VariableID:6:107",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-card-description)"
+      },
+      {
+        "name": "card/line-height/title",
+        "token": "component.card.line-height.title",
+        "id": "VariableID:6:108",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/title",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-title--line-height)"
+      },
+      {
+        "name": "card/line-height/description",
+        "token": "component.card.line-height.description",
+        "id": "VariableID:6:109",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-description--line-height)"
+      },
+      {
+        "name": "card/font-weight/title",
+        "token": "component.card.font-weight.title",
+        "id": "VariableID:6:110",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/title",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-title--font-weight)"
+      },
+      {
+        "name": "card/font-weight/description",
+        "token": "component.card.font-weight.description",
+        "id": "VariableID:6:111",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-description--font-weight)"
+      },
+      {
+        "name": "card/icon-stroke",
+        "token": "component.card.icon-stroke",
+        "id": "VariableID:6:112",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/thin",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-card-icon-stroke)"
+      },
+      {
+        "name": "badge/background/neutral/subtle",
+        "token": "component.badge.background.neutral.subtle",
+        "id": "VariableID:6:113",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-neutral-subtle)"
+      },
+      {
+        "name": "badge/background/neutral/inverted",
+        "token": "component.badge.background.neutral.inverted",
+        "id": "VariableID:6:114",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/inverted",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-neutral-inverted)"
+      },
+      {
+        "name": "badge/background/brand/subtle",
+        "token": "component.badge.background.brand.subtle",
+        "id": "VariableID:6:115",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/subtle/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-brand-subtle)"
+      },
+      {
+        "name": "badge/background/brand/default",
+        "token": "component.badge.background.brand.default",
+        "id": "VariableID:6:116",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-brand)"
+      },
+      {
+        "name": "badge/background/success/subtle",
+        "token": "component.badge.background.success.subtle",
+        "id": "VariableID:6:117",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/success/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-success-subtle)"
+      },
+      {
+        "name": "badge/background/success/default",
+        "token": "component.badge.background.success.default",
+        "id": "VariableID:6:118",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/success/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-success)"
+      },
+      {
+        "name": "badge/background/warning/subtle",
+        "token": "component.badge.background.warning.subtle",
+        "id": "VariableID:6:119",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/warning/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-warning-subtle)"
+      },
+      {
+        "name": "badge/background/warning/default",
+        "token": "component.badge.background.warning.default",
+        "id": "VariableID:6:120",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/warning/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-warning)"
+      },
+      {
+        "name": "badge/background/error/subtle",
+        "token": "component.badge.background.error.subtle",
+        "id": "VariableID:6:121",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/error/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-error-subtle)"
+      },
+      {
+        "name": "badge/background/error/default",
+        "token": "component.badge.background.error.default",
+        "id": "VariableID:6:122",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/error/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-error)"
+      },
+      {
+        "name": "badge/background/info/subtle",
+        "token": "component.badge.background.info.subtle",
+        "id": "VariableID:7:2",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/info/subtle",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-info-subtle)"
+      },
+      {
+        "name": "badge/background/info/default",
+        "token": "component.badge.background.info.default",
+        "id": "VariableID:7:3",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/info/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-background-info)"
+      },
+      {
+        "name": "badge/text/neutral/default",
+        "token": "component.badge.text.neutral.default",
+        "id": "VariableID:7:4",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-neutral)"
+      },
+      {
+        "name": "badge/text/neutral/inverted",
+        "token": "component.badge.text.neutral.inverted",
+        "id": "VariableID:7:5",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-neutral-inverted)"
+      },
+      {
+        "name": "badge/text/brand/default",
+        "token": "component.badge.text.brand.default",
+        "id": "VariableID:7:6",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/brand/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-brand)"
+      },
+      {
+        "name": "badge/text/brand/inverted",
+        "token": "component.badge.text.brand.inverted",
+        "id": "VariableID:7:7",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/brand/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-brand-inverted)"
+      },
+      {
+        "name": "badge/text/success/default",
+        "token": "component.badge.text.success.default",
+        "id": "VariableID:7:8",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/success/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-success)"
+      },
+      {
+        "name": "badge/text/success/inverted",
+        "token": "component.badge.text.success.inverted",
+        "id": "VariableID:7:9",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/success/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-success-inverted)"
+      },
+      {
+        "name": "badge/text/warning/default",
+        "token": "component.badge.text.warning.default",
+        "id": "VariableID:7:10",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/warning/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-warning)"
+      },
+      {
+        "name": "badge/text/warning/inverted",
+        "token": "component.badge.text.warning.inverted",
+        "id": "VariableID:7:11",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/warning/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-warning-inverted)"
+      },
+      {
+        "name": "badge/text/error/default",
+        "token": "component.badge.text.error.default",
+        "id": "VariableID:7:12",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-error)"
+      },
+      {
+        "name": "badge/text/error/inverted",
+        "token": "component.badge.text.error.inverted",
+        "id": "VariableID:7:13",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-error-inverted)"
+      },
+      {
+        "name": "badge/text/info/default",
+        "token": "component.badge.text.info.default",
+        "id": "VariableID:7:14",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/info/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-info)"
+      },
+      {
+        "name": "badge/text/info/inverted",
+        "token": "component.badge.text.info.inverted",
+        "id": "VariableID:7:15",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/info/inverted",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-badge-text-info-inverted)"
+      },
+      {
+        "name": "badge/icon/neutral/default",
+        "token": "component.badge.icon.neutral.default",
+        "id": "VariableID:7:16",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-neutral)"
+      },
+      {
+        "name": "badge/icon/neutral/inverted",
+        "token": "component.badge.icon.neutral.inverted",
+        "id": "VariableID:7:17",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-neutral-inverted)"
+      },
+      {
+        "name": "badge/icon/brand/default",
+        "token": "component.badge.icon.brand.default",
+        "id": "VariableID:7:18",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-brand)"
+      },
+      {
+        "name": "badge/icon/brand/inverted",
+        "token": "component.badge.icon.brand.inverted",
+        "id": "VariableID:7:19",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-brand-inverted)"
+      },
+      {
+        "name": "badge/icon/success/default",
+        "token": "component.badge.icon.success.default",
+        "id": "VariableID:7:20",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/success/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-success)"
+      },
+      {
+        "name": "badge/icon/success/inverted",
+        "token": "component.badge.icon.success.inverted",
+        "id": "VariableID:7:21",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/success/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-success-inverted)"
+      },
+      {
+        "name": "badge/icon/warning/default",
+        "token": "component.badge.icon.warning.default",
+        "id": "VariableID:7:22",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/warning/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-warning)"
+      },
+      {
+        "name": "badge/icon/warning/inverted",
+        "token": "component.badge.icon.warning.inverted",
+        "id": "VariableID:7:23",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/warning/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-warning-inverted)"
+      },
+      {
+        "name": "badge/icon/error/default",
+        "token": "component.badge.icon.error.default",
+        "id": "VariableID:7:24",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-error)"
+      },
+      {
+        "name": "badge/icon/error/inverted",
+        "token": "component.badge.icon.error.inverted",
+        "id": "VariableID:7:25",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-error-inverted)"
+      },
+      {
+        "name": "badge/icon/info/default",
+        "token": "component.badge.icon.info.default",
+        "id": "VariableID:7:26",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/info/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-info)"
+      },
+      {
+        "name": "badge/icon/info/inverted",
+        "token": "component.badge.icon.info.inverted",
+        "id": "VariableID:7:27",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/info/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-icon-info-inverted)"
+      },
+      {
+        "name": "badge/border/neutral",
+        "token": "component.badge.border.neutral",
+        "id": "VariableID:7:28",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/strong",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-neutral)"
+      },
+      {
+        "name": "badge/border/brand",
+        "token": "component.badge.border.brand",
+        "id": "VariableID:7:29",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/brand",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-brand)"
+      },
+      {
+        "name": "badge/border/success",
+        "token": "component.badge.border.success",
+        "id": "VariableID:7:30",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/success",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-success)"
+      },
+      {
+        "name": "badge/border/warning",
+        "token": "component.badge.border.warning",
+        "id": "VariableID:7:31",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/warning",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-warning)"
+      },
+      {
+        "name": "badge/border/error",
+        "token": "component.badge.border.error",
+        "id": "VariableID:7:32",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/error",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-error)"
+      },
+      {
+        "name": "badge/border/info",
+        "token": "component.badge.border.info",
+        "id": "VariableID:7:33",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/info",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-badge-border-info)"
+      },
+      {
+        "name": "badge/border-width",
+        "token": "component.badge.border-width",
+        "id": "VariableID:7:34",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-badge-border-width)"
+      },
+      {
+        "name": "badge/radius",
+        "token": "component.badge.radius",
+        "id": "VariableID:7:35",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/full",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-badge-radius)"
+      },
+      {
+        "name": "badge/padding-x/sm",
+        "token": "component.badge.padding-x.sm",
+        "id": "VariableID:7:36",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-badge-padding-x-sm)"
+      },
+      {
+        "name": "badge/padding-x/md",
+        "token": "component.badge.padding-x.md",
+        "id": "VariableID:7:37",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-badge-padding-x-md)"
+      },
+      {
+        "name": "badge/gap",
+        "token": "component.badge.gap",
+        "id": "VariableID:7:38",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-badge-gap)"
+      },
+      {
+        "name": "badge/icon-size",
+        "token": "component.badge.icon-size",
+        "id": "VariableID:7:39",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-badge-icon-size)"
+      },
+      {
+        "name": "badge/font-size",
+        "token": "component.badge.font-size",
+        "id": "VariableID:7:40",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/label",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-badge)"
+      },
+      {
+        "name": "badge/line-height",
+        "token": "component.badge.line-height",
+        "id": "VariableID:7:41",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/label",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-badge--line-height)"
+      },
+      {
+        "name": "badge/font-weight",
+        "token": "component.badge.font-weight",
+        "id": "VariableID:7:42",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/label",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-badge--font-weight)"
+      },
+      {
+        "name": "badge/icon-stroke",
+        "token": "component.badge.icon-stroke",
+        "id": "VariableID:7:43",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-badge-icon-stroke)"
+      },
+      {
+        "name": "textarea/background/neutral/default",
+        "token": "component.textarea.background.neutral.default",
+        "id": "VariableID:7:44",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-background-neutral)"
+      },
+      {
+        "name": "textarea/background/neutral/disabled",
+        "token": "component.textarea.background.neutral.disabled",
+        "id": "VariableID:7:45",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/disabled",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-background-neutral-disabled)"
+      },
+      {
+        "name": "textarea/text/neutral/default",
+        "token": "component.textarea.text.neutral.default",
+        "id": "VariableID:7:46",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-text-neutral)"
+      },
+      {
+        "name": "textarea/text/neutral/subtle",
+        "token": "component.textarea.text.neutral.subtle",
+        "id": "VariableID:7:47",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-text-neutral-subtle)"
+      },
+      {
+        "name": "textarea/text/neutral/disabled",
+        "token": "component.textarea.text.neutral.disabled",
+        "id": "VariableID:7:48",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/disabled",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-text-neutral-disabled)"
+      },
+      {
+        "name": "textarea/text/error",
+        "token": "component.textarea.text.error",
+        "id": "VariableID:7:49",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-textarea-text-error)"
+      },
+      {
+        "name": "textarea/icon/error",
+        "token": "component.textarea.icon.error",
+        "id": "VariableID:7:50",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-icon-error)"
+      },
+      {
+        "name": "textarea/border/neutral/default",
+        "token": "component.textarea.border.neutral.default",
+        "id": "VariableID:7:51",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/strong",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-border-neutral)"
+      },
+      {
+        "name": "textarea/border/neutral/hover",
+        "token": "component.textarea.border.neutral.hover",
+        "id": "VariableID:7:52",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/hover",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-border-neutral-hover)"
+      },
+      {
+        "name": "textarea/border/error",
+        "token": "component.textarea.border.error",
+        "id": "VariableID:7:53",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/error",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-border-error)"
+      },
+      {
+        "name": "textarea/border/focus/default",
+        "token": "component.textarea.border.focus.default",
+        "id": "VariableID:7:54",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-border-focus)"
+      },
+      {
+        "name": "textarea/border/focus/inverted",
+        "token": "component.textarea.border.focus.inverted",
+        "id": "VariableID:7:55",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-textarea-border-focus-inverted)"
+      },
+      {
+        "name": "textarea/border-width/default",
+        "token": "component.textarea.border-width.default",
+        "id": "VariableID:7:56",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-textarea-border-width)"
+      },
+      {
+        "name": "textarea/border-width/focus",
+        "token": "component.textarea.border-width.focus",
+        "id": "VariableID:7:57",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/focus",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-textarea-border-width-focus)"
+      },
+      {
+        "name": "textarea/radius",
+        "token": "component.textarea.radius",
+        "id": "VariableID:7:58",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/md",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-textarea-radius)"
+      },
+      {
+        "name": "textarea/padding-x",
+        "token": "component.textarea.padding-x",
+        "id": "VariableID:7:59",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-textarea-padding-x)"
+      },
+      {
+        "name": "textarea/padding-y",
+        "token": "component.textarea.padding-y",
+        "id": "VariableID:7:60",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-textarea-padding-y)"
+      },
+      {
+        "name": "textarea/gap",
+        "token": "component.textarea.gap",
+        "id": "VariableID:7:61",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-textarea-gap)"
+      },
+      {
+        "name": "textarea/gap-message",
+        "token": "component.textarea.gap-message",
+        "id": "VariableID:7:62",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-textarea-gap-message)"
+      },
+      {
+        "name": "textarea/message-icon-size",
+        "token": "component.textarea.message-icon-size",
+        "id": "VariableID:7:63",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-textarea-message-icon-size)"
+      },
+      {
+        "name": "textarea/font-size/label",
+        "token": "component.textarea.font-size.label",
+        "id": "VariableID:7:64",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/label",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-textarea-label)"
+      },
+      {
+        "name": "textarea/font-size/value",
+        "token": "component.textarea.font-size.value",
+        "id": "VariableID:7:65",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-textarea-value)"
+      },
+      {
+        "name": "textarea/font-size/message",
+        "token": "component.textarea.font-size.message",
+        "id": "VariableID:7:66",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-textarea-message)"
+      },
+      {
+        "name": "textarea/line-height/label",
+        "token": "component.textarea.line-height.label",
+        "id": "VariableID:7:67",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/label",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-label--line-height)"
+      },
+      {
+        "name": "textarea/line-height/value",
+        "token": "component.textarea.line-height.value",
+        "id": "VariableID:7:68",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-value--line-height)"
+      },
+      {
+        "name": "textarea/line-height/message",
+        "token": "component.textarea.line-height.message",
+        "id": "VariableID:7:69",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-message--line-height)"
+      },
+      {
+        "name": "textarea/font-weight/label",
+        "token": "component.textarea.font-weight.label",
+        "id": "VariableID:7:70",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/label",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-label--font-weight)"
+      },
+      {
+        "name": "textarea/font-weight/value",
+        "token": "component.textarea.font-weight.value",
+        "id": "VariableID:7:71",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-value--font-weight)"
+      },
+      {
+        "name": "textarea/font-weight/message",
+        "token": "component.textarea.font-weight.message",
+        "id": "VariableID:7:72",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-textarea-message--font-weight)"
+      },
+      {
+        "name": "textarea/message-icon-stroke",
+        "token": "component.textarea.message-icon-stroke",
+        "id": "VariableID:7:73",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-textarea-message-icon-stroke)"
+      },
+      {
+        "name": "textarea/transition/duration",
+        "token": "component.textarea.transition.duration",
+        "id": "VariableID:7:74",
+        "type": "FLOAT",
+        "alias": "Semantic/motion/duration/fast",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-textarea-transition)"
+      },
+      {
+        "name": "textarea/transition/easing",
+        "token": "component.textarea.transition.easing",
+        "id": "VariableID:7:75",
+        "type": "STRING",
+        "alias": "Semantic/motion/easing/standard",
+        "scopes": [],
+        "codeSyntax": "var(--ease-textarea-transition)"
+      },
+      {
+        "name": "dialog/background/neutral/default",
+        "token": "component.dialog.background.neutral.default",
+        "id": "VariableID:7:76",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-dialog-background-neutral)"
+      },
+      {
+        "name": "dialog/background/overlay",
+        "token": "component.dialog.background.overlay",
+        "id": "VariableID:7:77",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/overlay",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-dialog-background-overlay)"
+      },
+      {
+        "name": "dialog/text/neutral/default",
+        "token": "component.dialog.text.neutral.default",
+        "id": "VariableID:7:78",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-dialog-text-neutral)"
+      },
+      {
+        "name": "dialog/text/neutral/subtle",
+        "token": "component.dialog.text.neutral.subtle",
+        "id": "VariableID:7:79",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-dialog-text-neutral-subtle)"
+      },
+      {
+        "name": "dialog/radius",
+        "token": "component.dialog.radius",
+        "id": "VariableID:7:80",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-dialog-radius)"
+      },
+      {
+        "name": "dialog/padding",
+        "token": "component.dialog.padding",
+        "id": "VariableID:7:81",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xl",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-dialog-padding)"
+      },
+      {
+        "name": "dialog/gap/content",
+        "token": "component.dialog.gap.content",
+        "id": "VariableID:7:82",
+        "type": "FLOAT",
+        "alias": "Semantic/space/lg",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-dialog-gap-content)"
+      },
+      {
+        "name": "dialog/gap/header",
+        "token": "component.dialog.gap.header",
+        "id": "VariableID:7:83",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-dialog-gap-header)"
+      },
+      {
+        "name": "dialog/gap/title",
+        "token": "component.dialog.gap.title",
+        "id": "VariableID:7:84",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-dialog-gap-title)"
+      },
+      {
+        "name": "dialog/gap/footer",
+        "token": "component.dialog.gap.footer",
+        "id": "VariableID:7:85",
+        "type": "FLOAT",
+        "alias": "Semantic/space/sm",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-dialog-gap-footer)"
+      },
+      {
+        "name": "dialog/width",
+        "token": "component.dialog.width",
+        "id": "VariableID:7:86",
+        "type": "FLOAT",
+        "alias": "Semantic/size/container/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-dialog-width)"
+      },
+      {
+        "name": "dialog/font-size/title",
+        "token": "component.dialog.font-size.title",
+        "id": "VariableID:7:87",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/title",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-dialog-title)"
+      },
+      {
+        "name": "dialog/font-size/description",
+        "token": "component.dialog.font-size.description",
+        "id": "VariableID:7:88",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-dialog-description)"
+      },
+      {
+        "name": "dialog/line-height/title",
+        "token": "component.dialog.line-height.title",
+        "id": "VariableID:7:89",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/title",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-dialog-title--line-height)"
+      },
+      {
+        "name": "dialog/line-height/description",
+        "token": "component.dialog.line-height.description",
+        "id": "VariableID:7:90",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-dialog-description--line-height)"
+      },
+      {
+        "name": "dialog/font-weight/title",
+        "token": "component.dialog.font-weight.title",
+        "id": "VariableID:7:91",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/title",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-dialog-title--font-weight)"
+      },
+      {
+        "name": "dialog/font-weight/description",
+        "token": "component.dialog.font-weight.description",
+        "id": "VariableID:7:92",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-dialog-description--font-weight)"
+      },
+      {
+        "name": "toast/background/neutral/default",
+        "token": "component.toast.background.neutral.default",
+        "id": "VariableID:7:93",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-toast-background-neutral)"
+      },
+      {
+        "name": "toast/text/neutral/default",
+        "token": "component.toast.text.neutral.default",
+        "id": "VariableID:7:94",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-toast-text-neutral)"
+      },
+      {
+        "name": "toast/text/neutral/subtle",
+        "token": "component.toast.text.neutral.subtle",
+        "id": "VariableID:7:95",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-toast-text-neutral-subtle)"
+      },
+      {
+        "name": "toast/icon/neutral",
+        "token": "component.toast.icon.neutral",
+        "id": "VariableID:7:96",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-icon-neutral)"
+      },
+      {
+        "name": "toast/icon/success",
+        "token": "component.toast.icon.success",
+        "id": "VariableID:7:97",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/success/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-icon-success)"
+      },
+      {
+        "name": "toast/icon/warning",
+        "token": "component.toast.icon.warning",
+        "id": "VariableID:7:98",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/warning/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-icon-warning)"
+      },
+      {
+        "name": "toast/icon/error",
+        "token": "component.toast.icon.error",
+        "id": "VariableID:7:99",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-icon-error)"
+      },
+      {
+        "name": "toast/icon/info",
+        "token": "component.toast.icon.info",
+        "id": "VariableID:7:100",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/info/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-icon-info)"
+      },
+      {
+        "name": "toast/border/neutral",
+        "token": "component.toast.border.neutral",
+        "id": "VariableID:7:101",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-toast-border-neutral)"
+      },
+      {
+        "name": "toast/border-width",
+        "token": "component.toast.border-width",
+        "id": "VariableID:7:102",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-toast-border-width)"
+      },
+      {
+        "name": "toast/radius",
+        "token": "component.toast.radius",
+        "id": "VariableID:7:103",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/lg",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-toast-radius)"
+      },
+      {
+        "name": "toast/padding",
+        "token": "component.toast.padding",
+        "id": "VariableID:7:104",
+        "type": "FLOAT",
+        "alias": "Semantic/space/lg",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-toast-padding)"
+      },
+      {
+        "name": "toast/gap/content",
+        "token": "component.toast.gap.content",
+        "id": "VariableID:7:105",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-toast-gap-content)"
+      },
+      {
+        "name": "toast/gap/title",
+        "token": "component.toast.gap.title",
+        "id": "VariableID:7:106",
+        "type": "FLOAT",
+        "alias": "Semantic/space/2xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-toast-gap-title)"
+      },
+      {
+        "name": "toast/icon-size",
+        "token": "component.toast.icon-size",
+        "id": "VariableID:7:107",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-toast-icon-size)"
+      },
+      {
+        "name": "toast/max-width",
+        "token": "component.toast.max-width",
+        "id": "VariableID:7:108",
+        "type": "FLOAT",
+        "alias": "Semantic/size/container/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-toast-max-width)"
+      },
+      {
+        "name": "toast/font-size/title",
+        "token": "component.toast.font-size.title",
+        "id": "VariableID:7:109",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/label",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-toast-title)"
+      },
+      {
+        "name": "toast/font-size/message",
+        "token": "component.toast.font-size.message",
+        "id": "VariableID:7:110",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-toast-message)"
+      },
+      {
+        "name": "toast/line-height/title",
+        "token": "component.toast.line-height.title",
+        "id": "VariableID:7:111",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/label",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-toast-title--line-height)"
+      },
+      {
+        "name": "toast/line-height/message",
+        "token": "component.toast.line-height.message",
+        "id": "VariableID:7:112",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-toast-message--line-height)"
+      },
+      {
+        "name": "toast/font-weight/title",
+        "token": "component.toast.font-weight.title",
+        "id": "VariableID:7:113",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/label",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-toast-title--font-weight)"
+      },
+      {
+        "name": "toast/font-weight/message",
+        "token": "component.toast.font-weight.message",
+        "id": "VariableID:7:114",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-toast-message--font-weight)"
+      },
+      {
+        "name": "toast/icon-stroke",
+        "token": "component.toast.icon-stroke",
+        "id": "VariableID:7:115",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-toast-icon-stroke)"
+      }
+    ]
+  },
+  "textStyles": [
+    {
+      "name": "display",
+      "id": "S:45975b60b922f5379cc4772baf36b6df6b3a55ab,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/display",
+      "fontWeight": "Semantic/font-weight/display",
+      "lineHeight": "Semantic/line-height/display"
+    },
+    {
+      "name": "heading",
+      "id": "S:728b1402692e4778f5423cdfcfb986c8aa25ec05,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/heading",
+      "fontWeight": "Semantic/font-weight/heading",
+      "lineHeight": "Semantic/line-height/heading"
+    },
+    {
+      "name": "title",
+      "id": "S:b642a2ffc754c40452ff33f7560519fde82a4375,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/title",
+      "fontWeight": "Semantic/font-weight/title",
+      "lineHeight": "Semantic/line-height/title"
+    },
+    {
+      "name": "body",
+      "id": "S:62b6365dde117b8ef7efe77558983615605a358a,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/body",
+      "fontWeight": "Semantic/font-weight/body",
+      "lineHeight": "Semantic/line-height/body"
+    },
+    {
+      "name": "label",
+      "id": "S:ffb430118e5334433ebb81a4447304b31994f741,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/label",
+      "fontWeight": "Semantic/font-weight/label",
+      "lineHeight": "Semantic/line-height/label"
+    },
+    {
+      "name": "caption",
+      "id": "S:fca9809787c314b320305400f56125b3e9470df7,",
+      "fontFamily": "Primitives/font-family/sans",
+      "fontSize": "Semantic/font-size/caption",
+      "fontWeight": "Semantic/font-weight/caption",
+      "lineHeight": "Semantic/line-height/caption"
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "elevation/sm",
+      "token": "semantic.elevation.sm",
+      "id": "S:00a7cbfeffcd2c7d6c9fa66927e978ce13e93f6c,"
+    },
+    {
+      "name": "elevation/md",
+      "token": "semantic.elevation.md",
+      "id": "S:9ab06142ed533b3c13ff2e7421aa9e6c521ebd88,"
+    },
+    {
+      "name": "elevation/lg",
+      "token": "semantic.elevation.lg",
+      "id": "S:a4f1335a22125d67968890f8b3c832cd70a4805a,"
+    },
+    {
+      "name": "card/elevation",
+      "token": "component.card.elevation",
+      "id": "S:f666aafdb945e6efe4bb7575d1376b72bd53c789,"
+    },
+    {
+      "name": "dialog/elevation",
+      "token": "component.dialog.elevation",
+      "id": "S:85d0e039c1ff4654d9d1b9d831ae4acbc6ab21d8,"
+    },
+    {
+      "name": "toast/elevation",
+      "token": "component.toast.elevation",
+      "id": "S:06b0262f26f22993e5026017b6411fef3ee82539,"
+    }
+  ],
+  "skipped": [
+    "primitive.breakpoint.100",
+    "primitive.breakpoint.200",
+    "primitive.breakpoint.300",
+    "primitive.breakpoint.400",
+    "primitive.breakpoint.500",
+    "Aviso: ninguna familia de la pila mono (ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New) está en Figma; font-family/mono guarda «SFMono-Regular»."
+  ]
+}

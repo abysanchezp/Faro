@@ -78,6 +78,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/pendientes.md`: lo que queda por resolver.
 - `scripts/`: los generadores de tokens y de contraste.
 - `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma.
+- `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
 - `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
 
 ## Comandos

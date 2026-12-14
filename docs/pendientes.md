@@ -46,6 +46,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Repositorio
 
-- **npm avisa de 4 problemas de seguridad moderados**, que vienen de Storybook. No hay que usar `npm audit fix --force`, porque rompería Storybook: hay que esperar a una versión que los arregle.
+- **npm avisa de 3 problemas de seguridad** (1 crítico y 2 moderados) en herramientas de desarrollo, no en la app: `cross-spawn`, que viene de ESLint, y `glob` y `minimatch`, que vienen de Storybook. `npm audit fix` (sin `--force`) dice que los arregla; hay que probarlo en su propia PR.
 - **Proteger la rama `antes`** en GitHub, para que nadie la cambie por error.
 - **Atajos de terminal** para los comandos habituales (aplazado).

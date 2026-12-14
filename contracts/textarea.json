@@ -1,0 +1,298 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Textarea",
+  "file": "src/components/Textarea.tsx",
+  "import": "import { Textarea } from '../components'",
+  "purpose": "Área de texto de varias líneas con su etiqueta visible, una ayuda opcional debajo y un mensaje de error. Sirve para que la persona escriba un texto largo: una nota, una duda para su entrenadora, cómo se ha sentido…",
+  "neverUseFor": [
+    {
+      "case": "Un dato corto de una línea: un nombre, un correo, un peso.",
+      "useInstead": "Input."
+    },
+    {
+      "case": "Elegir entre opciones cerradas.",
+      "useInstead": "Un selector, casillas o botones de opción. Faro aún no tiene esos componentes."
+    },
+    {
+      "case": "Mostrar un texto que no se puede cambiar.",
+      "useInstead": "Texto normal, no un área de texto desactivada."
+    },
+    {
+      "case": "Un área de texto sin etiqueta visible, solo con placeholder.",
+      "useInstead": "Textarea con su label: la etiqueta es obligatoria."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Etiqueta visible encima del área de texto. Es su nombre accesible.",
+      "inherited": false
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto de ayuda debajo. Se une al área de texto con aria-describedby. Si se muestra el errorMessage, lo sustituye.",
+      "inherited": false
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Si es true, el valor no es válido: el borde se pone rojo y se marca como no válido (aria-invalid).",
+      "inherited": false
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Texto que explica el error y cómo arreglarlo. Solo se muestra si invalid es true: entonces sustituye a la ayuda y se anuncia con role=\"alert\". Sin invalid, la consola avisa al desarrollar («Faro · Textarea»).",
+      "inherited": false
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "required": false,
+      "description": "Número de líneas que se ven sin desplazarse. La persona puede hacerla más alta arrastrando la esquina.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del área de texto. Si no se da, se crea uno automático para unir la etiqueta y el mensaje.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía la etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía la etiqueta visible.",
+      "inherited": true
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Ejemplo de lo que se escribe. Nunca sustituye a la etiqueta.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string | number | readonly string[]",
+      "default": null,
+      "required": false,
+      "description": "Valor del área de texto, si lo controla la pantalla. Va con onChange.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLTextAreaElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que cambia el texto.",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "Número máximo de letras que se pueden escribir.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Desactiva el área de texto: no recibe el foco, no se puede escribir ni cambiar de alto.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el conjunto (etiqueta, área de texto y mensaje). Va en el contenedor de fuera, no en el <textarea>.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima, el borde se oscurece. No cambia si está desactivada o no es válida.",
+        "tokens": [
+          "component.textarea.border.neutral.hover"
+        ]
+      },
+      {
+        "name": "focus",
+        "description": "Mientras se escribe, muestra el anillo doble (focus-ring-textarea) y su borde toma el color del foco. Aparece también al hacer clic.",
+        "tokens": [
+          "component.textarea.border.focus.default",
+          "component.textarea.border.focus.inverted",
+          "component.textarea.border-width.focus"
+        ]
+      }
+    ],
+    "authored": [
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Fondo gris, texto desactivado y cursor de prohibido. No recibe el foco ni se puede cambiar de alto.",
+        "tokens": [
+          "component.textarea.background.neutral.disabled",
+          "component.textarea.text.neutral.disabled"
+        ]
+      },
+      {
+        "name": "invalid",
+        "prop": "invalid",
+        "description": "Borde rojo y aria-invalid. Si además hay errorMessage, aparece debajo en rojo con un icono de alerta, en lugar de la ayuda, y se anuncia al lector de pantalla en cuanto aparece.",
+        "tokens": [
+          "component.textarea.border.error",
+          "component.textarea.text.error",
+          "component.textarea.icon.error",
+          "component.textarea.message-icon-size"
+        ]
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Contenedor que apila la etiqueta, el área de texto y el mensaje. Recibe className."
+    },
+    {
+      "part": "label",
+      "element": "label",
+      "optional": false,
+      "description": "Etiqueta visible, unida al área de texto con htmlFor."
+    },
+    {
+      "part": "control",
+      "element": "textarea",
+      "optional": false,
+      "description": "El área donde se escribe, con el borde, el fondo, el radio y el anillo de foco. Recibe el resto de props de HTML."
+    },
+    {
+      "part": "message",
+      "element": "p",
+      "optional": true,
+      "description": "Ayuda (hint) o error (errorMessage, solo con invalid) debajo. Aparece solo si hay alguno de los dos."
+    },
+    {
+      "part": "message-icon",
+      "element": "IconAlertCircle",
+      "optional": true,
+      "description": "Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error."
+    }
+  ],
+  "tokens": [
+    "component.textarea.background.neutral.default",
+    "component.textarea.background.neutral.disabled",
+    "component.textarea.text.neutral.default",
+    "component.textarea.text.neutral.subtle",
+    "component.textarea.text.neutral.disabled",
+    "component.textarea.text.error",
+    "component.textarea.icon.error",
+    "component.textarea.border.neutral.default",
+    "component.textarea.border.neutral.hover",
+    "component.textarea.border.error",
+    "component.textarea.border.focus.default",
+    "component.textarea.border.focus.inverted",
+    "component.textarea.border-width.default",
+    "component.textarea.border-width.focus",
+    "component.textarea.radius",
+    "component.textarea.padding-x",
+    "component.textarea.padding-y",
+    "component.textarea.gap",
+    "component.textarea.gap-message",
+    "component.textarea.message-icon-size",
+    "component.textarea.font-size.label",
+    "component.textarea.font-size.value",
+    "component.textarea.font-size.message",
+    "component.textarea.line-height.label",
+    "component.textarea.line-height.value",
+    "component.textarea.line-height.message",
+    "component.textarea.font-weight.label",
+    "component.textarea.font-weight.value",
+    "component.textarea.font-weight.message",
+    "component.textarea.message-icon-stroke",
+    "component.textarea.transition.duration",
+    "component.textarea.transition.easing"
+  ],
+  "a11y": {
+    "role": "textbox",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Llega al área de texto y muestra el anillo de foco doble. No llega si está desactivada."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "key": "Escribir",
+        "action": "Escribe en el área de texto."
+      },
+      {
+        "key": "Enter",
+        "action": "Empieza una línea nueva. No envía el formulario."
+      }
+    ],
+    "notes": [
+      "El lector de pantalla la anuncia como un campo de texto de varias líneas (textbox con aria-multiline, que pone el navegador).",
+      "Nombre accesible (regla 3): es siempre su label visible. TypeScript da error si falta el label o si se pone aria-label o aria-labelledby. Una etiqueta vacía la avisa la consola al desarrollar («Faro · Textarea»). El placeholder es solo un ejemplo.",
+      "Lector de pantalla (regla 4): la ayuda y el error se leen con el área de texto (aria-describedby). invalid la marca como no válida (aria-invalid), y el errorMessage se anuncia en cuanto aparece (role=\"alert\"), también al pasar de ayuda a error. Su icono es decorativo y está oculto.",
+      "El error no depende solo del color: el errorMessage lleva un icono de alerta y un texto, que tiene que decir qué falla y cómo arreglarlo.",
+      "El componente no marca los campos obligatorios: si lo es, dilo en el label o en la ayuda.",
+      "Teclado (regla 2): pasa su historia Teclado: Tab, escribir dos líneas con Enter, el foco visible y el área desactivada, que se salta.",
+      "Contraste (regla 1): usa los mismos colores semánticos que Input, que pasan en docs/contraste.md: texto, placeholder, ayuda y error con 4,5:1 o más; el borde (reposo, hover, error y foco) con 3:1 o más. Lo desactivado está exento.",
+      "Zona táctil (regla 5): mide al menos 4 líneas de alto por defecto. La historia Teclado la mide (24 × 24 px como mínimo).",
+      "El panel Accessibility de Storybook no marca fallos en ninguna de sus 4 historias, con la regla target-size activada."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una rejilla o en un flex.",
+      "Su alto inicial con rows.",
+      "Los atributos de HTML del área de texto: maxLength, required, autoComplete, name…"
+    ],
+    "mustEscalateToDS": [
+      "Un estado nuevo, un icono dentro o un contador de letras.",
+      "Cualquier color, medida, radio, borde, texto o anillo de foco: se cambian en los tokens component.textarea.",
+      "Cómo toma su nombre accesible o cómo anuncia la ayuda y el error.",
+      "Un área de texto sin etiqueta visible, o con la etiqueta en otro sitio.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {},
+  "content": {}
+}

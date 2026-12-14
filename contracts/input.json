@@ -7,7 +7,7 @@
   "neverUseFor": [
     {
       "case": "Textos de varias líneas, como una nota o un mensaje al asistente.",
-      "useInstead": "Un área de texto. Faro aún no tiene ese componente."
+      "useInstead": "Textarea."
     },
     {
       "case": "Elegir entre opciones cerradas.",

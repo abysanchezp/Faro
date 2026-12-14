@@ -37,6 +37,7 @@
   --color-background-error-subtle: var(--semantic-color-background-error-subtle);
   --color-background-error-hover: var(--semantic-color-background-error-hover);
   --color-background-error-pressed: var(--semantic-color-background-error-pressed);
+  --color-background-overlay: var(--semantic-color-background-overlay);
   --color-text-neutral: var(--semantic-color-text-neutral-default);
   --color-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
   --color-text-neutral-inverted: var(--semantic-color-text-neutral-inverted);
@@ -134,6 +135,7 @@
   --spacing-size-icon-lg: var(--semantic-size-icon-lg);
   --spacing-size-icon-container: var(--semantic-size-icon-container);
   --spacing-size-container-sm: var(--semantic-size-container-sm);
+  --spacing-size-container-md: var(--semantic-size-container-md);
 
   /* semantic.elevation */
   --shadow-elevation-sm: var(--semantic-elevation-sm);
@@ -319,6 +321,86 @@
   --text-badge--font-weight: var(--component-badge-font-weight);
   --icon-stroke-width-badge-icon-stroke: var(--component-badge-icon-stroke);
 
+  /* component.textarea */
+  --color-textarea-background-neutral: var(--component-textarea-background-neutral-default);
+  --color-textarea-background-neutral-disabled: var(--component-textarea-background-neutral-disabled);
+  --color-textarea-text-neutral: var(--component-textarea-text-neutral-default);
+  --color-textarea-text-neutral-subtle: var(--component-textarea-text-neutral-subtle);
+  --color-textarea-text-neutral-disabled: var(--component-textarea-text-neutral-disabled);
+  --color-textarea-text-error: var(--component-textarea-text-error);
+  --color-textarea-icon-error: var(--component-textarea-icon-error);
+  --color-textarea-border-neutral: var(--component-textarea-border-neutral-default);
+  --color-textarea-border-neutral-hover: var(--component-textarea-border-neutral-hover);
+  --color-textarea-border-error: var(--component-textarea-border-error);
+  --color-textarea-border-focus: var(--component-textarea-border-focus-default);
+  --color-textarea-border-focus-inverted: var(--component-textarea-border-focus-inverted);
+  --border-width-textarea-border-width: var(--component-textarea-border-width-default);
+  --border-width-textarea-border-width-focus: var(--component-textarea-border-width-focus);
+  --radius-textarea-radius: var(--component-textarea-radius);
+  --spacing-textarea-padding-x: var(--component-textarea-padding-x);
+  --spacing-textarea-padding-y: var(--component-textarea-padding-y);
+  --spacing-textarea-gap: var(--component-textarea-gap);
+  --spacing-textarea-gap-message: var(--component-textarea-gap-message);
+  --spacing-textarea-message-icon-size: var(--component-textarea-message-icon-size);
+  --text-textarea-label: var(--component-textarea-font-size-label);
+  --text-textarea-value: var(--component-textarea-font-size-value);
+  --text-textarea-message: var(--component-textarea-font-size-message);
+  --text-textarea-label--line-height: var(--component-textarea-line-height-label);
+  --text-textarea-value--line-height: var(--component-textarea-line-height-value);
+  --text-textarea-message--line-height: var(--component-textarea-line-height-message);
+  --text-textarea-label--font-weight: var(--component-textarea-font-weight-label);
+  --text-textarea-value--font-weight: var(--component-textarea-font-weight-value);
+  --text-textarea-message--font-weight: var(--component-textarea-font-weight-message);
+  --icon-stroke-width-textarea-message-icon-stroke: var(--component-textarea-message-icon-stroke);
+  --transition-duration-textarea-transition: var(--component-textarea-transition-duration);
+  --ease-textarea-transition: var(--component-textarea-transition-easing);
+
+  /* component.dialog */
+  --color-dialog-background-neutral: var(--component-dialog-background-neutral-default);
+  --color-dialog-background-overlay: var(--component-dialog-background-overlay);
+  --color-dialog-text-neutral: var(--component-dialog-text-neutral-default);
+  --color-dialog-text-neutral-subtle: var(--component-dialog-text-neutral-subtle);
+  --radius-dialog-radius: var(--component-dialog-radius);
+  --spacing-dialog-padding: var(--component-dialog-padding);
+  --spacing-dialog-gap-content: var(--component-dialog-gap-content);
+  --spacing-dialog-gap-header: var(--component-dialog-gap-header);
+  --spacing-dialog-gap-title: var(--component-dialog-gap-title);
+  --spacing-dialog-gap-footer: var(--component-dialog-gap-footer);
+  --spacing-dialog-width: var(--component-dialog-width);
+  --text-dialog-title: var(--component-dialog-font-size-title);
+  --text-dialog-description: var(--component-dialog-font-size-description);
+  --text-dialog-title--line-height: var(--component-dialog-line-height-title);
+  --text-dialog-description--line-height: var(--component-dialog-line-height-description);
+  --text-dialog-title--font-weight: var(--component-dialog-font-weight-title);
+  --text-dialog-description--font-weight: var(--component-dialog-font-weight-description);
+  --shadow-dialog-elevation: var(--component-dialog-elevation);
+
+  /* component.toast */
+  --color-toast-background-neutral: var(--component-toast-background-neutral-default);
+  --color-toast-text-neutral: var(--component-toast-text-neutral-default);
+  --color-toast-text-neutral-subtle: var(--component-toast-text-neutral-subtle);
+  --color-toast-icon-neutral: var(--component-toast-icon-neutral);
+  --color-toast-icon-success: var(--component-toast-icon-success);
+  --color-toast-icon-warning: var(--component-toast-icon-warning);
+  --color-toast-icon-error: var(--component-toast-icon-error);
+  --color-toast-icon-info: var(--component-toast-icon-info);
+  --color-toast-border-neutral: var(--component-toast-border-neutral);
+  --border-width-toast-border-width: var(--component-toast-border-width);
+  --radius-toast-radius: var(--component-toast-radius);
+  --spacing-toast-padding: var(--component-toast-padding);
+  --spacing-toast-gap-content: var(--component-toast-gap-content);
+  --spacing-toast-gap-title: var(--component-toast-gap-title);
+  --spacing-toast-icon-size: var(--component-toast-icon-size);
+  --spacing-toast-max-width: var(--component-toast-max-width);
+  --text-toast-title: var(--component-toast-font-size-title);
+  --text-toast-message: var(--component-toast-font-size-message);
+  --text-toast-title--line-height: var(--component-toast-line-height-title);
+  --text-toast-message--line-height: var(--component-toast-line-height-message);
+  --text-toast-title--font-weight: var(--component-toast-font-weight-title);
+  --text-toast-message--font-weight: var(--component-toast-font-weight-message);
+  --icon-stroke-width-toast-icon-stroke: var(--component-toast-icon-stroke);
+  --shadow-toast-elevation: var(--component-toast-elevation);
+
   /* Ruedas de carga: giran con la duración y la curva de sus tokens. */
   --animate-button-spinner: spin var(--component-button-spinner-duration) var(--component-button-spinner-easing) infinite;
 }
@@ -342,6 +424,13 @@
   outline: var(--component-input-border-width-focus) solid var(--component-input-border-focus-default);
   outline-offset: var(--component-input-border-width-focus);
   box-shadow: 0 0 0 calc(var(--component-input-border-width-focus) * 3) var(--component-input-border-focus-inverted);
+}
+
+/* Anillo de foco doble: de color por dentro y blanco por fuera (component.textarea). */
+@utility focus-ring-textarea {
+  outline: var(--component-textarea-border-width-focus) solid var(--component-textarea-border-focus-default);
+  outline-offset: var(--component-textarea-border-width-focus);
+  box-shadow: 0 0 0 calc(var(--component-textarea-border-width-focus) * 3) var(--component-textarea-border-focus-inverted);
 }
 
 /* Tailwind no tiene clases de grosor de borde con nombre: se crean aquí. */

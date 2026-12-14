@@ -75,6 +75,7 @@
   --primitive-color-brand-800: oklch(0.455 0.1617 8.223);
   --primitive-color-brand-900: oklch(0.41 0.1368 8.223);
   --primitive-color-brand-950: oklch(0.271 0.0903 8.223);
+  --primitive-color-black-alpha-500: rgb(0 0 0 / 0.5);
 
   --primitive-spacing-0: 0rem;
   --primitive-spacing-100: 0.25rem;
@@ -165,6 +166,7 @@
   --primitive-easing-linear: cubic-bezier(0, 0, 1, 1);
 
   --primitive-container-100: 24rem;
+  --primitive-container-200: 32rem;
 
   /* Semánticos: para qué se usa cada valor. Apuntan a los primitivos. */
   --semantic-color-background-neutral-default: var(--primitive-color-white);
@@ -190,6 +192,7 @@
   --semantic-color-background-error-subtle: var(--primitive-color-red-50);
   --semantic-color-background-error-hover: var(--primitive-color-red-900);
   --semantic-color-background-error-pressed: var(--primitive-color-red-950);
+  --semantic-color-background-overlay: var(--primitive-color-black-alpha-500);
 
   --semantic-color-text-neutral-default: var(--primitive-color-gray-900);
   --semantic-color-text-neutral-subtle: var(--primitive-color-gray-600);
@@ -317,6 +320,7 @@
   --semantic-size-icon-container: var(--primitive-spacing-1000);
 
   --semantic-size-container-sm: var(--primitive-container-100);
+  --semantic-size-container-md: var(--primitive-container-200);
 
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
 
@@ -560,4 +564,119 @@
   --component-badge-font-weight: var(--semantic-font-weight-label);
 
   --component-badge-icon-stroke: var(--semantic-stroke-width-default);
+
+  --component-textarea-background-neutral-default: var(--semantic-color-background-neutral-default);
+  --component-textarea-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
+
+  --component-textarea-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-textarea-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
+  --component-textarea-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
+  --component-textarea-text-error: var(--semantic-color-text-error-default);
+
+  --component-textarea-icon-error: var(--semantic-color-icon-error-default);
+
+  --component-textarea-border-neutral-default: var(--semantic-color-border-neutral-strong);
+  --component-textarea-border-neutral-hover: var(--semantic-color-border-neutral-hover);
+  --component-textarea-border-error: var(--semantic-color-border-error);
+  --component-textarea-border-focus-default: var(--semantic-color-border-focus-default);
+  --component-textarea-border-focus-inverted: var(--semantic-color-border-focus-inverted);
+
+  --component-textarea-border-width-default: var(--semantic-border-width-default);
+  --component-textarea-border-width-focus: var(--semantic-border-width-focus);
+
+  --component-textarea-radius: var(--semantic-radius-md);
+
+  --component-textarea-padding-x: var(--semantic-space-md);
+
+  --component-textarea-padding-y: var(--semantic-space-sm);
+
+  --component-textarea-gap: var(--semantic-space-sm);
+
+  --component-textarea-gap-message: var(--semantic-space-xs);
+
+  --component-textarea-message-icon-size: var(--semantic-size-icon-sm);
+
+  --component-textarea-font-size-label: var(--semantic-font-size-label);
+  --component-textarea-font-size-value: var(--semantic-font-size-body);
+  --component-textarea-font-size-message: var(--semantic-font-size-caption);
+
+  --component-textarea-line-height-label: var(--semantic-line-height-label);
+  --component-textarea-line-height-value: var(--semantic-line-height-body);
+  --component-textarea-line-height-message: var(--semantic-line-height-caption);
+
+  --component-textarea-font-weight-label: var(--semantic-font-weight-label);
+  --component-textarea-font-weight-value: var(--semantic-font-weight-body);
+  --component-textarea-font-weight-message: var(--semantic-font-weight-caption);
+
+  --component-textarea-message-icon-stroke: var(--semantic-stroke-width-default);
+
+  --component-textarea-transition-duration: var(--semantic-motion-duration-fast);
+  --component-textarea-transition-easing: var(--semantic-motion-easing-standard);
+
+  --component-dialog-background-neutral-default: var(--semantic-color-background-neutral-default);
+  --component-dialog-background-overlay: var(--semantic-color-background-overlay);
+
+  --component-dialog-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-dialog-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
+
+  --component-dialog-radius: var(--semantic-radius-xl);
+
+  --component-dialog-padding: var(--semantic-space-xl);
+
+  --component-dialog-gap-content: var(--semantic-space-lg);
+  --component-dialog-gap-header: var(--semantic-space-md);
+  --component-dialog-gap-title: var(--semantic-space-xs);
+  --component-dialog-gap-footer: var(--semantic-space-sm);
+
+  --component-dialog-width: var(--semantic-size-container-md);
+
+  --component-dialog-font-size-title: var(--semantic-font-size-title);
+  --component-dialog-font-size-description: var(--semantic-font-size-body);
+
+  --component-dialog-line-height-title: var(--semantic-line-height-title);
+  --component-dialog-line-height-description: var(--semantic-line-height-body);
+
+  --component-dialog-font-weight-title: var(--semantic-font-weight-title);
+  --component-dialog-font-weight-description: var(--semantic-font-weight-body);
+
+  --component-dialog-elevation: var(--semantic-elevation-lg);
+
+  --component-toast-background-neutral-default: var(--semantic-color-background-neutral-default);
+
+  --component-toast-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-toast-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
+
+  --component-toast-icon-neutral: var(--semantic-color-icon-neutral-default);
+  --component-toast-icon-success: var(--semantic-color-icon-success-default);
+  --component-toast-icon-warning: var(--semantic-color-icon-warning-default);
+  --component-toast-icon-error: var(--semantic-color-icon-error-default);
+  --component-toast-icon-info: var(--semantic-color-icon-info-default);
+
+  --component-toast-border-neutral: var(--semantic-color-border-neutral-default);
+
+  --component-toast-border-width: var(--semantic-border-width-default);
+
+  --component-toast-radius: var(--semantic-radius-lg);
+
+  --component-toast-padding: var(--semantic-space-lg);
+
+  --component-toast-gap-content: var(--semantic-space-md);
+  --component-toast-gap-title: var(--semantic-space-2xs);
+
+  --component-toast-icon-size: var(--semantic-size-icon-md);
+
+  --component-toast-max-width: var(--semantic-size-container-sm);
+
+  --component-toast-font-size-title: var(--semantic-font-size-label);
+  --component-toast-font-size-message: var(--semantic-font-size-body);
+
+  --component-toast-line-height-title: var(--semantic-line-height-label);
+  --component-toast-line-height-message: var(--semantic-line-height-body);
+
+  --component-toast-font-weight-title: var(--semantic-font-weight-label);
+  --component-toast-font-weight-message: var(--semantic-font-weight-body);
+
+  --component-toast-icon-stroke: var(--semantic-stroke-width-default);
+
+  --component-toast-elevation: var(--semantic-elevation-lg);
 }

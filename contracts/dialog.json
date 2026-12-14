@@ -1,0 +1,237 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Dialog",
+  "file": "src/components/Dialog.tsx",
+  "import": "import { Dialog } from '../components'",
+  "purpose": "Ventana que se abre encima de la pantalla y bloquea lo de detrás hasta que se cierra. Sirve para pedir una confirmación (terminar un entrenamiento, borrar algo) o para un formulario corto que no merece una pantalla propia.",
+  "neverUseFor": [
+    {
+      "case": "Avisar del resultado de una acción (guardado, error al guardar) sin pedir nada.",
+      "useInstead": "Toast."
+    },
+    {
+      "case": "Contenido largo o un formulario de varios pasos.",
+      "useInstead": "Una pantalla propia."
+    },
+    {
+      "case": "Información que la persona tiene que poder consultar mientras usa la pantalla.",
+      "useInstead": "Card, dentro de la pantalla."
+    },
+    {
+      "case": "Abrir un diálogo encima de otro diálogo.",
+      "useInstead": "Nada: cambia el contenido del diálogo abierto o lleva la tarea a una pantalla."
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Si es true, el diálogo está abierto (lo abre con showModal()). Lo controla la pantalla.",
+      "inherited": true
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": true,
+      "description": "Se llama cada vez que el diálogo se cierra: con Esc, con el botón de cerrar o con un formulario method=\"dialog\". La pantalla tiene que poner open a false.",
+      "inherited": true
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Título del diálogo, pintado como h2. Es su nombre accesible (aria-labelledby).",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el título va en heading. En HTML, title es el texto que aparece al dejar el ratón encima.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el nombre del diálogo es su heading.",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el nombre del diálogo es su heading.",
+      "inherited": true
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Texto corto bajo el título. Se une al diálogo con aria-describedby, así que el lector lo lee al abrirlo.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del diálogo, entre la cabecera y el pie. Por ejemplo, un Textarea.",
+      "inherited": false
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Contenido del pie, alineado a la derecha. Por ejemplo, los botones Cancelar y Guardar.",
+      "inherited": false
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para el <dialog>. Solo para casos que no cambien su aspecto.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      {
+        "name": "open",
+        "prop": "open",
+        "description": "Abierto como modal: la capa oscura cubre la pantalla, lo de detrás no se puede usar ni lo lee el lector, y el foco entra en el diálogo. Cerrado, no se ve.",
+        "tokens": [
+          "component.dialog.background.overlay"
+        ]
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "dialog",
+      "optional": false,
+      "description": "El <dialog> nativo, con el fondo, el radio, el relleno y la sombra. Su ::backdrop es la capa oscura de detrás."
+    },
+    {
+      "part": "header",
+      "element": "header",
+      "optional": false,
+      "description": "Cabecera con el título, la descripción y el botón de cerrar."
+    },
+    {
+      "part": "heading",
+      "element": "h2",
+      "optional": false,
+      "description": "Título del diálogo (heading). Es su nombre accesible."
+    },
+    {
+      "part": "description",
+      "element": "p",
+      "optional": true,
+      "description": "Texto corto bajo el título (description)."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": false,
+      "description": "Botón de solo icono (IconX, variante ghost, tamaño sm) con aria-label «Cerrar». Siempre está, para que se pueda cerrar sin teclado."
+    },
+    {
+      "part": "body",
+      "element": "div",
+      "optional": true,
+      "description": "Contenido del diálogo (children)."
+    },
+    {
+      "part": "footer",
+      "element": "footer",
+      "optional": true,
+      "description": "Pie con las acciones (footer), alineadas a la derecha."
+    }
+  ],
+  "tokens": [
+    "component.dialog.background.neutral.default",
+    "component.dialog.background.overlay",
+    "component.dialog.text.neutral.default",
+    "component.dialog.text.neutral.subtle",
+    "component.dialog.radius",
+    "component.dialog.padding",
+    "component.dialog.gap.content",
+    "component.dialog.gap.header",
+    "component.dialog.gap.title",
+    "component.dialog.gap.footer",
+    "component.dialog.width",
+    "component.dialog.font-size.title",
+    "component.dialog.font-size.description",
+    "component.dialog.line-height.title",
+    "component.dialog.line-height.description",
+    "component.dialog.font-weight.title",
+    "component.dialog.font-weight.description",
+    "component.dialog.elevation"
+  ],
+  "a11y": {
+    "role": "dialog",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Recorre los elementos del diálogo. Nunca llega a lo que hay detrás: lo impide el navegador."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Recorre los elementos del diálogo hacia atrás."
+      },
+      {
+        "key": "Esc",
+        "action": "Cierra el diálogo y llama a onClose. El foco vuelve al elemento que lo abrió."
+      },
+      {
+        "key": "Enter o Espacio",
+        "action": "En el botón de cerrar, cierra el diálogo."
+      }
+    ],
+    "notes": [
+      "Usa el elemento <dialog> nativo, abierto con showModal(): el navegador lo marca como modal (aria-modal), deja inerte lo de detrás para el teclado, el ratón y el lector de pantalla, lo cierra con Esc y pinta la capa oscura (::backdrop).",
+      "Foco (regla 2): al abrirse, el foco entra en el primer elemento que se puede usar (el botón de cerrar), o en el que lleve autoFocus. Al cerrarse, el navegador lo devuelve al elemento que tenía el foco antes, normalmente el botón que lo abrió. Lo comprueba su historia Teclado.",
+      "Esc: el navegador solo cierra el diálogo con una pulsación real, así que la historia Teclado no la puede simular. Se ha comprobado aparte con el teclado de verdad: Esc lo cierra y el foco vuelve al botón que lo abrió.",
+      "Nombre accesible (regla 3): es su heading (aria-labelledby). TypeScript da error si falta, y rechaza aria-label, aria-labelledby y title.",
+      "Lector de pantalla (regla 4): al abrirse, lee el rol (diálogo), su título y su descripción (aria-describedby).",
+      "Un clic en la capa oscura no lo cierra: así nadie pierde lo que ha escrito por un clic sin querer. Se cierra con Esc, con el botón de cerrar o con los botones del pie.",
+      "Contraste (regla 1): título, descripción y contenido usan colores de texto semánticos que pasan en docs/contraste.md sobre el fondo blanco. La capa oscura no lleva texto.",
+      "Zona táctil (regla 5): el botón de cerrar mide 32 × 32 px (size.control.sm).",
+      "El panel Accessibility de Storybook no marca fallos en ninguna de sus 4 historias, con la regla target-size activada, ni con el diálogo abierto."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su contenido (children) y los botones del pie (footer).",
+      "Qué elemento recibe el foco al abrirse, con autoFocus en ese elemento."
+    ],
+    "mustEscalateToDS": [
+      "Otro ancho, otra posición (por ejemplo, un panel lateral) o quitar la capa oscura.",
+      "Cerrarlo con un clic fuera, quitar el botón de cerrar o impedir que Esc lo cierre.",
+      "Cualquier color, medida, radio, texto o sombra: se cambian en los tokens component.dialog.",
+      "Abrirlo sin modal (show() en lugar de showModal()).",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "guidelines": {},
+  "content": {}
+}

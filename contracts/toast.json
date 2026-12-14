@@ -1,0 +1,206 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Toast",
+  "file": "src/components/Toast.tsx",
+  "import": "import { Toast } from '../components'",
+  "purpose": "Aviso corto que cuenta el resultado de una acción o algo que acaba de pasar: un entrenamiento guardado, un error al guardar, que no hay conexión… No pide nada a la persona y no bloquea la pantalla.",
+  "neverUseFor": [
+    {
+      "case": "Pedir una decisión o una confirmación.",
+      "useInstead": "Dialog."
+    },
+    {
+      "case": "El error de un campo de un formulario.",
+      "useInstead": "El errorMessage de Input o de Textarea."
+    },
+    {
+      "case": "Mostrar un estado o una categoría (Completado, Pendiente…).",
+      "useInstead": "Badge."
+    },
+    {
+      "case": "Información larga o que la persona tiene que poder volver a consultar.",
+      "useInstead": "Card, dentro de la pantalla."
+    }
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Mensaje del aviso. Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Título corto, sobre el mensaje. Con título, el mensaje se pinta en gris (text.neutral.subtle).",
+      "inherited": false
+    },
+    {
+      "name": "title",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el título va en heading. En HTML, title es el texto que aparece al dejar el ratón encima.",
+      "inherited": true
+    },
+    {
+      "name": "color",
+      "type": "'neutral' | 'success' | 'warning' | 'error' | 'info'",
+      "default": "neutral",
+      "required": false,
+      "description": "Rol de color del aviso, según docs/prop-map.md. Cambia el color y el dibujo del icono: campana (neutral), check (success), triángulo (warning), alerta (error) e información (info).",
+      "inherited": false
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "Si se pasa, el aviso muestra un botón de cerrar (IconX, aria-label «Cerrar aviso») que la llama. La pantalla tiene que quitar el aviso.",
+      "inherited": false
+    },
+    {
+      "name": "role",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el rol lo pone el aviso según su color.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el aviso en la pantalla, por ejemplo abajo y centrado.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": [
+      {
+        "name": "urgent",
+        "prop": "color",
+        "description": "Con color 'error' o 'warning', el aviso usa role=\"alert\" y el lector lo lee en cuanto aparece, interrumpiendo. Con los demás colores usa role=\"status\" y lo lee cuando termina lo que estaba leyendo.",
+        "tokens": [
+          "component.toast.icon.error",
+          "component.toast.icon.warning"
+        ]
+      },
+      {
+        "name": "dismissible",
+        "prop": "onClose",
+        "description": "Con onClose, aparece el botón de cerrar al final del aviso."
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "div",
+      "optional": false,
+      "description": "Caja del aviso con el fondo, el borde, el radio, el relleno y la sombra. Lleva role=\"status\" o role=\"alert\". Recibe className."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": false,
+      "description": "Icono decorativo (aria-hidden) de su color, centrado con la primera línea."
+    },
+    {
+      "part": "heading",
+      "element": "p",
+      "optional": true,
+      "description": "Título corto (heading)."
+    },
+    {
+      "part": "message",
+      "element": "div",
+      "optional": false,
+      "description": "Mensaje del aviso (children)."
+    },
+    {
+      "part": "close",
+      "element": "Button",
+      "optional": true,
+      "description": "Botón de solo icono (IconX, variante ghost, tamaño sm) con aria-label «Cerrar aviso». Solo aparece con onClose."
+    }
+  ],
+  "tokens": [
+    "component.toast.background.neutral.default",
+    "component.toast.text.neutral.default",
+    "component.toast.text.neutral.subtle",
+    "component.toast.icon.neutral",
+    "component.toast.icon.success",
+    "component.toast.icon.warning",
+    "component.toast.icon.error",
+    "component.toast.icon.info",
+    "component.toast.border.neutral",
+    "component.toast.border-width",
+    "component.toast.radius",
+    "component.toast.padding",
+    "component.toast.gap.content",
+    "component.toast.gap.title",
+    "component.toast.icon-size",
+    "component.toast.max-width",
+    "component.toast.font-size.title",
+    "component.toast.font-size.message",
+    "component.toast.line-height.title",
+    "component.toast.line-height.message",
+    "component.toast.font-weight.title",
+    "component.toast.font-weight.message",
+    "component.toast.icon-stroke",
+    "component.toast.elevation"
+  ],
+  "a11y": {
+    "role": "status",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Llega al botón de cerrar, si lo hay. El aviso en sí no recibe el foco."
+      },
+      {
+        "key": "Enter o Espacio",
+        "action": "En el botón de cerrar, llama a onClose."
+      }
+    ],
+    "notes": [
+      "El rol depende del color: status (neutral, success, info) o alert (error, warning). Los dos hacen que el lector de pantalla lea el aviso sin mover el foco.",
+      "Tiempo suficiente (WCAG 2.2.1): el aviso no desaparece solo. Se queda hasta que la persona lo cierra o la pantalla lo quita, para que se pueda leer con calma.",
+      "Lector de pantalla (regla 4): un aviso que se añade a la página ya con role=\"alert\" se lee en todos los lectores. Con role=\"status\", algunos lectores no lo leen si el elemento aparece de golpe. Hasta que Faro tenga una zona de avisos fija (está en docs/pendientes.md), usa error o warning para lo que no se puede perder.",
+      "No depende solo del color (regla 1): cada color tiene su propio icono, y el texto tiene que decir qué ha pasado.",
+      "Su icono es decorativo y está oculto (aria-hidden): el título y el mensaje ya lo dicen todo.",
+      "Contraste (regla 1): título y mensaje usan text.neutral.default y text.neutral.subtle, y los iconos los icon.<rol>.default, que pasan en docs/contraste.md sobre el fondo blanco. El borde es decorativo: el aviso se separa del fondo con su sombra.",
+      "Teclado (regla 2): pasa su historia Teclado: Tab llega al botón de cerrar con el anillo doble y Enter cierra el aviso.",
+      "Zona táctil (regla 5): el botón de cerrar mide 32 × 32 px (size.control.sm).",
+      "El panel Accessibility de Storybook no marca fallos en ninguna de sus 6 historias, con la regla target-size activada."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Dónde aparece en la pantalla, con className: por ejemplo, fijo abajo y centrado.",
+      "Cuándo se quita: al cerrarlo, al cambiar de pantalla o al hacer otra acción.",
+      "Elegir entre los colores que ya ofrece con color."
+    ],
+    "mustEscalateToDS": [
+      "Que desaparezca solo pasado un tiempo.",
+      "Un botón de acción dentro (por ejemplo, Deshacer), otro color u otro icono.",
+      "Cualquier color, medida, radio, borde, texto o sombra: se cambian en los tokens component.toast.",
+      "Cambiar el rol (status o alert) que pone según el color.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "composedOf": [
+    "Button"
+  ],
+  "guidelines": {},
+  "content": {}
+}

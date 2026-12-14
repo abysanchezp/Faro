@@ -17,13 +17,15 @@ Los nombres son los que un agente escribiría por defecto. Cuando dos nombres di
 | `onClick` | `onPress`, `onTap`, `onSelect`, `handleClick`, `action` | Qué pasa al pulsar, con el ratón, Enter o Espacio. Es el evento de HTML. |
 | `onSubmit` | `onSend`, `onSave`, `onConfirm`, `handleSubmit` | Qué pasa al enviar un formulario. Es el evento de HTML del `<form>`. |
 | `onChange` | `onValueChange`, `onUpdate`, `onInput`, `handleChange` | Qué pasa cada vez que cambia el valor. Es el evento de HTML. `onInput` existe en HTML, pero no sustituye a `onChange`. |
+| `open` | `isOpen`, `visible`, `isVisible`, `show`, `shown`, `active` | `true` si lo que se abre encima (como Dialog) está abierto. Es el atributo de HTML de `<dialog>`, así que va sin `is`. Lo controla la pantalla, que lo vuelve a poner a `false` cuando recibe `onClose`. |
+| `onClose` | `onDismiss`, `onHide`, `onCancel`, `handleClose`, `onRequestClose` | Qué pasa cuando algo se cierra: un diálogo (con Esc, con su botón de cerrar o con un formulario) o un aviso (con su botón de cerrar). En Dialog es el evento `close` de HTML. `onCancel` existe en HTML con otro significado (solo la tecla Esc), así que no lo sustituye. |
 | `label` | `title`, `name`, `caption`, `text`, `placeholder` | Nombre visible de un campo o de un control, que es también su nombre accesible. `title` y `name` son atributos de HTML con otro significado (ver la sección 3), y el `placeholder` nunca es el nombre. |
-| `heading` | `title`, `header`, `cardTitle`, `headline` | Título de un componente que lleva un encabezado, como Card. Su nivel (`h2` a `h6`) se elige con `headingLevel`. No se usa `title` porque es un atributo de HTML con otro significado (ver la sección 3). |
+| `heading` | `title`, `header`, `cardTitle`, `headline` | Título de un componente que lleva un encabezado, como Card, Dialog o Toast. En Card, su nivel (`h2` a `h6`) se elige con `headingLevel`; en Dialog es siempre un `h2`; en Toast es un texto en negrita, no un encabezado. No se usa `title` porque es un atributo de HTML con otro significado (ver la sección 3). |
 | `children` | `text`, `content`, `value`, `label` (para el texto de un botón) | Lo que va dentro del componente: el texto de un botón o de una etiqueta, o el contenido de una tarjeta. |
 | `iconStart` | `iconPosition`, `leftIcon`, `startIcon`, `iconLeft`, `prefixIcon`, `icon` con `iconPosition="left"` | Icono **delante** del texto. Se dice «start» y no «left» porque en los idiomas que se escriben de derecha a izquierda va a la derecha. |
 | `iconEnd` | `iconPosition`, `rightIcon`, `endIcon`, `iconRight`, `suffixIcon`, `icon` con `iconPosition="right"` | Icono **detrás** del texto. Si un componente admite los dos, son dos props independientes, no un icono más una posición. |
 | `icon` | `iconStart` o `iconEnd` en estos casos, `iconName`, `glyph`, `avatar` | Icono que no va pegado a una línea de texto, así que no tiene lado. Hay dos casos: el de un control **sin texto**, como el botón de solo icono (`<Button iconOnly icon={IconTrash} aria-label="Borrar" />`), y el de **todo el componente**, como el icono de la cabecera de Card. En cualquier otro caso, `icon` está prohibido: se usa `iconStart` o `iconEnd`. |
-| `color` | `tone`, `intent`, `status`, `severity`, `colorScheme`, `kind` | Rol de color de un componente que puede tener varios, como Badge. Sus valores son los roles de los tokens: `neutral`, `brand`, `success`, `warning`, `error` e `info`. Prohibidos los nombres de la paleta (`gray`, `teal`, `green`, `amber`, `red`, `blue`) y `danger` o `primary` como valores. |
+| `color` | `tone`, `intent`, `status`, `severity`, `colorScheme`, `kind` | Rol de color de un componente que puede tener varios, como Badge. Sus valores son los roles de los tokens: `neutral`, `brand`, `success`, `warning`, `error` e `info`. Un componente puede aceptar solo algunos: Toast no tiene `brand`, porque un aviso cuenta qué ha pasado y la marca no dice nada. Prohibidos los nombres de la paleta (`gray`, `teal`, `green`, `amber`, `red`, `blue`) y `danger` o `primary` como valores. |
 
 ## 2. Valores de variant
 
@@ -51,13 +53,14 @@ Los atributos y eventos de HTML se llaman igual que en HTML, aunque no sigan el 
 | `value` y `defaultValue` | Valor de un campo |
 | `placeholder` | Ejemplo de lo que se escribe en un campo |
 | `disabled`, `required` y `readOnly` | Estados de HTML de un control |
-| `autoComplete`, `inputMode`, `maxLength`, `min`, `max` y `pattern` | Ayudas y límites de un campo |
+| `autoComplete`, `inputMode`, `maxLength`, `min`, `max`, `pattern` y `rows` | Ayudas y límites de un campo. `rows` es el número de líneas que se ven en un área de texto |
 | `href`, `target` y `rel` | Destino de un enlace |
 | `htmlFor` | Une una etiqueta con su campo |
 | `className` | Clases para colocar el componente en la pantalla |
 | `tabIndex` | Orden del foco. En Faro solo se usa `0` o `-1` |
 | `aria-*` y `data-*` | Accesibilidad y datos propios |
-| `onClick`, `onChange`, `onSubmit`, `onFocus`, `onBlur` y `onKeyDown` | Eventos de HTML |
+| `open` | Si un `<dialog>` está abierto |
+| `onClick`, `onChange`, `onSubmit`, `onClose`, `onFocus`, `onBlur` y `onKeyDown` | Eventos de HTML |
 
 Si un componente usa el nombre de un atributo de HTML con otro significado, tiene que quitarlo de los que acepta. Por ejemplo, Input usa `size` para su altura (`sm`, `md`, `lg`) y no acepta el `size` de HTML, que es el ancho del campo en letras.
 

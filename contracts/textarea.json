@@ -293,6 +293,41 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Un label que diga qué se espera que escriba la persona.",
+      "Ajusta rows a lo que se espera: 2 para una nota corta, 4 (por defecto) o más para un mensaje.",
+      "Si pones maxLength, dilo en el hint: «Hasta 200 letras.».",
+      "Muestra el error al salir del área de texto o al enviar, no mientras la persona escribe."
+    ],
+    "dont": [
+      "No lo uses para un dato corto de una línea: es Input.",
+      "No uses el placeholder como etiqueta ni para dar instrucciones.",
+      "No le quites la etiqueta visible para usarlo como campo de chat: falta un componente para eso."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "guidance": "Para escribir una nota sin salir de la pantalla: Textarea dentro de un Dialog, con Guardar en el pie."
+      },
+      {
+        "with": "Button",
+        "guidance": "Al final del formulario, un Button con type=\"submit\" lo envía. Enter escribe una línea nueva, no envía."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El label es corto y concreto, con mayúscula solo en la primera letra y sin dos puntos: «Notas», «Mensaje para tu entrenadora».",
+      "El placeholder es un ejemplo o una pregunta que ayuda a empezar: «Cómo te has sentido hoy».",
+      "El errorMessage dice qué falta y cómo arreglarlo: «Escribe al menos una frase para que podamos ayudarte.»."
+    ],
+    "examples": [
+      {
+        "correct": "Mensaje para tu entrenadora",
+        "incorrect": "Texto",
+        "why": "Dice qué escribir y para quién."
+      }
+    ]
+  }
 }

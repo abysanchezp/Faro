@@ -35,7 +35,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Contratos
 
-- **`guidelines` y `content` están vacíos** en los cuatro contratos.
 - **El nombre de los archivos no coincide con el esquema.** Los contratos se llaman en minúsculas (`contracts/button.json`), pero la descripción de `contracts/contract.schema.json` dice `contracts/<Nombre>.json`. Hay que ajustar esa frase.
 - **No hay un `npm run contracts`.** Debería validar cada contrato contra el esquema y comprobar que sus tokens existen en `tokens/tokens.json`, como ya hacen `npm run tokens -- --check` y `npm run contrast`.
 

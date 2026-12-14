@@ -179,6 +179,37 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Úsala para un estado o una categoría corta que no se pulsa.",
+      "Elige color por lo que significa: success (terminado bien), warning (pide atención), error (un problema), info (información); neutral y brand, para categorías sin significado.",
+      "Con iconStart, que el icono repita lo que dice el texto (IconCheck con «Completado»)."
+    ],
+    "dont": [
+      "No la hagas clicable: si algo se pulsa, es un Button.",
+      "No elijas el color para decorar ni para distinguir categorías: el color dice un significado.",
+      "No la uses como único aviso de un error: el error de un campo es su errorMessage, y el de una acción, un Toast.",
+      "No pongas frases: si no cabe en dos palabras, no es una etiqueta."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "guidance": "Dentro de una tarjeta, para el estado de lo que muestra."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Una o dos palabras, con mayúscula solo en la primera letra y sin punto.",
+      "Un adjetivo o un participio que diga el estado: «Completado», «Pendiente»."
+    ],
+    "maxLength": 20,
+    "examples": [
+      {
+        "correct": "Completado",
+        "incorrect": "Has completado este entrenamiento",
+        "why": "Una etiqueta es un estado, no una frase."
+      }
+    ]
+  }
 }

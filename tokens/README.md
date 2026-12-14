@@ -175,3 +175,19 @@ Un alias es la ruta completa del token al que apunta, desde el grupo de primer n
 5. **Escribe la `$description`** en español, con el contraste si es un color que lleva texto encima.
 6. **Comprueba el `$type`:** que el grupo donde lo pones lo tenga declarado y que coincida con el del token al que apunta.
 7. **Si un componente o pantalla necesita un token que no existe,** para y avisa ([ADR-001](../docs/adr/001-alcance.md), principio 2). No escribas el valor a mano.
+
+## 5. Reglas de uso
+
+Lo que el generador y `npm run contrast` no pueden comprobar del todo: **para qué** se usa cada token. Elige el token por su significado, no por su color.
+
+- **Texto secundario solo para lo secundario.** `color.text.neutral.subtle` es para ayudas, descripciones y placeholders. Nunca para el texto principal, un título o el valor de un campo, que usan `color.text.neutral.default`.
+- **`inverted` solo sobre un fondo fuerte.** `color.text.*.inverted` y `color.icon.*.inverted` van sobre `color.background.*.default` o `color.background.neutral.inverted`. Sobre un fondo claro no se leen.
+- **Un rol, un significado.** `success`, `warning`, `error` e `info` solo se usan cuando el contenido significa eso. Nunca para decorar ni para distinguir categorías sin significado, que usan `neutral`.
+- **Un solo rojo.** Todo lo que es un error o una acción que borra usa el rol `error`: el error de un campo, una etiqueta y un botón comparten los mismos tokens. No se elige otro rojo «porque queda mejor».
+- **El fondo fuerte de marca, para lo que destaca.** `color.background.brand.default` es el de la acción principal (Button `primary`). No se usa como fondo de bloques grandes ni de pantallas.
+- **El borde según para qué sirve.** `color.border.neutral.default` es decorativo (separadores y tarjetas) y no tiene mínimo de contraste. El borde de un control que hay que ver (un campo) usa `color.border.neutral.strong`.
+- **El foco, solo para el foco.** `color.border.focus.*` pinta el anillo de foco. Nunca es un borde decorativo ni el color de un estado.
+- **Lo desactivado, solo para lo desactivado.** Los tokens `disabled` no tienen mínimo de contraste, así que no sirven para un texto que hay que leer.
+- **La capa oscura, solo detrás de un diálogo.** `color.background.overlay` no lleva nada encima.
+- **Un estilo de texto por papel.** El título de un bloque, el cuerpo y la etiqueta usan su tamaño semántico (`title`, `body`, `label`…), no el que «quepa mejor». Ningún texto baja de 16 px (ADR-001, principio 4).
+- **El mismo hueco para lo mismo.** Para colocar en una pantalla se usa `space.*` de `semantic`. Si dos huecos separan lo mismo, usan el mismo token.

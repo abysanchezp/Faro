@@ -323,6 +323,56 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Un solo botón primary por grupo de acciones: la acción principal. Las que la acompañan, secondary o ghost.",
+      "En un grupo, la acción principal va al final (a la derecha), después de Cancelar.",
+      "variant=\"error\" solo para acciones que borran o no tienen vuelta atrás. Mejor dentro de un Dialog que pida confirmarlas.",
+      "Usa isLoading mientras se espera una respuesta, en lugar de desactivar el botón: así no pierde el foco.",
+      "El botón que envía un formulario lleva type=\"submit\".",
+      "Usa iconOnly solo con iconos que se entienden sin texto (IconX para cerrar, IconTrash para borrar)."
+    ],
+    "dont": [
+      "No pongas dos botones primary en el mismo grupo.",
+      "No uses error para cancelar, cerrar o volver: es secondary o ghost.",
+      "No uses un botón para ir a otra pantalla: eso es un enlace.",
+      "No pases el icono dibujado (icon={<IconPlus />}): se pasa el componente, icon={IconPlus}.",
+      "No le cambies el color ni la altura con className."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "guidance": "En el pie del diálogo: Cancelar en secondary y, al final, la acción en primary (o en error si borra)."
+      },
+      {
+        "with": "Card",
+        "guidance": "En el pie de la tarjeta (prop footer), nunca haciendo clicable la tarjeta entera."
+      },
+      {
+        "with": "Input",
+        "guidance": "Al final del formulario, con type=\"submit\"."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Un verbo que diga qué pasa al pulsarlo: «Guardar», «Empezar entrenamiento».",
+      "Mayúscula solo en la primera letra, sin punto final ni exclamaciones.",
+      "De una a tres palabras.",
+      "El aria-label de un botón de solo icono es el verbo de la acción: «Borrar», «Cerrar»."
+    ],
+    "maxLength": 25,
+    "examples": [
+      {
+        "correct": "Guardar entrenamiento",
+        "incorrect": "Haz clic aquí",
+        "why": "Dice qué pasa al pulsarlo, también fuera de contexto (por ejemplo, en la lista de botones de un lector de pantalla)."
+      },
+      {
+        "correct": "Borrar",
+        "incorrect": "Sí",
+        "why": "En un diálogo de confirmación, «Sí» obliga a releer la pregunta; «Borrar» repite la acción."
+      }
+    ]
+  }
 }

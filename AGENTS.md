@@ -10,34 +10,100 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 
 ## Tecnología
 
-- **React con TypeScript**, usando **Vite** como herramienta de desarrollo y compilación.
-- **Storybook** para documentar los componentes y mostrar ejemplos.
-- **Tailwind CSS** para los estilos.
-- **Tabler Icons** para los iconos.
+- **React con TypeScript** y **Vite**; **Storybook** para documentar los componentes y mostrar ejemplos.
+- **Tailwind CSS** para los estilos y **Tabler Icons** para los iconos.
 - **Vitest** y **Testing Library** para las pruebas de lógica.
 - **Ninguna librería de componentes.** Todos los componentes se crean desde cero, como fija el alcance del [ADR-001](docs/adr/001-alcance.md).
 - **Node.js 22.12 o superior.** Las versiones de todo lo demás están en `package.json`.
 
 ## Cómo trabajamos
 
-- **Idioma:** inglés en el código y español en lo que se lee, como dice el principio 5 del [ADR-001](docs/adr/001-alcance.md). También van en español la conversación, los mensajes de commit y las descripciones de PR.
+- **Idioma:** inglés en el código y español en lo que se lee (principio 5 del [ADR-001](docs/adr/001-alcance.md)). También van en español la conversación, los mensajes de commit y las descripciones de PR.
 - **Ramas y PR:** cada cambio se hace en una rama propia y se propone con una Pull Request. No subas cambios directamente a `main`.
 - **Explicaciones sin jerga:** explica qué has cambiado y por qué con palabras sencillas, para que lo entienda alguien que no programa.
-- **Tokens:** todo valor visual sale de `tokens/tokens.json` (principio 1 del ADR-001).
-  - Cómo se construye y se nombra un token: [tokens/README.md](tokens/README.md).
-  - Qué clase de Tailwind tiene cada token: [docs/tokens.md](docs/tokens.md).
-  - Después de cambiar `tokens/tokens.json`, ejecuta `npm run tokens`. Genera `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`, que no se editan a mano.
-  - El contraste de los colores se comprueba con `npm run contrast`. Las reglas están en `tokens/contrast-pairs.json` y el resultado, en [docs/contraste.md](docs/contraste.md).
-- **Componentes:** cada componente de `src/components/` tiene, junto a él y con su mismo nombre, sus historias (`Button.stories.tsx`) y sus pruebas (`Button.test.tsx`). Además tiene:
-  - su contrato en `contracts/`, que cumple [contracts/contract.schema.json](contracts/contract.schema.json);
-  - su fila en [docs/componentes.md](docs/componentes.md).
-- **Nombres de props y variantes:** están en [docs/prop-map.md](docs/prop-map.md), según el [ADR-002](docs/adr/002-api.md). Un nombre que no está en el mapa no se inventa.
-- **Accesibilidad:** las cinco reglas, con sus ejemplos y su checklist, están en [docs/accesibilidad.md](docs/accesibilidad.md) (principio 4 del ADR-001).
-- **Imports de componentes:** se importan siempre desde `@/components` (el archivo `src/components/index.ts`), nunca desde su archivo suelto ni con rutas relativas. Por ejemplo, `import { Button, type ButtonProps } from '@/components'`. Cada componente nuevo se añade a ese archivo, con su tipo de props. El alias `@` apunta a `src/` y está configurado en `vite.config.ts`, `tsconfig.app.json` y `.storybook/main.ts`.
-- **Pruebas:** las pruebas de lógica comprueban lo que hace cada prop y cada estado del contrato, y se ejecutan con `npm test`. Las pruebas de teclado y de accesibilidad no van ahí: están en las historias de Storybook. Si cambias un componente o su contrato, cambia también sus pruebas.
-- **Comandos:** están en los `scripts` de `package.json`. Antes de abrir una PR, comprueba que pasan `npm run lint`, `npm test`, `npm run build`, `npm run tokens -- --check` y `npm run contrast`.
-- **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) y súbelo en la misma PR.
-- **Pendientes:** lo que queda por resolver está en [docs/pendientes.md](docs/pendientes.md). Si arreglas un punto, quítalo de la lista en la misma PR; si encuentras algo nuevo que no vas a arreglar, apúntalo ahí.
+- **Imports:** los componentes se importan siempre desde `@/components`, nunca desde su archivo suelto ni con rutas relativas: `import { Button, type ButtonProps } from '@/components'`. El alias `@` apunta a `src/`.
+- **Pruebas:** las de lógica comprueban cada prop y cada estado del contrato. Las de teclado y accesibilidad van en las historias de Storybook.
+- **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) en la misma PR.
+- **Pendientes:** si encuentras algo que no vas a arreglar, apúntalo en [docs/pendientes.md](docs/pendientes.md); si arreglas un punto, quítalo en la misma PR.
+
+## Antes de escribir código
+
+1. **Lee el contrato** del componente en `contracts/`: qué hace, sus props, sus estados y cuándo no se usa.
+2. **Usa los nombres de [docs/prop-map.md](docs/prop-map.md)** para cada prop y cada variante.
+3. **Repasa el checklist** de [docs/accesibilidad.md](docs/accesibilidad.md).
+4. **Antes de crear un componente nuevo, busca uno parecido** en `src/components/`:
+   - si hace la misma función, se añade una variante o un prop al que existe;
+   - si hace otra función, aunque se parezca, se crea uno nuevo (un acordeón no es un desplegable).
+
+## Antes de terminar
+
+Todo lo nuevo (un componente, una pantalla o un prototipo) cumple esto antes de darlo por terminado:
+
+- Usa solo componentes del design system (desde `@/components`), solo tokens y solo nombres del prop map.
+- Cumple las cinco reglas de [docs/accesibilidad.md](docs/accesibilidad.md).
+- Pasan `npm run tokens -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run contrast`.
+
+## Reglas críticas
+
+1. **Ningún valor escrito a mano.** En `src/components/` y `src/screens/` no hay colores (`#fff`), medidas (`12px`), clases con corchetes (`max-w-[80%]`) ni colores de la paleta de Tailwind (`gray-500`): todo sale de `tokens/tokens.json`. La única excepción es `src/screens/antes.tsx`, que se guarda como ejemplo (ADR-001).
+2. **Solo nombres del prop map.** Cada prop y cada valor de variante está en [docs/prop-map.md](docs/prop-map.md) ([ADR-002](docs/adr/002-api.md)). Un nombre que no está en el mapa no se inventa.
+3. **Cada componente, con su contrato.** Tiene `contracts/<nombre>.json`, que cumple [contracts/contract.schema.json](contracts/contract.schema.json); sus historias y sus pruebas junto a él (`Button.stories.tsx`, `Button.test.tsx`); su export en `src/components/index.ts` y su fila en [docs/componentes.md](docs/componentes.md).
+4. **Accesible según [docs/accesibilidad.md](docs/accesibilidad.md).** El panel de accesibilidad de Storybook no da fallos en ninguna historia y la historia `Teclado` pasa.
+
+## Reglas de uso
+
+Las que un script no puede comprobar del todo están en `guidelines` y `content` del contrato de cada componente, y en la sección «Reglas de uso» de [tokens/README.md](tokens/README.md).
+
+## Permisos
+
+- **Claude decide** (lo hace solo): crear ramas; escribir y arreglar código, historias, pruebas y documentación con los contratos y los tokens que ya existen; ejecutar los comandos y abrir PR.
+- **Una persona decide** (Claude lo propone y espera a que se apruebe): un token nuevo, un cambio de contrato (también el de un componente nuevo) y fusionar a `main`.
+
+## Dónde está cada cosa
+
+- `src/components/`: los componentes, con sus historias, sus pruebas e `index.ts`, que los exporta.
+- `src/screens/`: las pantallas de ejemplo; `src/App.tsx` las carga en su menú.
+- `src/pages/Tailwind.tsx`: página de consulta de la escala de Tailwind.
+- `src/stories/`: las páginas de fundamentos de Storybook y sus ayudas.
+- `src/styles/`: el CSS que genera `npm run tokens`. No se edita a mano.
+- `tokens/tokens.json`: los tokens. `tokens/README.md` dice cómo se nombran y se usan.
+- `tokens/contrast-pairs.json`: las parejas de colores que comprueba `npm run contrast`.
+- `contracts/`: un contrato por componente y su esquema.
+- `docs/adr/`: las decisiones (ADR).
+- `docs/prop-map.md`: los nombres de props y variantes.
+- `docs/accesibilidad.md`: las cinco reglas de accesibilidad y su checklist.
+- `docs/componentes.md`: el estado de cada componente.
+- `docs/tokens.md` y `docs/contraste.md`: los generan `npm run tokens` y `npm run contrast`. No se editan a mano.
+- `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
+- `docs/pendientes.md`: lo que queda por resolver.
+- `scripts/`: los generadores de tokens y de contraste.
+- `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
+
+## Comandos
+
+- `npm run dev` y `npm run storybook`: abren la app y Storybook en el navegador.
+- `npm test`: ejecuta las pruebas de lógica.
+- `npm run lint`: busca errores en el código.
+- `npm run build`: comprueba los tipos y compila la app.
+- `npm run tokens`: genera el CSS y `docs/tokens.md` desde los tokens. Con `-- --check`, solo comprueba que están al día.
+- `npm run contrast`: comprueba el contraste de los colores.
+
+## Errores típicos
+
+1. **Crear un componente dentro de una pantalla** (la `Burbuja` de `antes.tsx`). Se crea en `src/components/`.
+2. **Copiar las clases de otro componente** (`rounded-2xl`, `border-gray-200`) en lugar de usarlo.
+3. **Forzar un componente para otra función:** Card como estado vacío o Input como campo de chat. Si falta un componente, se propone.
+4. **Tres grises o tres rojos para lo mismo.** Un significado, un token.
+5. **Texto de menos de 16 px** (`text-xs`, `text-sm`).
+6. **Nombres en español en el código** (`Burbuja`, `icono`, `pensando`).
+7. **Olvidar `type="submit"`** en el botón que envía un formulario: Button es `type="button"` por defecto.
+8. **Pasar el icono dibujado** (`icon={<IconPlus />}`). Se pasa el componente sin dibujar: `icon={IconPlus}`.
+
+## Mantenimiento
+
+- Cuando crees o cambies algo, actualiza en la misma PR su propio archivo: el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- En este archivo solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo, y una fila en «Decisiones» si hay un ADR nuevo.
+- Nunca copies aquí lo que ya está en otro archivo: enlázalo.
 
 ## Decisiones
 

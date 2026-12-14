@@ -323,6 +323,49 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Un label corto que diga qué dato se pide, siempre visible encima del campo.",
+      "Usa hint para el formato o para explicar por qué se pide el dato.",
+      "Elige el type del dato (email, number, tel…): cambia el teclado del móvil.",
+      "Pon autoComplete en los datos personales (nombre, correo) para que el navegador los rellene.",
+      "Muestra el error al salir del campo o al enviar, no mientras la persona escribe."
+    ],
+    "dont": [
+      "No uses el placeholder como etiqueta ni para dar instrucciones: desaparece al escribir.",
+      "No lo uses para textos de varias líneas: es Textarea.",
+      "No lo fuerces como campo de chat sin etiqueta visible: falta un componente para eso.",
+      "No marques el error solo con el borde rojo si nada más en la pantalla explica qué falla."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "Al final del formulario, un Button con type=\"submit\" lo envía."
+      },
+      {
+        "with": "Dialog",
+        "guidance": "Un formulario corto puede ir dentro de un Dialog, con los botones en su pie."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El label es un sustantivo corto, con mayúscula solo en la primera letra y sin dos puntos: «Correo», «Peso en kg».",
+      "El hint es una frase completa, con punto final.",
+      "El errorMessage dice qué falla y cómo arreglarlo, sin culpar: «Escribe un peso mayor que 0.».",
+      "El placeholder es un ejemplo del dato, no una instrucción: «nombre@correo.com»."
+    ],
+    "examples": [
+      {
+        "correct": "Escribe un peso mayor que 0.",
+        "incorrect": "Error: valor no válido",
+        "why": "Dice cómo arreglarlo, sin palabras técnicas."
+      },
+      {
+        "correct": "Correo",
+        "incorrect": "Introduce aquí tu dirección de correo electrónico:",
+        "why": "La etiqueta nombra el dato; las instrucciones, si hacen falta, van en hint."
+      }
+    ]
+  }
 }

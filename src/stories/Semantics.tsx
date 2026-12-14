@@ -107,6 +107,14 @@ export function BackgroundColors() {
     <Grid>
       {flatten<string>(color.background).map(([path, token]) => {
         const [role, modifier] = path.split('.')
+        // La capa de detrás de un diálogo no lleva texto encima: se enseña sin pareja de contraste.
+        if (role === 'overlay') {
+          return (
+            <Swatch key={path} path={`background.${path}`} token={token} background={`background.${path}`} foreground="text.neutral.inverted">
+              <span>Capa detrás de un diálogo, sin texto encima</span>
+            </Swatch>
+          )
+        }
         const text = textFor(role, modifier)
         const disabled = modifier === 'disabled'
         return (

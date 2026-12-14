@@ -35,6 +35,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Skills
 
+- **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
 - **Faltan `icons-to-figma` y `components-to-figma`.** La skill `tokens-to-figma` las cita para los iconos y los componentes, pero aún no existen.
 
 ## Contratos

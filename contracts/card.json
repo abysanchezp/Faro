@@ -11,7 +11,7 @@
     },
     {
       "case": "Mostrar un aviso o un error que la persona tiene que ver.",
-      "useInstead": "Un componente de aviso. Faro aún no lo tiene."
+      "useInstead": "Toast."
     },
     {
       "case": "Separar secciones de una pantalla que no son una unidad por sí mismas.",

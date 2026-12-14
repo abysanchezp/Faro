@@ -30,6 +30,7 @@ Colores que encajan en una regla pero no se comprueban:
 | `border.neutral.default` | Borde decorativo (separadores y tarjetas): no hace falta para entender la interfaz. |
 | `icon.neutral.disabled` | Lo desactivado no tiene mínimo de contraste en WCAG. |
 | `background.neutral.disabled` (fondo, sin grupo) | Solo lleva texto e iconos desactivados, que WCAG no obliga a contrastar. |
+| `background.overlay` (fondo, sin grupo) | Capa semitransparente detrás de un diálogo: no lleva texto ni iconos encima, porque el diálogo tiene su propio fondo. |
 
 ## Todas las parejas
 

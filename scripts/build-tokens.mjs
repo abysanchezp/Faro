@@ -162,11 +162,14 @@ function tailwindName(token) {
     }
     const spacing = {
       'padding-x': 'px',
+      'padding-y': 'py',
       padding: 'p',
       gap: 'gap',
       'gap-icon': 'gap',
       'gap-message': 'gap',
       height: 'h',
+      width: 'w',
+      'max-width': 'max-w',
       'icon-size': 'size',
       'message-icon-size': 'size',
       'icon-container-size': 'size',

@@ -26,9 +26,11 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 - **Nombres internos en español dentro del código.** Por ejemplo, `Variante`, `Tamano`, `tamanos`, `colores`, `resto` o `Icono`. El principio 5 del [ADR-001](adr/001-alcance.md) pide el código en inglés, así que hay que pasarlos.
 - **La rueda de carga de Button no se para** si la persona pidió menos animaciones en su sistema (movimiento reducido, fuera de las cinco reglas).
 - **Badge no parte su texto en dos líneas.** Con un texto largo, en una pantalla estrecha, podría salirse.
+- **Toast no tiene una zona de avisos fija.** Con `role="status"`, algunos lectores de pantalla no leen un aviso que aparece de golpe. Hace falta una zona (región en vivo) que exista desde que se abre la pantalla y en la que se vayan poniendo los avisos.
+- **Dialog no bloquea el desplazamiento de la página de detrás.** Con el diálogo abierto, la rueda del ratón o el dedo pueden mover lo de detrás, aunque no se pueda usar.
 - **Faltan componentes:**
   - los de la pantalla del asistente y de la pantalla «después»;
-  - los que citan los contratos como alternativa y aún no existen: enlace (Link), interruptor y casilla, área de texto, selector, aviso y contador.
+  - los que citan los contratos como alternativa y aún no existen: enlace (Link), interruptor y casilla, selector y contador.
 
 ## Contratos
 

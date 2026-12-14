@@ -11,7 +11,7 @@
     },
     {
       "case": "Un aviso largo o un mensaje de error.",
-      "useInstead": "Un componente de aviso (Faro aún no lo tiene) o el error de Input."
+      "useInstead": "Toast, si avisa de algo que acaba de pasar, o el errorMessage de Input o de Textarea."
     },
     {
       "case": "Un número de notificaciones sobre un icono.",

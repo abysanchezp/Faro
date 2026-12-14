@@ -120,4 +120,4 @@ Las decisiones del design system viven en `docs/adr/`, cada una en su propio arc
 |---|---|---|
 | [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |
 | [ADR-002](docs/adr/002-api.md) | Nombres de props y variantes | Aceptado |
-| [ADR-003](docs/adr/003-fuente-de-verdad.md) | Fuente de verdad | Propuesto |
+| [ADR-003](docs/adr/003-fuente-de-verdad.md) | Fuente de verdad | Aceptado |

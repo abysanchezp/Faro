@@ -2,10 +2,11 @@
 
 ## Estado
 
-**Propuesto**
+**Aceptado**
 
 - **Autora:** Abigail Sánchez · Diseñadora de producto
 - **Propuesto:** 14/12/2026
+- **Aceptado:** 14/12/2026
 
 ## Contexto
 
@@ -82,6 +83,6 @@ Cada PR que cambia `tokens/tokens.json` vuelve a pasar los tokens a Figma y sube
 
 ### Próximos pasos
 
-1. Revisar y aceptar este ADR.
+1. ~~Revisar y aceptar este ADR~~. Hecho: aceptado el 14/12/2026.
 2. Un script que compare `tokens/tokens.json` con `figma/variables.json` y avise de las diferencias, como `npm run tokens -- --check`.
 3. Pasar también los componentes a Figma (skill `components-to-figma`), para que sus propiedades reflejen los contratos.

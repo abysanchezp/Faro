@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Toast",
   "file": "src/components/Toast.tsx",
-  "import": "import { Toast } from '../components'",
+  "import": "import { Toast } from '@/components'",
   "purpose": "Aviso corto que cuenta el resultado de una acción o algo que acaba de pasar: un entrenamiento guardado, un error al guardar, que no hay conexión… No pide nada a la persona y no bloquea la pantalla.",
   "neverUseFor": [
     {

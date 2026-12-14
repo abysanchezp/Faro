@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Badge",
   "file": "src/components/Badge.tsx",
-  "import": "import { Badge } from '../components'",
+  "import": "import { Badge } from '@/components'",
   "purpose": "Etiqueta corta que marca el estado o la categoría de algo: Completado, Pendiente, Hierro… Solo informa: no se pulsa.",
   "neverUseFor": [
     {

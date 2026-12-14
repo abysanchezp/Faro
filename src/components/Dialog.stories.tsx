@@ -3,9 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type ReactNode } from 'react'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { expectFocusVisible, tabTo } from '../stories/keyboard'
-import { Button } from './Button'
-import { Dialog, type DialogProps } from './Dialog'
-import { Textarea } from './Textarea'
+import { Button, Dialog, type DialogProps, Textarea } from '@/components'
 
 const meta = {
   title: 'Componentes/Dialog',

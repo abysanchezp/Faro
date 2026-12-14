@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Dialog",
   "file": "src/components/Dialog.tsx",
-  "import": "import { Dialog } from '../components'",
+  "import": "import { Dialog } from '@/components'",
   "purpose": "Ventana que se abre encima de la pantalla y bloquea lo de detrás hasta que se cierra. Sirve para pedir una confirmación (terminar un entrenamiento, borrar algo) o para un formulario corto que no merece una pantalla propia.",
   "neverUseFor": [
     {

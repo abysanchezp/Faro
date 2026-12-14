@@ -2,8 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { expect, fn, userEvent, waitFor } from 'storybook/test'
 import { tabOut, tabTo } from '../stories/keyboard'
-import { Button } from './Button'
-import { Toast } from './Toast'
+import { Button, Toast } from '@/components'
 
 const meta = {
   title: 'Componentes/Toast',

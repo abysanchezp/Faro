@@ -16,7 +16,7 @@ import {
   IconTrash,
 } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
-import { Badge, Button, Card, Input } from '../components'
+import { Badge, Button, Card, Input } from '@/components'
 
 // Valores que trae Tailwind por defecto. No son los de Faro.
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent } from 'storybook/test'
 import { tabOut, tabTo } from '../stories/keyboard'
 import { controlIcono } from '../stories/iconos'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 const meta = {
   title: 'Componentes/Button',

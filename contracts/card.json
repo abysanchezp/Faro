@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Card",
   "file": "src/components/Card.tsx",
-  "import": "import { Card } from '../components'",
+  "import": "import { Card } from '@/components'",
   "purpose": "Agrupa en una caja la información de un mismo tema, como un entrenamiento o una comida, con un título, una descripción, un icono y acciones en el pie opcionales.",
   "neverUseFor": [
     {

@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Input",
   "file": "src/components/Input.tsx",
-  "import": "import { Input } from '../components'",
+  "import": "import { Input } from '@/components'",
   "purpose": "Campo de texto de una línea con su etiqueta visible, una ayuda opcional debajo y un mensaje de error. Sirve para que la persona escriba un dato: su nombre, su correo, su peso…",
   "neverUseFor": [
     {

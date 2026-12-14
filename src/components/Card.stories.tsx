@@ -2,9 +2,7 @@ import { IconApple, IconBarbell, IconDroplet, IconPlayerPlay } from '@tabler/ico
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { tabOut, tabTo } from '../stories/keyboard'
 import { controlIcono } from '../stories/iconos'
-import { Badge } from './Badge'
-import { Button } from './Button'
-import { Card } from './Card'
+import { Badge, Button, Card } from '@/components'
 
 const meta = {
   title: 'Componentes/Card',

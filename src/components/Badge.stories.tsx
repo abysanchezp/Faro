@@ -1,9 +1,8 @@
 import { IconAlertTriangle, IconCheck } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { tabOut, tabTo } from '../stories/keyboard'
-import { Button } from './Button'
+import { Badge, Button } from '@/components'
 import { controlIcono } from '../stories/iconos'
-import { Badge } from './Badge'
 
 const colores = ['neutral', 'brand', 'success', 'warning', 'error', 'info'] as const
 

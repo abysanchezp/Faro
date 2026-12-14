@@ -1,3 +1,7 @@
+// Punto de entrada de los componentes: es lo que se importa con '@/components'.
+// Aquí las rutas son relativas (./Button) porque este archivo es el destino del atajo.
+// Cada componente nuevo se añade aquí, con su tipo de props.
+
 export { Badge, type BadgeProps } from './Badge'
 export { Button, type ButtonProps } from './Button'
 export { Card, type CardProps } from './Card'

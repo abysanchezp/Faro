@@ -1,6 +1,6 @@
 import { IconAlertCircle, IconAlertTriangle, IconBell, IconCircleCheck, IconInfoCircle, IconX, type TablerIcon } from '@tabler/icons-react'
 import type { HTMLAttributes, ReactNode } from 'react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 // Los colores, medidas, radios, textos y la sombra salen de los tokens de componente de
 // tokens/tokens.json (component.toast). La tabla de clases está en docs/tokens.md.

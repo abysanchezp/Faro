@@ -35,7 +35,7 @@
       "pattern": "^src/components/[A-Z][A-Za-z0-9]*\\.tsx$"
     },
     "import": {
-      "description": "Línea con la que se importa el componente. Por ejemplo, import { Button } from '../components'.",
+      "description": "Línea con la que se importa el componente. Por ejemplo, import { Button } from '@/components'.",
       "type": "string",
       "pattern": "^import \\{ [A-Z][A-Za-z0-9]*(, [A-Za-z][A-Za-z0-9]*)* \\} from '[^']+'$"
     },

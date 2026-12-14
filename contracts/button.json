@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "name": "Button",
   "file": "src/components/Button.tsx",
-  "import": "import { Button } from '../components'",
+  "import": "import { Button } from '@/components'",
   "purpose": "Lanza una acción al pulsarlo: guardar, empezar un entrenamiento, borrar, enviar un formulario… Puede llevar texto, texto con icono o solo un icono.",
   "neverUseFor": [
     {

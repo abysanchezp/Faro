@@ -1,6 +1,6 @@
 import { IconX } from '@tabler/icons-react'
 import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } from 'react'
-import { Button } from './Button'
+import { Button } from '@/components'
 
 // Los colores, medidas, radios, textos y la sombra salen de los tokens de componente de
 // tokens/tokens.json (component.dialog). La tabla de clases está en docs/tokens.md.

@@ -2,9 +2,8 @@ import { IconMail, IconScale } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
 import { tabOut, tabTo } from '../stories/keyboard'
-import { Button } from './Button'
+import { Button, Input } from '@/components'
 import { controlIcono } from '../stories/iconos'
-import { Input } from './Input'
 
 const meta = {
   title: 'Componentes/Input',

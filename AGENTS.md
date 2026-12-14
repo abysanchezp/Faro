@@ -49,6 +49,7 @@ Todo lo nuevo (un componente, una pantalla o un prototipo) cumple esto antes de 
 2. **Solo nombres del prop map.** Cada prop y cada valor de variante está en [docs/prop-map.md](docs/prop-map.md) ([ADR-002](docs/adr/002-api.md)). Un nombre que no está en el mapa no se inventa.
 3. **Cada componente, con su contrato.** Tiene `contracts/<nombre>.json`, que cumple [contracts/contract.schema.json](contracts/contract.schema.json); sus historias y sus pruebas junto a él (`Button.stories.tsx`, `Button.test.tsx`); su export en `src/components/index.ts` y su fila en [docs/componentes.md](docs/componentes.md).
 4. **Accesible según [docs/accesibilidad.md](docs/accesibilidad.md).** El panel de accesibilidad de Storybook no da fallos en ninguna historia y la historia `Teclado` pasa.
+5. **Tokens y Figma, sin diferencias.** Los tokens y los contratos mandan; Figma y Storybook son reflejos ([ADR-003](docs/adr/003-fuente-de-verdad.md)). Si no coinciden, se actualiza Figma con la skill `tokens-to-figma`, nunca los tokens: cada PR que cambia `tokens/tokens.json` sube también el `figma/variables.json` nuevo. Y antes de escribir código, usa las skills de `.claude/skills/` que existan para la tarea.
 
 ## Reglas de uso
 
@@ -119,3 +120,4 @@ Las decisiones del design system viven en `docs/adr/`, cada una en su propio arc
 |---|---|---|
 | [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |
 | [ADR-002](docs/adr/002-api.md) | Nombres de props y variantes | Aceptado |
+| [ADR-003](docs/adr/003-fuente-de-verdad.md) | Fuente de verdad | Propuesto |

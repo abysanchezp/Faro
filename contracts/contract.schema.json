@@ -17,7 +17,9 @@
     "tokens",
     "a11y",
     "usage",
-    "governance"
+    "governance",
+    "guidelines",
+    "content"
   ],
   "properties": {
     "$schema": {
@@ -283,15 +285,18 @@
       "description": "Cómo se usa bien el componente y cómo se combina con otros.",
       "type": "object",
       "additionalProperties": false,
+      "required": ["do", "dont"],
       "properties": {
         "do": {
           "description": "Buenas prácticas al usarlo.",
           "type": "array",
+          "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
         },
         "dont": {
           "description": "Errores que hay que evitar al usarlo.",
           "type": "array",
+          "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
         },
         "combinations": {
@@ -321,10 +326,12 @@
       "description": "Cómo se escribe el texto del componente: tono, longitud, mayúsculas…",
       "type": "object",
       "additionalProperties": false,
+      "required": ["rules"],
       "properties": {
         "rules": {
           "description": "Reglas de escritura del texto.",
           "type": "array",
+          "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
         },
         "maxLength": {

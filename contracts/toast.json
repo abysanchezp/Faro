@@ -201,6 +201,48 @@
   "composedOf": [
     "Button"
   ],
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Úsalo para contar el resultado de una acción que acaba de hacer la persona.",
+      "Elige color por el resultado: success si ha ido bien, error si ha fallado, warning si hay algo que vigilar.",
+      "Pon onClose, salvo que la pantalla quite el aviso sola (por ejemplo, al cambiar de pantalla): no desaparece solo.",
+      "Colócalo con className siempre en el mismo sitio de la pantalla, sin tapar las acciones."
+    ],
+    "dont": [
+      "No lo uses para el error de un campo: es el errorMessage de Input o Textarea.",
+      "No pidas una decisión: es un Dialog.",
+      "No pongas ahí información que la persona necesite consultar después: no se queda en la pantalla.",
+      "No muestres varios avisos a la vez para la misma acción."
+    ],
+    "combinations": [
+      {
+        "with": "Dialog",
+        "guidance": "Tras confirmar en un Dialog, el Toast cuenta el resultado."
+      },
+      {
+        "with": "Button",
+        "guidance": "Tras pulsar Guardar, el Toast confirma que se ha guardado."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading dice qué ha pasado, en pocas palabras: «Entrenamiento guardado».",
+      "El mensaje dice dónde encontrarlo o qué hacer ahora: «Lo encontrarás en tu historial.».",
+      "En un error, el mensaje dice cómo intentarlo de nuevo: «Revisa tu conexión y vuelve a intentarlo.».",
+      "Sin exclamaciones ni palabras técnicas (códigos de error, «servidor»)."
+    ],
+    "examples": [
+      {
+        "correct": "No se ha podido guardar. Revisa tu conexión y vuelve a intentarlo.",
+        "incorrect": "Error 500",
+        "why": "Dice qué ha fallado y qué hacer, sin códigos."
+      },
+      {
+        "correct": "Entrenamiento guardado",
+        "incorrect": "¡Genial! ¡Todo listo!",
+        "why": "Dice qué ha pasado; la exclamación no aporta información."
+      }
+    ]
+  }
 }

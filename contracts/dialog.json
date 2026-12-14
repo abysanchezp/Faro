@@ -232,6 +232,52 @@
   "composedOf": [
     "Button"
   ],
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Úsalo para una decisión que no puede esperar o para un formulario corto.",
+      "En una confirmación, el heading es la pregunta y description dice qué pasará.",
+      "En el pie: Cancelar en secondary y, al final, la acción en primary, o en error si borra.",
+      "Un formulario dentro de un Dialog, de uno o dos campos como mucho.",
+      "Pon open a false en onClose, sea cual sea la forma en que se cierre."
+    ],
+    "dont": [
+      "No lo uses para avisar de algo que no pide decisión: es un Toast.",
+      "No abras un diálogo encima de otro.",
+      "No metas contenido largo ni formularios de varios pasos: es una pantalla.",
+      "No quites el botón de cerrar ni bloquees Esc."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "En el pie: secondary para cancelar y primary o error para la acción, que va al final."
+      },
+      {
+        "with": "Textarea",
+        "guidance": "Para escribir una nota sin salir de la pantalla."
+      },
+      {
+        "with": "Toast",
+        "guidance": "Después de confirmar, un Toast cuenta el resultado («Entrenamiento borrado»)."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading de una confirmación es una pregunta: «¿Borrar este entrenamiento?».",
+      "La description dice la consecuencia en una frase: «Se borrará para siempre y no lo podrás recuperar.».",
+      "El botón de la acción repite el verbo del heading («Borrar»), nunca «Sí» o «Aceptar». El de cancelar dice «Cancelar»."
+    ],
+    "examples": [
+      {
+        "correct": "¿Borrar este entrenamiento?",
+        "incorrect": "¿Estás segura?",
+        "why": "Dice qué se va a hacer, sin depender de lo que había en la pantalla."
+      },
+      {
+        "correct": "Borrar",
+        "incorrect": "Aceptar",
+        "why": "El botón dice qué pasa al pulsarlo."
+      }
+    ]
+  }
 }

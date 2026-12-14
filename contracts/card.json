@@ -215,6 +215,42 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
-  "guidelines": {},
-  "content": {}
+  "guidelines": {
+    "do": [
+      "Agrupa contenido de un mismo tema: un entrenamiento, una comida, un resumen de la semana.",
+      "Las acciones van en el pie (footer), con Button.",
+      "Usa secondary (por defecto) para las tarjetas normales, primary para destacar una sola en la pantalla y ghost para las secundarias.",
+      "Elige headingLevel por la estructura de la pantalla, no por el tamaño."
+    ],
+    "dont": [
+      "No la hagas clicable entera con onClick: no se podría usar con el teclado. Pon un Button en el pie.",
+      "No la uses como estado vacío ni para avisos: le faltan su propósito y su anuncio al lector.",
+      "No metas una tarjeta dentro de otra.",
+      "No le cambies el ancho máximo, el borde o el fondo con className para que parezca otra cosa."
+    ],
+    "combinations": [
+      {
+        "with": "Button",
+        "guidance": "En el pie, la acción principal de la tarjeta en primary o secondary."
+      },
+      {
+        "with": "Badge",
+        "guidance": "Dentro del contenido, para el estado de lo que muestra la tarjeta (Completado, Pendiente)."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El heading es corto y nombra el tema: «Fuerza · Piernas», «Desayuno».",
+      "La description es una frase corta con el dato clave: «30 minutos · 3 series».",
+      "Mayúscula solo en la primera letra."
+    ],
+    "examples": [
+      {
+        "correct": "Fuerza · Piernas",
+        "incorrect": "Tu entrenamiento de hoy, que hemos preparado para ti",
+        "why": "El título nombra el tema; el resto va en description."
+      }
+    ]
+  }
 }

@@ -15,6 +15,7 @@ Se prueban en este orden y gana la primera que encaja.
 | Regla | Cuándo | Propiedades de Figma |
 |---|---|---|
 | `boolean-variant` | true/false que cambia cómo se ve: el color, el tamaño o el ancho. | `{prop}`: `VARIANT` (`false`, `true`) |
+| `editable-html-text` | Atributo de HTML que es un texto que se ve y que diseño puede editar, como placeholder. | `{prop}.`: `BOOLEAN`; `{prop}`: `TEXT` |
 | `not-in-figma` | Evento (on…), atributo de HTML, id, ref, className o datos. | Ninguna: no pasa a Figma. |
 | `icon` | Icono, con los nombres de docs/prop-map.md (iconStart, iconEnd, icon). | `{prop}`: `INSTANCE_SWAP`; `{prop}.`: `BOOLEAN`, si es opcional |
 | `list` | Lista de elementos, como options. | `{prop}`: `VARIANT` (`2`, `3`, `4`, `5`, `6`, `7`) |
@@ -175,7 +176,8 @@ Contrato: [contracts/input.json](../contracts/input.json)
 | `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
 | `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
 | `type` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `placeholder` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `placeholder` | `placeholder.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `placeholder` | `placeholder` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
 | `value` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
 | `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
 | `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
@@ -212,7 +214,8 @@ Contrato: [contracts/textarea.json](../contracts/textarea.json)
 | `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 | `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
 | `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `placeholder` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `placeholder` | `placeholder.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `placeholder` | `placeholder` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
 | `value` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
 | `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
 | `maxLength` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |

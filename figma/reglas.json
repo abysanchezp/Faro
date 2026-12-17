@@ -14,6 +14,18 @@
       ]
     },
     {
+      "id": "editable-html-text",
+      "description": "Atributo de HTML que es un texto que se ve y que diseño puede editar, como placeholder.",
+      "why": "Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto.",
+      "match": [
+        { "type": ["string"], "names": ["placeholder"] }
+      ],
+      "figma": [
+        { "name": "{prop}.", "type": "BOOLEAN" },
+        { "name": "{prop}", "type": "TEXT" }
+      ]
+    },
+    {
       "id": "not-in-figma",
       "description": "Evento (on…), atributo de HTML, id, ref, className o datos.",
       "why": "Es código: en Figma no hay eventos, ni atributos de HTML, ni clases, ni datos.",
@@ -23,7 +35,7 @@
         { "names": ["id", "ref", "key", "className"], "why": "Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja." },
         {
           "names": [
-            "type", "name", "title", "value", "defaultValue", "placeholder", "required", "readOnly",
+            "type", "name", "title", "value", "defaultValue", "required", "readOnly",
             "autoComplete", "inputMode", "maxLength", "min", "max", "pattern", "rows",
             "href", "target", "rel", "htmlFor", "tabIndex", "open", "role"
           ],

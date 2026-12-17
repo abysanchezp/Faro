@@ -248,7 +248,7 @@ Contrato: [contracts/toast.json](../contracts/toast.json)
 | `heading` | `heading` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `title` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
 | `color` | `color` | `VARIANT` | `neutral`, `success`, `warning`, `error`, `info` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `onClose` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `onClose` | `onClose` | `BOOLEAN` | — | `exception` | En Figma hay que poder enseñar u ocultar el botón de cerrar. |
 | `role` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
 | `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 

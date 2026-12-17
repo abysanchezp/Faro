@@ -277,8 +277,41 @@
             "description": "Por qué se acepta la excepción y, si es temporal, qué falta para quitarla.",
             "type": "string",
             "minLength": 1
+          },
+          "prop": {
+            "description": "Solo en las excepciones de figma/reglas.json: la prop que no encaja en ninguna regla para pasar a Figma.",
+            "type": "string",
+            "minLength": 1
+          },
+          "figma": {
+            "description": "Solo en las excepciones de figma/reglas.json: las propiedades de Figma que le tocan a la prop, en inglés. Vacío si no pasa a Figma.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type"],
+              "properties": {
+                "name": {
+                  "description": "Nombre de la propiedad en Figma, en inglés.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "description": "Tipo de la propiedad en Figma.",
+                  "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"]
+                },
+                "values": {
+                  "description": "Valores de una VARIANT, en inglés.",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
           }
-        }
+        },
+        "if": { "properties": { "rule": { "const": "figma/reglas.json" } } },
+        "then": { "required": ["prop", "figma"] }
       }
     },
     "guidelines": {

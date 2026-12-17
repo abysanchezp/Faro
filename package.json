@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "tokens": "node scripts/build-tokens.mjs",
     "contrast": "node scripts/contrast.mjs",
+    "figma-map": "node scripts/figma-map.mjs",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --exact-port",
     "build-storybook": "storybook build"

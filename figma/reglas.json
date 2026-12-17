@@ -1,0 +1,126 @@
+{
+  "description": "Reglas para convertir cada prop del código en una propiedad de Figma, según su tipo. Las usa scripts/figma-map.mjs para generar docs/figma-map.md. Las reglas se prueban en orden y gana la primera que encaja. Una regla encaja si la prop cumple alguna de las condiciones de match, y una condición se cumple si se cumple todo lo que pide: names (el nombre está en la lista), namePattern (el nombre cumple la expresión), type (el tipo del contrato es uno de la lista), typePattern (el tipo cumple la expresión), required (la prop es obligatoria o no) y anatomyPart (el contrato tiene esa parte). Si una condición tiene why, ese es el porqué; si no, el why de la regla. Los nombres de las propiedades, sus tipos y sus valores van en inglés, igual que las props del código. {prop} se sustituye por el nombre de la prop y {values}, por los valores de su tipo. Lo que no encaja en ninguna regla va como excepción en el contrato del componente, con rule «figma/reglas.json», prop y figma, y lo aprueba una persona.",
+  "figmaTypes": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"],
+  "rules": [
+    {
+      "id": "boolean-variant",
+      "description": "true/false que cambia cómo se ve: el color, el tamaño o el ancho.",
+      "why": "Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true.",
+      "match": [
+        { "type": ["boolean"], "names": ["disabled", "isLoading", "fullWidth", "invalid", "iconOnly"] }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }
+      ]
+    },
+    {
+      "id": "not-in-figma",
+      "description": "Evento (on…), atributo de HTML, id, ref, className o datos.",
+      "why": "Es código: en Figma no hay eventos, ni atributos de HTML, ni clases, ni datos.",
+      "match": [
+        { "namePattern": "^on[A-Z]", "why": "Es un evento: en Figma no hay interacción." },
+        { "namePattern": "^(aria|data)-", "why": "Es un atributo de accesibilidad o de datos: no se dibuja." },
+        { "names": ["id", "ref", "key", "className"], "why": "Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja." },
+        {
+          "names": [
+            "type", "name", "title", "value", "defaultValue", "placeholder", "required", "readOnly",
+            "autoComplete", "inputMode", "maxLength", "min", "max", "pattern", "rows",
+            "href", "target", "rel", "htmlFor", "tabIndex", "open", "role"
+          ],
+          "why": "Es un atributo de HTML: lo usa el navegador, no se dibuja."
+        }
+      ],
+      "figma": []
+    },
+    {
+      "id": "icon",
+      "description": "Icono, con los nombres de docs/prop-map.md (iconStart, iconEnd, icon).",
+      "why": "Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta.",
+      "match": [
+        { "type": ["TablerIcon"], "names": ["iconStart", "iconEnd", "icon"] }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "INSTANCE_SWAP" },
+        { "name": "{prop}.", "type": "BOOLEAN", "onlyIfOptional": true }
+      ]
+    },
+    {
+      "id": "list",
+      "description": "Lista de elementos, como options.",
+      "why": "Es una lista: en Figma, una variante dice cuántos elementos se ven.",
+      "match": [
+        { "typePattern": "\\[\\]$" },
+        { "names": ["options", "items"] }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "VARIANT", "values": ["2", "3", "4", "5", "6", "7"] }
+      ]
+    },
+    {
+      "id": "fixed-values",
+      "description": "Valores fijos: una lista cerrada de textos o números.",
+      "why": "Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores.",
+      "match": [
+        { "typePattern": "^('[^']*'|\\d+)( \\| ('[^']*'|\\d+))*$" }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "VARIANT", "values": "{values}" }
+      ]
+    },
+    {
+      "id": "slot",
+      "description": "Hueco para otro contenido: el pie (footer) o el contenido principal (children, cuando llena la parte body).",
+      "why": "Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta.",
+      "match": [
+        { "names": ["footer"] },
+        { "names": ["children"], "anatomyPart": "body" }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "BOOLEAN" }
+      ]
+    },
+    {
+      "id": "text",
+      "description": "Texto obligatorio.",
+      "why": "Es un texto que siempre se ve: en Figma es una propiedad de texto.",
+      "match": [
+        { "type": ["string", "ReactNode"], "required": true }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "optional-text",
+      "description": "Texto opcional.",
+      "why": "Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia.",
+      "match": [
+        { "type": ["string", "ReactNode"], "required": false }
+      ],
+      "figma": [
+        { "name": "{prop}.", "type": "BOOLEAN" },
+        { "name": "{prop}", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "boolean-toggle",
+      "description": "true/false que solo enseña u oculta una parte.",
+      "why": "Solo enseña u oculta una parte: en Figma es una booleana con el mismo nombre.",
+      "match": [
+        { "type": ["boolean"] }
+      ],
+      "figma": [
+        { "name": "{prop}", "type": "BOOLEAN" }
+      ]
+    }
+  ],
+  "figmaOnly": [
+    {
+      "id": "state",
+      "description": "La única propiedad que existe solo en Figma: los estados que pone el navegador (states.intrinsic del contrato).",
+      "why": "No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic.",
+      "figma": { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"] },
+      "stateNames": { "hover": "hover", "focus": "focus", "focus-visible": "focus", "pressed": "pressed" }
+    }
+  ]
+}

@@ -82,6 +82,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, y `components-to-figma`, cada componente.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
 - `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
+- `figma/components.json`: los componentes que hay en Figma, con su ID, su clave y sus propiedades. Lo escribe la skill `components-to-figma`.
 - `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
 
 ## Comandos

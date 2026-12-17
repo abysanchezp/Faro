@@ -5,7 +5,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Componente | Storybook | Solo tokens | Teclado | Accesibilidad | Contrato | Figma |
 |---|---|---|---|---|---|---|
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | — |

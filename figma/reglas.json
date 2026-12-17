@@ -1,5 +1,5 @@
 {
-  "description": "Reglas para convertir cada prop del código en una propiedad de Figma, según su tipo. Las usa scripts/figma-map.mjs para generar docs/figma-map.md. Las reglas se prueban en orden y gana la primera que encaja. Una regla encaja si la prop cumple alguna de las condiciones de match, y una condición se cumple si se cumple todo lo que pide: names (el nombre está en la lista), namePattern (el nombre cumple la expresión), type (el tipo del contrato es uno de la lista), typePattern (el tipo cumple la expresión), required (la prop es obligatoria o no) y anatomyPart (el contrato tiene esa parte). Si una condición tiene why, ese es el porqué; si no, el why de la regla. Los nombres de las propiedades, sus tipos y sus valores van en inglés, igual que las props del código. {prop} se sustituye por el nombre de la prop y {values}, por los valores de su tipo. Lo que no encaja en ninguna regla va como excepción en el contrato del componente, con rule «figma/reglas.json», prop y figma, y lo aprueba una persona.",
+  "description": "Reglas para convertir cada prop del código en una propiedad de Figma, según su tipo. Las usa scripts/figma-map.mjs para generar docs/figma-map.md. Las reglas se prueban en orden y gana la primera que encaja. Una regla encaja si la prop cumple alguna de las condiciones de match, y una condición se cumple si se cumple todo lo que pide: names (el nombre está en la lista), namePattern (el nombre cumple la expresión), type (el tipo del contrato es uno de la lista), typePattern (el tipo cumple la expresión), required (la prop es obligatoria o no) anatomyPart (el contrato tiene esa parte) y unlessProp (el contrato no tiene esa prop). Si una condición tiene why, ese es el porqué; si no, el why de la regla. Los nombres de las propiedades, sus tipos y sus valores van en inglés, igual que las props del código. {prop} se sustituye por el nombre de la prop y {values}, por los valores de su tipo. Lo que no encaja en ninguna regla va como excepción en el contrato del componente, con rule «figma/reglas.json», prop y figma, y lo aprueba una persona.",
   "figmaTypes": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"],
   "rules": [
     {
@@ -89,6 +89,18 @@
       ],
       "figma": [
         { "name": "{prop}", "type": "BOOLEAN" }
+      ]
+    },
+    {
+      "id": "children-text",
+      "description": "Texto del componente (children), salvo en los componentes con iconOnly.",
+      "why": "Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia.",
+      "match": [
+        { "names": ["children"], "type": ["string", "ReactNode"], "unlessProp": "iconOnly" }
+      ],
+      "figma": [
+        { "name": "{prop}.", "type": "BOOLEAN" },
+        { "name": "{prop}", "type": "TEXT" }
       ]
     },
     {

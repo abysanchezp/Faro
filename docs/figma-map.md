@@ -21,6 +21,7 @@ Se prueban en este orden y gana la primera que encaja.
 | `list` | Lista de elementos, como options. | `{prop}`: `VARIANT` (`2`, `3`, `4`, `5`, `6`, `7`) |
 | `fixed-values` | Valores fijos: una lista cerrada de textos o números. | `{prop}`: `VARIANT` (los mismos valores) |
 | `slot` | Hueco para otro contenido: el pie (footer) o el contenido principal (children, cuando llena la parte body). | `{prop}`: `BOOLEAN` |
+| `children-text` | Texto del componente (children), salvo en los componentes con iconOnly. | `{prop}.`: `BOOLEAN`; `{prop}`: `TEXT` |
 | `text` | Texto obligatorio. | `{prop}`: `TEXT` |
 | `optional-text` | Texto opcional. | `{prop}.`: `BOOLEAN`; `{prop}`: `TEXT` |
 | `boolean-toggle` | true/false que solo enseña u oculta una parte. | `{prop}`: `BOOLEAN` |
@@ -35,7 +36,8 @@ Contrato: [contracts/badge.json](../contracts/badge.json)
 
 | Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
 |---|---|---|---|---|---|
-| `children` | `children` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `color` | `color` | `VARIANT` | `neutral`, `brand`, `success`, `warning`, `error`, `info` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
 | `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
 | `size` | `size` | `VARIANT` | `sm`, `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
@@ -243,7 +245,8 @@ Contrato: [contracts/toast.json](../contracts/toast.json)
 
 | Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
 |---|---|---|---|---|---|
-| `children` | `children` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `heading` | `heading.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `heading` | `heading` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `title` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |

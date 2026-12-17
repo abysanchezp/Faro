@@ -35,6 +35,7 @@ function matchesCondition(prop, contract, condition) {
   if (condition.typePattern && !new RegExp(condition.typePattern).test(prop.type)) return false
   if ('required' in condition && condition.required !== prop.required) return false
   if (condition.anatomyPart && !contract.anatomy.some((part) => part.part === condition.anatomyPart)) return false
+  if (condition.unlessProp && contract.props.some((other) => other.name === condition.unlessProp)) return false
   return true
 }
 

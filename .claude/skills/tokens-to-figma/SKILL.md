@@ -67,7 +67,7 @@ Figma deja elegir en qué campos aparece cada variable (sus ámbitos, `scopes`).
 | Todos los de `Primitives` | Ninguno (`[]`). Nadie los usa directamente: solo sirven de alias. |
 | `color/background/*` y `*/background/*` | Relleno de marcos y de formas (`FRAME_FILL`, `SHAPE_FILL`) |
 | `color/text/*` y `*/text/*` | Relleno de texto (`TEXT_FILL`) |
-| `color/icon/*` y `*/icon/*` | Solo trazo (`STROKE_COLOR`): los iconos de Tabler se dibujan con trazo. Figma no puede limitarlo a los vectores; es lo más cercano. |
+| `color/icon/*` y `*/icon/*` | Trazo y relleno de formas (`STROKE_COLOR`, `SHAPE_FILL`): los iconos de Tabler se dibujan con trazo, y cuando una persona los vectoriza a mano el color pasa al relleno. Figma no puede limitarlo a los vectores; es lo más cercano. |
 | `color/border/*` y `*/border/*` | Trazo (`STROKE_COLOR`) |
 | `radius/*` y `*/radius*` | Radio de las esquinas (`CORNER_RADIUS`) |
 | `space/*`, `*/gap*` y `*/padding*` | Huecos y márgenes interiores (`GAP`) |
@@ -160,7 +160,7 @@ Antes de terminar, comprueba:
 - [ ] Cada alias apunta a la misma variable que el alias del token en `tokens.json`.
 - [ ] Los nombres son las rutas del código, en carpetas, sin el nivel y sin duplicados.
 - [ ] Ninguna medida está en rem: todas están en píxeles (1rem = 16px).
-- [ ] Ninguna variable tiene «todos los ámbitos»; las de `Primitives` no tienen ninguno, y las de `icon` solo tienen trazo.
+- [ ] Ninguna variable tiene «todos los ámbitos»; las de `Primitives` no tienen ninguno, y las de `icon` solo tienen trazo y relleno de formas.
 - [ ] Cada variable tiene su nombre de código y coincide con `theme.css` o, si no tiene clase, con `tokens.css`.
 - [ ] Hay seis estilos de texto, y en cada uno la familia, el tamaño, el peso y el interlineado están enlazados a variables.
 - [ ] Hay un estilo de sombra por token `shadow`, enlazado a las variables `shadow/*`.

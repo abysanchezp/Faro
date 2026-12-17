@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14T17:37:09Z",
+  "syncedAt": "2026-12-17T16:02:22Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -1723,7 +1723,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/gray/700",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-neutral)"
       },
@@ -1734,7 +1735,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/gray/500",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-neutral-subtle)"
       },
@@ -1745,7 +1747,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-neutral-inverted)"
       },
@@ -1756,7 +1759,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/gray/400",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-neutral-disabled)"
       },
@@ -1767,7 +1771,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/brand/600",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-brand)"
       },
@@ -1778,7 +1783,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-brand-inverted)"
       },
@@ -1789,7 +1795,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/blue/600",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-info)"
       },
@@ -1800,7 +1807,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-info-inverted)"
       },
@@ -1811,7 +1819,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/green/700",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-success)"
       },
@@ -1822,7 +1831,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-success-inverted)"
       },
@@ -1833,7 +1843,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/orange/700",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-warning)"
       },
@@ -1844,7 +1855,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-warning-inverted)"
       },
@@ -1855,7 +1867,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/red/700",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-error)"
       },
@@ -1866,7 +1879,8 @@
         "type": "COLOR",
         "alias": "Primitives/color/white",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-icon-error-inverted)"
       },
@@ -2705,7 +2719,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/brand/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-button-icon-brand)"
       },
@@ -2716,7 +2731,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/brand/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-button-icon-brand-inverted)"
       },
@@ -2727,7 +2743,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-button-icon-error-inverted)"
       },
@@ -2738,7 +2755,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/neutral/disabled",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-button-icon-neutral-disabled)"
       },
@@ -3106,7 +3124,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/neutral/subtle",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-input-icon-neutral)"
       },
@@ -3117,7 +3136,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-input-icon-error)"
       },
@@ -3556,7 +3576,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/brand/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-card-icon-brand)"
       },
@@ -4041,7 +4062,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/neutral/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-neutral)"
       },
@@ -4052,7 +4074,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/neutral/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-neutral-inverted)"
       },
@@ -4063,7 +4086,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/brand/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-brand)"
       },
@@ -4074,7 +4098,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/brand/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-brand-inverted)"
       },
@@ -4085,7 +4110,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/success/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-success)"
       },
@@ -4096,7 +4122,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/success/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-success-inverted)"
       },
@@ -4107,7 +4134,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/warning/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-warning)"
       },
@@ -4118,7 +4146,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/warning/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-warning-inverted)"
       },
@@ -4129,7 +4158,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-error)"
       },
@@ -4140,7 +4170,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-error-inverted)"
       },
@@ -4151,7 +4182,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/info/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-info)"
       },
@@ -4162,7 +4194,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/info/inverted",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-badge-icon-info-inverted)"
       },
@@ -4417,7 +4450,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-textarea-icon-error)"
       },
@@ -4922,7 +4956,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/neutral/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-toast-icon-neutral)"
       },
@@ -4933,7 +4968,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/success/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-toast-icon-success)"
       },
@@ -4944,7 +4980,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/warning/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-toast-icon-warning)"
       },
@@ -4955,7 +4992,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/error/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-toast-icon-error)"
       },
@@ -4966,7 +5004,8 @@
         "type": "COLOR",
         "alias": "Semantic/color/icon/info/default",
         "scopes": [
-          "STROKE_COLOR"
+          "STROKE_COLOR",
+          "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-toast-icon-info)"
       },

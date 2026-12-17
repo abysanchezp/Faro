@@ -6,7 +6,7 @@ Qué propiedad de Figma le toca a cada prop del código y cómo se llaman las ca
 
 - **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final.
 - **Un nombre con un punto al final** (`hint.`, `iconStart.`) es la booleana que enseña u oculta la propiedad que se llama igual sin el punto. Figma no deja que dos propiedades se llamen igual.
-- **Las capas son las partes de `anatomy` del contrato**, con el mismo nombre.
+- **Las capas son las partes de `anatomy` del contrato**, en camelCase, como las props: `icon-start` es `iconStart`. La parte `root` es el propio componente.
 
 ## Reglas
 
@@ -48,7 +48,7 @@ Contrato: [contracts/badge.json](../contracts/badge.json)
 | Capa | Opcional | Qué es |
 |---|---|---|
 | `root` | No | La etiqueta. Lleva el fondo o el borde, el radio y el relleno. Su texto no se parte en dos líneas. |
-| `icon-start` | Sí | Icono decorativo (aria-hidden) delante del texto (iconStart). |
+| `iconStart` | Sí | Icono decorativo (aria-hidden) delante del texto (iconStart). |
 | `label` | No | Texto de la etiqueta. |
 
 ## Button
@@ -83,9 +83,9 @@ Contrato: [contracts/button.json](../contracts/button.json)
 | Capa | Opcional | Qué es |
 |---|---|---|
 | `root` | No | El botón. Lleva el fondo, el borde (en secondary), el radio, la altura y el anillo de foco. |
-| `icon-start` | Sí | Icono decorativo (aria-hidden) delante del texto (iconStart). |
+| `iconStart` | Sí | Icono decorativo (aria-hidden) delante del texto (iconStart). |
 | `label` | Sí | Texto del botón. Falta solo en los botones de solo icono. |
-| `icon-end` | Sí | Icono decorativo (aria-hidden) detrás del texto (iconEnd). |
+| `iconEnd` | Sí | Icono decorativo (aria-hidden) detrás del texto (iconEnd). |
 | `icon` | Sí | Icono decorativo (aria-hidden) del botón de solo icono (icon con iconOnly). |
 | `spinner` | Sí | Rueda que gira mientras isLoading es true. Sustituye al icono de delante, al de detrás si solo hay ese, o al del botón de solo icono; si no hay icono, aparece delante del texto. Decorativa (aria-hidden). |
 
@@ -116,7 +116,7 @@ Contrato: [contracts/card.json](../contracts/card.json)
 |---|---|---|
 | `root` | No | La tarjeta. Lleva el fondo, el borde o la sombra, el radio y el relleno. |
 | `header` | Sí | Cabecera con el icono, el título y la descripción. Aparece si hay alguno de los tres. |
-| `icon-container` | Sí | Cuadrado de fondo suave de marca que contiene el icono. |
+| `iconContainer` | Sí | Cuadrado de fondo suave de marca que contiene el icono. |
 | `icon` | Sí | Icono decorativo (aria-hidden). |
 | `heading` | Sí | Título (heading), con el nivel de headingLevel. |
 | `description` | Sí | Texto corto bajo el título, en gris. |
@@ -192,10 +192,10 @@ Contrato: [contracts/input.json](../contracts/input.json)
 | `root` | No | Contenedor que apila la etiqueta, la caja y el mensaje. Recibe className. |
 | `label` | No | Etiqueta visible, unida al campo con htmlFor. |
 | `field` | No | Caja con el borde, el fondo, el radio y el anillo de foco. Un clic en cualquier parte de ella pone el foco en el campo. |
-| `icon-start` | Sí | Icono decorativo (aria-hidden) delante del texto, dentro de la caja (iconStart). |
+| `iconStart` | Sí | Icono decorativo (aria-hidden) delante del texto, dentro de la caja (iconStart). |
 | `control` | No | El campo donde se escribe. Recibe el resto de props de HTML. |
 | `message` | Sí | Ayuda (hint) o error (errorMessage, solo con invalid) debajo de la caja. Aparece solo si hay alguno de los dos. |
-| `message-icon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
+| `messageIcon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
 
 ## Textarea
 
@@ -233,7 +233,7 @@ Contrato: [contracts/textarea.json](../contracts/textarea.json)
 | `label` | No | Etiqueta visible, unida al área de texto con htmlFor. |
 | `control` | No | El área donde se escribe, con el borde, el fondo, el radio y el anillo de foco. Recibe el resto de props de HTML. |
 | `message` | Sí | Ayuda (hint) o error (errorMessage, solo con invalid) debajo. Aparece solo si hay alguno de los dos. |
-| `message-icon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
+| `messageIcon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
 
 ## Toast
 

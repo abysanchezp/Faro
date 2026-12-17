@@ -2,15 +2,15 @@
 
 Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook lo lee y lo muestra en la página **Status**, pero no lo copia.
 
-| Componente | Storybook | Solo tokens | Teclado | Accesibilidad | Contrato |
-|---|---|---|---|---|---|
-| Badge | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Card | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Input | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Componente | Storybook | Solo tokens | Teclado | Accesibilidad | Contrato | Figma |
+|---|---|---|---|---|---|---|
+| Badge | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Button | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Card | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Input | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 
 ## Qué significa cada columna
 
@@ -23,3 +23,4 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
   - **zona táctil:** lo que se pulsa toma su altura de `size.control` (32, 40 o 48 px); el panel **Accessibility** comprueba la regla `target-size` y la historia **Teclado** mide cada elemento (24 × 24 px como mínimo).
 - **Solo tokens:** todos sus colores, espaciados, radios, bordes, textos y sombras salen de sus tokens de componente (`tokens/tokens.json`), sin ningún valor de la paleta ni de las escalas de Tailwind. La tabla de clases está en `docs/tokens.md`.
 - **Contrato:** el componente tiene su contrato en `contracts/<componente>.json` (por ejemplo, `contracts/button.json`): qué es, cuándo no se usa, sus props, estados, partes, tokens, accesibilidad y quién puede cambiar qué. Cumple el esquema `contracts/contract.schema.json`, y todos los tokens que cita existen en `tokens/tokens.json`.
+- **Figma:** el componente está en Figma, pintado con la skill `components-to-figma`, y su entrada está en `figma/components.json`. Un guion (—) quiere decir que todavía no está.

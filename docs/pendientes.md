@@ -36,7 +36,8 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Skills
 
 - **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
-- **Falta `components-to-figma`.** Las skills `tokens-to-figma` e `icons-to-figma` la citan para los componentes, pero aún no existe.
+- **Falta `ds-component-creator`.** La skill `components-to-figma` la cita para crear el contrato de un componente nuevo, pero aún no existe.
+- **Ningún componente está en Figma todavía.** Hay que pasarlos con `components-to-figma`, empezando por Button, porque Dialog y Toast lo llevan dentro.
 
 ## Contratos
 

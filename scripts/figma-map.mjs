@@ -111,6 +111,8 @@ function stateRow(contract) {
 // ---------------------------------------------------------------------------
 
 const code = (text) => `\`${text}\``
+/** icon-start → iconStart: las capas van en camelCase, como las props. */
+const camelCase = (text) => text.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase())
 const cell = (text) => String(text).replaceAll('|', '\\|').replaceAll('\n', ' ')
 
 function componentSection(contract) {
@@ -151,7 +153,7 @@ function componentSection(contract) {
 
   lines.push('', '### Capas', '', '| Capa | Opcional | Qué es |', '|---|---|---|')
   for (const part of contract.anatomy) {
-    lines.push(`| ${code(part.part)} | ${part.optional ? 'Sí' : 'No'} | ${cell(part.description)} |`)
+    lines.push(`| ${code(camelCase(part.part))} | ${part.optional ? 'Sí' : 'No'} | ${cell(part.description)} |`)
   }
   lines.push('')
   return lines.join('\n')
@@ -190,7 +192,7 @@ const content = [
   '',
   '- **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final.',
   '- **Un nombre con un punto al final** (`hint.`, `iconStart.`) es la booleana que enseña u oculta la propiedad que se llama igual sin el punto. Figma no deja que dos propiedades se llamen igual.',
-  '- **Las capas son las partes de `anatomy` del contrato**, con el mismo nombre.',
+  '- **Las capas son las partes de `anatomy` del contrato**, en camelCase, como las props: `icon-start` es `iconStart`. La parte `root` es el propio componente.',
   '',
   ruleSummary(),
   ...contracts.map(componentSection),

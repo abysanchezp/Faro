@@ -55,14 +55,17 @@ Cada icono es un componente nativo de Figma (`figma.createComponent()`) de 24 ×
 ### 4. Copia el dibujo de Tabler Icons tal cual
 
 - Monta el SVG del icono con los atributos outline y los elementos de su `__iconNode`, sin cambiar nada, y conviértelo con `figma.createNodeFromSvg()`.
-- **Junta todos sus paths en un único trazo vectorizado** (`figma.flatten()`), en **una sola capa que se llama siempre `SVG`**, dentro del componente. El vector mantiene el trazo (no se convierte en relleno), para que su grosor se pueda enlazar en el paso 5.
-- **El color del trazo usa el token semántico `color.icon.neutral`**: la variable `Semantic/color/icon/neutral/default`, enlazada al color del trazo.
+- **Junta todos sus paths en un único vector** (`figma.flatten()`) dentro del componente.
+- **Vectoriza el trazo** después del paso 5 (`outlineStroke()`, «Contornear trazo» en Figma): el dibujo pasa a ser una forma rellena, con el mismo aspecto que la línea. Quita la línea original y deja solo la forma, en **una sola capa que se llama siempre `SVG`** (no `SVG (Stroke)`).
+- **El color usa el token semántico `color.icon.neutral`**: la variable `Semantic/color/icon/neutral/default`, enlazada al relleno de la capa `SVG`.
 - **El vector conserva su tamaño y su posición naturales** dentro de los 24 px: no se estira ni se centra a mano. Sus restricciones son `SCALE` en los dos ejes, para que escale con el componente sin deformarse.
 - Borra el marco que deja `createNodeFromSvg()` cuando el vector ya esté dentro del componente.
 
-### 5. Enlaza el grosor del trazo
+### 5. Enlaza el grosor del trazo antes de vectorizarlo
 
-El grosor del trazo se enlaza a la variable `Semantic/border-width/strong` (2 px, el mismo `stroke-width` de Tabler Icons).
+Antes de vectorizar el trazo (paso 4), su grosor se enlaza a la variable `Semantic/border-width/strong` (2 px, el mismo `stroke-width` de Tabler Icons). Así, la forma sale con el grosor del token.
+
+Una vez vectorizado, el grosor queda fijo en la forma: si cambia `border-width/strong`, hay que volver a crear los iconos (borra el componente solo después de preguntar, porque sus instancias dependen de él).
 
 ### 6. Escribe la descripción
 
@@ -101,10 +104,10 @@ Antes de terminar, comprueba:
 
 - [ ] Los nombres no tienen prefijo: `Plus`, no `IconPlus` ni `tabler/Plus`.
 - [ ] Cada icono es un componente de Figma de 24 × 24 px.
-- [ ] Cada icono tiene una sola capa, `SVG`, con un único trazo vectorizado.
+- [ ] Cada icono tiene una sola capa, `SVG` (no `SVG (Stroke)`), con un único trazo vectorizado: una forma rellena, sin línea.
 - [ ] El dibujo es igual que el de Tabler Icons: los mismos paths, el mismo tamaño y la misma posición.
 - [ ] Ningún icono está deformado: el vector conserva su tamaño natural y escala con el componente.
-- [ ] El grosor del trazo está enlazado a `Semantic/border-width/strong` y el color a `Semantic/color/icon/neutral/default`.
+- [ ] El trazo se vectorizó con el grosor de `Semantic/border-width/strong`, y el relleno de la capa `SVG` está enlazado a `Semantic/color/icon/neutral/default`.
 - [ ] La descripción tiene el nombre completo y el trazo: «Icono outline de Tabler Icons · IconPlus · trazo 2px».
 - [ ] No hay ningún icono duplicado.
 - [ ] Solo están los iconos que usan los componentes, y ninguno es filled.

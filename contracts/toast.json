@@ -201,6 +201,15 @@
   "composedOf": [
     "Button"
   ],
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json",
+      "prop": "onClose",
+      "description": "Es un evento, pero decide si se ve el botón de cerrar.",
+      "reason": "En Figma hay que poder enseñar u ocultar el botón de cerrar.",
+      "figma": [{ "name": "onClose", "type": "BOOLEAN" }]
+    }
+  ],
   "guidelines": {
     "do": [
       "Úsalo para contar el resultado de una acción que acaba de hacer la persona.",

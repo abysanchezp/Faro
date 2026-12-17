@@ -41,7 +41,7 @@ Todo lo nuevo (un componente, una pantalla o un prototipo) cumple esto antes de 
 
 - Usa solo componentes del design system (desde `@/components`), solo tokens y solo nombres del prop map.
 - Cumple las cinco reglas de [docs/accesibilidad.md](docs/accesibilidad.md).
-- Pasan `npm run tokens -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run contrast`.
+- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run contrast`.
 
 ## Reglas críticas
 
@@ -75,11 +75,13 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/accesibilidad.md`: las cinco reglas de accesibilidad y su checklist.
 - `docs/componentes.md`: el estado de cada componente.
 - `docs/tokens.md` y `docs/contraste.md`: los generan `npm run tokens` y `npm run contrast`. No se editan a mano.
+- `docs/figma-map.md`: qué propiedad de Figma le toca a cada prop y las capas de cada componente. Lo genera `npm run figma-map`. No se edita a mano.
 - `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
 - `docs/pendientes.md`: lo que queda por resolver.
-- `scripts/`: los generadores de tokens y de contraste.
+- `scripts/`: los generadores de tokens, de contraste y del mapa de Figma.
 - `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma, e `icons-to-figma`, los iconos que usan los componentes.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
+- `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
 - `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
 
 ## Comandos
@@ -90,6 +92,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `npm run build`: comprueba los tipos y compila la app.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` desde los tokens. Con `-- --check`, solo comprueba que están al día.
 - `npm run contrast`: comprueba el contraste de los colores.
+- `npm run figma-map`: genera `docs/figma-map.md` desde los contratos y `figma/reglas.json`. Con `-- --check`, solo comprueba que está al día.
 
 ## Errores típicos
 

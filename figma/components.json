@@ -1,0 +1,29 @@
+{
+  "figmaFile": "nJWQb4d0yizazUrltqyCgl",
+  "components": [
+    {
+      "name": "Button",
+      "file": "src/components/Button.tsx",
+      "page": "Button",
+      "id": "7:1428",
+      "key": "4861a30bcb7547d506f05e2255bd929d859d9616",
+      "syncedAt": "2026-12-17T15:45:29Z",
+      "properties": [
+        { "name": "children", "type": "TEXT", "default": "Botón" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Plus" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false },
+        { "name": "iconEnd", "type": "INSTANCE_SWAP", "default": "ArrowRight" },
+        { "name": "iconEnd.", "type": "BOOLEAN", "default": false },
+        { "name": "icon", "type": "INSTANCE_SWAP", "default": "Plus" },
+        { "name": "icon.", "type": "BOOLEAN", "default": true },
+        { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost", "error"], "default": "primary" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "iconOnly", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "fullWidth", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "isLoading", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"], "default": "default" }
+      ]
+    }
+  ]
+}

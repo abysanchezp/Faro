@@ -79,7 +79,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
 - `docs/pendientes.md`: lo que queda por resolver.
 - `scripts/`: los generadores de tokens, de contraste y del mapa de Figma.
-- `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma, e `icons-to-figma`, los iconos que usan los componentes.
+- `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, y `components-to-figma`, cada componente.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
 - `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
 - `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.

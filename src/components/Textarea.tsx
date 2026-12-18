@@ -1,5 +1,5 @@
-import { IconAlertCircle } from '@tabler/icons-react'
 import { useId, type TextareaHTMLAttributes } from 'react'
+import { FieldMessage } from '@/components'
 
 // Los colores, medidas, radios y textos salen de los tokens de componente de
 // tokens/tokens.json (component.textarea). La tabla de clases está en docs/tokens.md.
@@ -80,23 +80,11 @@ export function Textarea({
       />
 
       {message && (
-        <p
-          // Un error se anuncia al lector de pantalla en cuanto aparece (role="alert").
-          // La key distinta hace que React cree un elemento nuevo al pasar de ayuda a error,
-          // para que el aviso se lea también en ese caso (regla 4 de docs/accesibilidad.md).
-          key={error ? 'error' : 'hint'}
-          role={error ? 'alert' : undefined}
-          id={messageId}
-          className={`flex items-center gap-textarea-gap-message text-textarea-message ${error ? 'text-textarea-text-error' : 'text-textarea-text-neutral-subtle'}`}
-        >
-          {error && (
-            <IconAlertCircle
-              aria-hidden="true"
-              className="size-textarea-message-icon-size shrink-0 stroke-width-textarea-message-icon-stroke text-textarea-icon-error"
-            />
-          )}
+        // La key distinta hace que React cree un mensaje nuevo al pasar de ayuda a error,
+        // para que el aviso se lea también en ese caso (regla 4 de docs/accesibilidad.md).
+        <FieldMessage key={error ? 'error' : 'hint'} id={messageId} color={error ? 'error' : 'neutral'}>
           {message}
-        </p>
+        </FieldMessage>
       )}
     </div>
   )

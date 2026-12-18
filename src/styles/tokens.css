@@ -405,10 +405,8 @@
   --component-input-text-neutral-default: var(--semantic-color-text-neutral-default);
   --component-input-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
   --component-input-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
-  --component-input-text-error: var(--semantic-color-text-error-default);
 
   --component-input-icon-neutral: var(--semantic-color-icon-neutral-subtle);
-  --component-input-icon-error: var(--semantic-color-icon-error-default);
 
   --component-input-border-neutral-default: var(--semantic-color-border-neutral-strong);
   --component-input-border-neutral-hover: var(--semantic-color-border-neutral-hover);
@@ -433,29 +431,20 @@
 
   --component-input-gap-icon: var(--semantic-space-sm);
 
-  --component-input-gap-message: var(--semantic-space-xs);
-
   --component-input-icon-size-sm: var(--semantic-size-icon-sm);
   --component-input-icon-size-md: var(--semantic-size-icon-md);
   --component-input-icon-size-lg: var(--semantic-size-icon-md);
 
-  --component-input-message-icon-size: var(--semantic-size-icon-sm);
-
   --component-input-font-size-label: var(--semantic-font-size-label);
   --component-input-font-size-value: var(--semantic-font-size-body);
-  --component-input-font-size-message: var(--semantic-font-size-caption);
 
   --component-input-line-height-label: var(--semantic-line-height-label);
   --component-input-line-height-value: var(--semantic-line-height-body);
-  --component-input-line-height-message: var(--semantic-line-height-caption);
 
   --component-input-font-weight-label: var(--semantic-font-weight-label);
   --component-input-font-weight-value: var(--semantic-font-weight-body);
-  --component-input-font-weight-message: var(--semantic-font-weight-caption);
 
   --component-input-icon-stroke: var(--semantic-stroke-width-thin);
-
-  --component-input-message-icon-stroke: var(--semantic-stroke-width-default);
 
   --component-input-transition-duration: var(--semantic-motion-duration-fast);
   --component-input-transition-easing: var(--semantic-motion-easing-standard);
@@ -571,9 +560,6 @@
   --component-textarea-text-neutral-default: var(--semantic-color-text-neutral-default);
   --component-textarea-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
   --component-textarea-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
-  --component-textarea-text-error: var(--semantic-color-text-error-default);
-
-  --component-textarea-icon-error: var(--semantic-color-icon-error-default);
 
   --component-textarea-border-neutral-default: var(--semantic-color-border-neutral-strong);
   --component-textarea-border-neutral-hover: var(--semantic-color-border-neutral-hover);
@@ -592,26 +578,34 @@
 
   --component-textarea-gap: var(--semantic-space-sm);
 
-  --component-textarea-gap-message: var(--semantic-space-xs);
-
-  --component-textarea-message-icon-size: var(--semantic-size-icon-sm);
-
   --component-textarea-font-size-label: var(--semantic-font-size-label);
   --component-textarea-font-size-value: var(--semantic-font-size-body);
-  --component-textarea-font-size-message: var(--semantic-font-size-caption);
 
   --component-textarea-line-height-label: var(--semantic-line-height-label);
   --component-textarea-line-height-value: var(--semantic-line-height-body);
-  --component-textarea-line-height-message: var(--semantic-line-height-caption);
 
   --component-textarea-font-weight-label: var(--semantic-font-weight-label);
   --component-textarea-font-weight-value: var(--semantic-font-weight-body);
-  --component-textarea-font-weight-message: var(--semantic-font-weight-caption);
-
-  --component-textarea-message-icon-stroke: var(--semantic-stroke-width-default);
 
   --component-textarea-transition-duration: var(--semantic-motion-duration-fast);
   --component-textarea-transition-easing: var(--semantic-motion-easing-standard);
+
+  --component-field-message-text-neutral: var(--semantic-color-text-neutral-subtle);
+  --component-field-message-text-error: var(--semantic-color-text-error-default);
+
+  --component-field-message-icon-error: var(--semantic-color-icon-error-default);
+
+  --component-field-message-gap: var(--semantic-space-xs);
+
+  --component-field-message-icon-size: var(--semantic-size-icon-sm);
+
+  --component-field-message-font-size: var(--semantic-font-size-caption);
+
+  --component-field-message-line-height: var(--semantic-line-height-caption);
+
+  --component-field-message-font-weight: var(--semantic-font-weight-caption);
+
+  --component-field-message-icon-stroke: var(--semantic-stroke-width-default);
 
   --component-dialog-background-neutral-default: var(--semantic-color-background-neutral-default);
   --component-dialog-background-overlay: var(--semantic-color-background-overlay);

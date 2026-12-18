@@ -157,6 +157,28 @@ Contrato: [contracts/dialog.json](../contracts/dialog.json)
 | `body` | Sí | Contenido del diálogo (children). |
 | `footer` | Sí | Pie con las acciones (footer), alineadas a la derecha. |
 
+## FieldMessage
+
+Contrato: [contracts/fieldmessage.json](../contracts/fieldmessage.json)
+
+### Propiedades
+
+| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
+|---|---|---|---|---|---|
+| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `color` | `color` | `VARIANT` | `neutral`, `error` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+
+### Capas
+
+| Capa | Opcional | Qué es |
+|---|---|---|
+| `root` | No | Párrafo que pone en fila el icono y el texto. Recibe id y className. |
+| `icon` | Sí | Icono de alerta decorativo (IconAlertCircle, aria-hidden) delante del texto. Solo aparece con color="error". |
+| `label` | No | El texto del mensaje. |
+
 ## Input
 
 Contrato: [contracts/input.json](../contracts/input.json)
@@ -166,11 +188,9 @@ Contrato: [contracts/input.json](../contracts/input.json)
 | Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
 |---|---|---|---|---|---|
 | `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `hint` | `hint.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `hint` | `hint` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `hint` | `message` | `BOOLEAN` | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
 | `invalid` | `invalid` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `errorMessage` | `errorMessage.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `errorMessage` | `errorMessage` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `errorMessage` | — (no pasa a Figma) | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
 | `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
 | `iconStart` | `iconStart.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
 | `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
@@ -196,8 +216,7 @@ Contrato: [contracts/input.json](../contracts/input.json)
 | `field` | No | Caja con el borde, el fondo, el radio y el anillo de foco. Un clic en cualquier parte de ella pone el foco en el campo. |
 | `iconStart` | Sí | Icono decorativo (aria-hidden) delante del texto, dentro de la caja (iconStart). |
 | `control` | No | El campo donde se escribe. Recibe el resto de props de HTML. |
-| `message` | Sí | Ayuda (hint) o error (errorMessage, solo con invalid) debajo de la caja. Aparece solo si hay alguno de los dos. |
-| `messageIcon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
+| `message` | Sí | Ayuda (hint, color neutral) o error (errorMessage, solo con invalid, color error) debajo de la caja. Aparece solo si hay alguno de los dos. |
 
 ## Textarea
 
@@ -208,11 +227,9 @@ Contrato: [contracts/textarea.json](../contracts/textarea.json)
 | Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
 |---|---|---|---|---|---|
 | `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `hint` | `hint.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `hint` | `hint` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `hint` | `message` | `BOOLEAN` | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
 | `invalid` | `invalid` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `errorMessage` | `errorMessage.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `errorMessage` | `errorMessage` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `errorMessage` | — (no pasa a Figma) | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
 | `rows` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
 | `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 | `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
@@ -234,8 +251,7 @@ Contrato: [contracts/textarea.json](../contracts/textarea.json)
 | `root` | No | Contenedor que apila la etiqueta, el área de texto y el mensaje. Recibe className. |
 | `label` | No | Etiqueta visible, unida al área de texto con htmlFor. |
 | `control` | No | El área donde se escribe, con el borde, el fondo, el radio y el anillo de foco. Recibe el resto de props de HTML. |
-| `message` | Sí | Ayuda (hint) o error (errorMessage, solo con invalid) debajo. Aparece solo si hay alguno de los dos. |
-| `messageIcon` | Sí | Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error. |
+| `message` | Sí | Ayuda (hint, color neutral) o error (errorMessage, solo con invalid, color error) debajo. Aparece solo si hay alguno de los dos. |
 
 ## Toast
 

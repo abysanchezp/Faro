@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T16:02:22Z",
+  "syncedAt": "2026-12-18T05:49:47Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -4725,6 +4725,106 @@
         "alias": "Semantic/motion/easing/standard",
         "scopes": [],
         "codeSyntax": "var(--ease-textarea-transition)"
+      },
+      {
+        "name": "field-message/text/neutral",
+        "token": "component.field-message.text.neutral",
+        "id": "VariableID:60:2",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-text-neutral)"
+      },
+      {
+        "name": "field-message/text/error",
+        "token": "component.field-message.text.error",
+        "id": "VariableID:60:3",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-text-error)"
+      },
+      {
+        "name": "field-message/icon/error",
+        "token": "component.field-message.icon.error",
+        "id": "VariableID:60:4",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-icon-error)"
+      },
+      {
+        "name": "field-message/gap",
+        "token": "component.field-message.gap",
+        "id": "VariableID:60:5",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-field-message-gap)"
+      },
+      {
+        "name": "field-message/icon-size",
+        "token": "component.field-message.icon-size",
+        "id": "VariableID:60:6",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-field-message-icon-size)"
+      },
+      {
+        "name": "field-message/font-size",
+        "token": "component.field-message.font-size",
+        "id": "VariableID:60:7",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-field-message)"
+      },
+      {
+        "name": "field-message/line-height",
+        "token": "component.field-message.line-height",
+        "id": "VariableID:60:8",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-field-message--line-height)"
+      },
+      {
+        "name": "field-message/font-weight",
+        "token": "component.field-message.font-weight",
+        "id": "VariableID:60:9",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-field-message--font-weight)"
+      },
+      {
+        "name": "field-message/icon-stroke",
+        "token": "component.field-message.icon-stroke",
+        "id": "VariableID:60:10",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-field-message-icon-stroke)"
       },
       {
         "name": "dialog/background/neutral/default",

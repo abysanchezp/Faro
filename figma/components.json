@@ -2,6 +2,23 @@
   "figmaFile": "nJWQb4d0yizazUrltqyCgl",
   "components": [
     {
+      "name": "Badge",
+      "file": "src/components/Badge.tsx",
+      "page": "Badge",
+      "id": "28:2",
+      "key": "204d3def8f4af172e9f2a9472c02df4955e8d95c",
+      "syncedAt": "2026-12-18T05:06:51Z",
+      "properties": [
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "Etiqueta" },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Check" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false },
+        { "name": "color", "type": "VARIANT", "values": ["neutral", "brand", "success", "warning", "error", "info"], "default": "neutral" },
+        { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost"], "default": "ghost" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md"], "default": "md" }
+      ]
+    },
+    {
       "name": "Button",
       "file": "src/components/Button.tsx",
       "page": "Button",

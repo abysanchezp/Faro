@@ -37,7 +37,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 - **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
 - **Falta `ds-component-creator`.** La skill `components-to-figma` la cita para crear el contrato de un componente nuevo, pero aún no existe.
-- **Solo Button está en Figma.** Faltan Badge, Card, Dialog, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`.
+- **Solo Button y Badge están en Figma.** Faltan Card, Dialog, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`.
 - **En Figma, la rueda de carga de Button siempre va delante.** En el código, si el botón solo tiene icono detrás, la rueda lo sustituye detrás; en Figma no hay una variante para ese caso.
 
 ## Contratos

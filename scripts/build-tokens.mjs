@@ -166,12 +166,10 @@ function tailwindName(token) {
       padding: 'p',
       gap: 'gap',
       'gap-icon': 'gap',
-      'gap-message': 'gap',
       height: 'h',
       width: 'w',
       'max-width': 'max-w',
       'icon-size': 'size',
-      'message-icon-size': 'size',
       'icon-container-size': 'size',
     }
     if (prop in spacing) return { themeVar: `--spacing-${name}`, className: `${spacing[prop]}-${name}` }
@@ -180,7 +178,7 @@ function tailwindName(token) {
       return { themeVar: `--border-width-${name}`, className: `${keys[0] === 'focus' ? 'outline-width' : 'border-width'}-${name}` }
     }
     if (prop === 'elevation') return { themeVar: `--shadow-${name}`, className: `shadow-${name}` }
-    if (prop === 'icon-stroke' || prop === 'message-icon-stroke') {
+    if (prop === 'icon-stroke') {
       return { themeVar: `--icon-stroke-width-${name}`, className: `stroke-width-${name}` }
     }
     if (prop === 'transition') {

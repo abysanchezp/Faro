@@ -14,11 +14,11 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
   Por el nombre no se sabe que son la versión fuerte o la suave.
 - **Unos tokens terminan en `default` y otros no.**
   - Con `default`: `button.text.brand.default` y `badge.icon.error.default`.
-  - Sin `default`: `input.text.error`, `input.icon.error`, `card.icon.brand`, `card.border.neutral` y `button.border.brand`.
+  - Sin `default`: `field-message.text.error`, `field-message.icon.error`, `card.icon.brand`, `card.border.neutral` y `button.border.brand`.
   - Pasa lo mismo con `button.background.brand.subtle.default` (grupo) frente a `card.background.brand.subtle` (token suelto), y con `card.radius.default` frente a `button.radius`.
 - **Los huecos se nombran de dos formas.**
   - Card usa un grupo: `card.gap.content`, `card.gap.header`…
-  - Input mezcla un token suelto con nombres compuestos: `input.gap`, `input.gap-icon` e `input.gap-message`. Además, `input.gap` (el hueco entre la etiqueta y la caja) no dice qué separa.
+  - Input mezcla un token suelto con un nombre compuesto: `input.gap` e `input.gap-icon`. Además, `input.gap` (el hueco entre la etiqueta y la caja) no dice qué separa.
 - **Valores repetidos:** `button.icon-size.lg` e `input.icon-size.lg` valen lo mismo que `md`, y `button.gap.lg` vale lo mismo que `gap.md`. Hay que confirmar si es a propósito.
 
 ## Componentes
@@ -37,7 +37,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 - **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
 - **Falta `ds-component-creator`.** La skill `components-to-figma` la cita para crear el contrato de un componente nuevo, pero aún no existe.
-- **Solo Button, Badge y Card están en Figma.** Faltan Dialog, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`.
+- **Solo Button, Badge y Card están en Figma.** Faltan Dialog, FieldMessage, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`. FieldMessage va antes que Input y Textarea, que lo usan dentro.
 - **En Figma, la rueda de carga de Button siempre va delante.** En el código, si el botón solo tiene icono detrás, la rueda lo sustituye detrás; en Figma no hay una variante para ese caso.
 - **En Figma, la cabecera vacía de Card no desaparece sola.** En el código, si la tarjeta no tiene título, descripción ni icono, la cabecera no se pinta. En Figma, al apagar `heading.`, `description.` e `icon.`, la capa `header` sigue ocupando su sitio: hay que ocultarla a mano.
 

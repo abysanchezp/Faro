@@ -143,7 +143,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.motion.easing.standard` | `ease-motion-standard` | `--semantic-motion-easing-standard` |
 | `semantic.motion.easing.linear` | `ease-motion-linear` | `--semantic-motion-easing-linear` |
 
-## Componentes (237)
+## Componentes (230)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -196,9 +196,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.input.text.neutral.default` | `text-input-text-neutral` | `--component-input-text-neutral-default` |
 | `component.input.text.neutral.subtle` | `text-input-text-neutral-subtle` | `--component-input-text-neutral-subtle` |
 | `component.input.text.neutral.disabled` | `text-input-text-neutral-disabled` | `--component-input-text-neutral-disabled` |
-| `component.input.text.error` | `text-input-text-error` | `--component-input-text-error` |
 | `component.input.icon.neutral` | `text-input-icon-neutral` | `--component-input-icon-neutral` |
-| `component.input.icon.error` | `text-input-icon-error` | `--component-input-icon-error` |
 | `component.input.border.neutral.default` | `border-input-border-neutral` | `--component-input-border-neutral-default` |
 | `component.input.border.neutral.hover` | `border-input-border-neutral-hover` | `--component-input-border-neutral-hover` |
 | `component.input.border.error` | `border-input-border-error` | `--component-input-border-error` |
@@ -215,22 +213,16 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.input.padding-x.lg` | `px-input-padding-x-lg` | `--component-input-padding-x-lg` |
 | `component.input.gap` | `gap-input-gap` | `--component-input-gap` |
 | `component.input.gap-icon` | `gap-input-gap-icon` | `--component-input-gap-icon` |
-| `component.input.gap-message` | `gap-input-gap-message` | `--component-input-gap-message` |
 | `component.input.icon-size.sm` | `size-input-icon-size-sm` | `--component-input-icon-size-sm` |
 | `component.input.icon-size.md` | `size-input-icon-size-md` | `--component-input-icon-size-md` |
 | `component.input.icon-size.lg` | `size-input-icon-size-lg` | `--component-input-icon-size-lg` |
-| `component.input.message-icon-size` | `size-input-message-icon-size` | `--component-input-message-icon-size` |
 | `component.input.font-size.label` | `text-input-label` | `--component-input-font-size-label` |
 | `component.input.font-size.value` | `text-input-value` | `--component-input-font-size-value` |
-| `component.input.font-size.message` | `text-input-message` | `--component-input-font-size-message` |
 | `component.input.line-height.label` | `text-input-label` | `--component-input-line-height-label` |
 | `component.input.line-height.value` | `text-input-value` | `--component-input-line-height-value` |
-| `component.input.line-height.message` | `text-input-message` | `--component-input-line-height-message` |
 | `component.input.font-weight.label` | `text-input-label` | `--component-input-font-weight-label` |
 | `component.input.font-weight.value` | `text-input-value` | `--component-input-font-weight-value` |
-| `component.input.font-weight.message` | `text-input-message` | `--component-input-font-weight-message` |
 | `component.input.icon-stroke` | `stroke-width-input-icon-stroke` | `--component-input-icon-stroke` |
-| `component.input.message-icon-stroke` | `stroke-width-input-message-icon-stroke` | `--component-input-message-icon-stroke` |
 | `component.input.transition.duration` | `duration-input-transition` | `--component-input-transition-duration` |
 | `component.input.transition.easing` | `ease-input-transition` | `--component-input-transition-easing` |
 | `component.card.background.neutral.default` | `bg-card-background-neutral` | `--component-card-background-neutral-default` |
@@ -315,8 +307,6 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.textarea.text.neutral.default` | `text-textarea-text-neutral` | `--component-textarea-text-neutral-default` |
 | `component.textarea.text.neutral.subtle` | `text-textarea-text-neutral-subtle` | `--component-textarea-text-neutral-subtle` |
 | `component.textarea.text.neutral.disabled` | `text-textarea-text-neutral-disabled` | `--component-textarea-text-neutral-disabled` |
-| `component.textarea.text.error` | `text-textarea-text-error` | `--component-textarea-text-error` |
-| `component.textarea.icon.error` | `text-textarea-icon-error` | `--component-textarea-icon-error` |
 | `component.textarea.border.neutral.default` | `border-textarea-border-neutral` | `--component-textarea-border-neutral-default` |
 | `component.textarea.border.neutral.hover` | `border-textarea-border-neutral-hover` | `--component-textarea-border-neutral-hover` |
 | `component.textarea.border.error` | `border-textarea-border-error` | `--component-textarea-border-error` |
@@ -328,20 +318,23 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.textarea.padding-x` | `px-textarea-padding-x` | `--component-textarea-padding-x` |
 | `component.textarea.padding-y` | `py-textarea-padding-y` | `--component-textarea-padding-y` |
 | `component.textarea.gap` | `gap-textarea-gap` | `--component-textarea-gap` |
-| `component.textarea.gap-message` | `gap-textarea-gap-message` | `--component-textarea-gap-message` |
-| `component.textarea.message-icon-size` | `size-textarea-message-icon-size` | `--component-textarea-message-icon-size` |
 | `component.textarea.font-size.label` | `text-textarea-label` | `--component-textarea-font-size-label` |
 | `component.textarea.font-size.value` | `text-textarea-value` | `--component-textarea-font-size-value` |
-| `component.textarea.font-size.message` | `text-textarea-message` | `--component-textarea-font-size-message` |
 | `component.textarea.line-height.label` | `text-textarea-label` | `--component-textarea-line-height-label` |
 | `component.textarea.line-height.value` | `text-textarea-value` | `--component-textarea-line-height-value` |
-| `component.textarea.line-height.message` | `text-textarea-message` | `--component-textarea-line-height-message` |
 | `component.textarea.font-weight.label` | `text-textarea-label` | `--component-textarea-font-weight-label` |
 | `component.textarea.font-weight.value` | `text-textarea-value` | `--component-textarea-font-weight-value` |
-| `component.textarea.font-weight.message` | `text-textarea-message` | `--component-textarea-font-weight-message` |
-| `component.textarea.message-icon-stroke` | `stroke-width-textarea-message-icon-stroke` | `--component-textarea-message-icon-stroke` |
 | `component.textarea.transition.duration` | `duration-textarea-transition` | `--component-textarea-transition-duration` |
 | `component.textarea.transition.easing` | `ease-textarea-transition` | `--component-textarea-transition-easing` |
+| `component.field-message.text.neutral` | `text-field-message-text-neutral` | `--component-field-message-text-neutral` |
+| `component.field-message.text.error` | `text-field-message-text-error` | `--component-field-message-text-error` |
+| `component.field-message.icon.error` | `text-field-message-icon-error` | `--component-field-message-icon-error` |
+| `component.field-message.gap` | `gap-field-message-gap` | `--component-field-message-gap` |
+| `component.field-message.icon-size` | `size-field-message-icon-size` | `--component-field-message-icon-size` |
+| `component.field-message.font-size` | `text-field-message` | `--component-field-message-font-size` |
+| `component.field-message.line-height` | `text-field-message` | `--component-field-message-line-height` |
+| `component.field-message.font-weight` | `text-field-message` | `--component-field-message-font-weight` |
+| `component.field-message.icon-stroke` | `stroke-width-field-message-icon-stroke` | `--component-field-message-icon-stroke` |
 | `component.dialog.background.neutral.default` | `bg-dialog-background-neutral` | `--component-dialog-background-neutral-default` |
 | `component.dialog.background.overlay` | `bg-dialog-background-overlay` | `--component-dialog-background-overlay` |
 | `component.dialog.text.neutral.default` | `text-dialog-text-neutral` | `--component-dialog-text-neutral-default` |

@@ -1,5 +1,6 @@
-import { IconAlertCircle, type TablerIcon } from '@tabler/icons-react'
+import type { TablerIcon } from '@tabler/icons-react'
 import { useId, useRef, type InputHTMLAttributes } from 'react'
+import { FieldMessage } from '@/components'
 
 // Los colores, medidas, radios y textos salen de los tokens de componente de
 // tokens/tokens.json (component.input). La tabla de clases está en docs/tokens.md.
@@ -111,18 +112,11 @@ export function Input({
       </div>
 
       {mensaje && (
-        <p
-          // Un error se anuncia al lector de pantalla en cuanto aparece (role="alert").
-          // La key distinta hace que React cree un elemento nuevo al pasar de ayuda a error,
-          // para que el aviso se lea también en ese caso (regla 4 de docs/accesibilidad.md).
-          key={error ? 'error' : 'ayuda'}
-          role={error ? 'alert' : undefined}
-          id={idMensaje}
-          className={`flex items-center gap-input-gap-message text-input-message ${error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'}`}
-        >
-          {error && <IconAlertCircle aria-hidden="true" className="size-input-message-icon-size shrink-0 stroke-width-input-message-icon-stroke text-input-icon-error" />}
+        // La key distinta hace que React cree un mensaje nuevo al pasar de ayuda a error,
+        // para que el aviso se lea también en ese caso (regla 4 de docs/accesibilidad.md).
+        <FieldMessage key={error ? 'error' : 'ayuda'} id={idMensaje} color={error ? 'error' : 'neutral'}>
           {mensaje}
-        </p>
+        </FieldMessage>
       )}
     </div>
   )

@@ -170,10 +170,7 @@
         "prop": "invalid",
         "description": "Borde rojo y aria-invalid. Si además hay errorMessage, aparece debajo en rojo con un icono de alerta, en lugar de la ayuda, y se anuncia al lector de pantalla en cuanto aparece.",
         "tokens": [
-          "component.textarea.border.error",
-          "component.textarea.text.error",
-          "component.textarea.icon.error",
-          "component.textarea.message-icon-size"
+          "component.textarea.border.error"
         ]
       }
     ]
@@ -199,15 +196,9 @@
     },
     {
       "part": "message",
-      "element": "p",
+      "element": "FieldMessage",
       "optional": true,
-      "description": "Ayuda (hint) o error (errorMessage, solo con invalid) debajo. Aparece solo si hay alguno de los dos."
-    },
-    {
-      "part": "message-icon",
-      "element": "IconAlertCircle",
-      "optional": true,
-      "description": "Icono de alerta decorativo (aria-hidden) delante del errorMessage. Solo aparece cuando se muestra el error."
+      "description": "Ayuda (hint, color neutral) o error (errorMessage, solo con invalid, color error) debajo. Aparece solo si hay alguno de los dos."
     }
   ],
   "tokens": [
@@ -216,8 +207,6 @@
     "component.textarea.text.neutral.default",
     "component.textarea.text.neutral.subtle",
     "component.textarea.text.neutral.disabled",
-    "component.textarea.text.error",
-    "component.textarea.icon.error",
     "component.textarea.border.neutral.default",
     "component.textarea.border.neutral.hover",
     "component.textarea.border.error",
@@ -229,18 +218,12 @@
     "component.textarea.padding-x",
     "component.textarea.padding-y",
     "component.textarea.gap",
-    "component.textarea.gap-message",
-    "component.textarea.message-icon-size",
     "component.textarea.font-size.label",
     "component.textarea.font-size.value",
-    "component.textarea.font-size.message",
     "component.textarea.line-height.label",
     "component.textarea.line-height.value",
-    "component.textarea.line-height.message",
     "component.textarea.font-weight.label",
     "component.textarea.font-weight.value",
-    "component.textarea.font-weight.message",
-    "component.textarea.message-icon-stroke",
     "component.textarea.transition.duration",
     "component.textarea.transition.easing"
   ],
@@ -293,6 +276,9 @@
       "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
     ]
   },
+  "composedOf": [
+    "FieldMessage"
+  ],
   "guidelines": {
     "do": [
       "Un label que diga qué se espera que escriba la persona.",
@@ -329,5 +315,26 @@
         "why": "Dice qué escribir y para quién."
       }
     ]
-  }
+  },
+  "exceptions": [
+    {
+      "rule": "figma/reglas.json",
+      "prop": "hint",
+      "description": "Es un texto, pero en Figma es un interruptor message que enseña u oculta la instancia de FieldMessage.",
+      "reason": "El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error.",
+      "figma": [
+        {
+          "name": "message",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    {
+      "rule": "figma/reglas.json",
+      "prop": "errorMessage",
+      "description": "No pasa a Figma.",
+      "reason": "El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad.",
+      "figma": []
+    }
+  ]
 }

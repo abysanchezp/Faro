@@ -202,9 +202,7 @@
   --color-input-text-neutral: var(--component-input-text-neutral-default);
   --color-input-text-neutral-subtle: var(--component-input-text-neutral-subtle);
   --color-input-text-neutral-disabled: var(--component-input-text-neutral-disabled);
-  --color-input-text-error: var(--component-input-text-error);
   --color-input-icon-neutral: var(--component-input-icon-neutral);
-  --color-input-icon-error: var(--component-input-icon-error);
   --color-input-border-neutral: var(--component-input-border-neutral-default);
   --color-input-border-neutral-hover: var(--component-input-border-neutral-hover);
   --color-input-border-error: var(--component-input-border-error);
@@ -221,22 +219,16 @@
   --spacing-input-padding-x-lg: var(--component-input-padding-x-lg);
   --spacing-input-gap: var(--component-input-gap);
   --spacing-input-gap-icon: var(--component-input-gap-icon);
-  --spacing-input-gap-message: var(--component-input-gap-message);
   --spacing-input-icon-size-sm: var(--component-input-icon-size-sm);
   --spacing-input-icon-size-md: var(--component-input-icon-size-md);
   --spacing-input-icon-size-lg: var(--component-input-icon-size-lg);
-  --spacing-input-message-icon-size: var(--component-input-message-icon-size);
   --text-input-label: var(--component-input-font-size-label);
   --text-input-value: var(--component-input-font-size-value);
-  --text-input-message: var(--component-input-font-size-message);
   --text-input-label--line-height: var(--component-input-line-height-label);
   --text-input-value--line-height: var(--component-input-line-height-value);
-  --text-input-message--line-height: var(--component-input-line-height-message);
   --text-input-label--font-weight: var(--component-input-font-weight-label);
   --text-input-value--font-weight: var(--component-input-font-weight-value);
-  --text-input-message--font-weight: var(--component-input-font-weight-message);
   --icon-stroke-width-input-icon-stroke: var(--component-input-icon-stroke);
-  --icon-stroke-width-input-message-icon-stroke: var(--component-input-message-icon-stroke);
   --transition-duration-input-transition: var(--component-input-transition-duration);
   --ease-input-transition: var(--component-input-transition-easing);
 
@@ -327,8 +319,6 @@
   --color-textarea-text-neutral: var(--component-textarea-text-neutral-default);
   --color-textarea-text-neutral-subtle: var(--component-textarea-text-neutral-subtle);
   --color-textarea-text-neutral-disabled: var(--component-textarea-text-neutral-disabled);
-  --color-textarea-text-error: var(--component-textarea-text-error);
-  --color-textarea-icon-error: var(--component-textarea-icon-error);
   --color-textarea-border-neutral: var(--component-textarea-border-neutral-default);
   --color-textarea-border-neutral-hover: var(--component-textarea-border-neutral-hover);
   --color-textarea-border-error: var(--component-textarea-border-error);
@@ -340,20 +330,25 @@
   --spacing-textarea-padding-x: var(--component-textarea-padding-x);
   --spacing-textarea-padding-y: var(--component-textarea-padding-y);
   --spacing-textarea-gap: var(--component-textarea-gap);
-  --spacing-textarea-gap-message: var(--component-textarea-gap-message);
-  --spacing-textarea-message-icon-size: var(--component-textarea-message-icon-size);
   --text-textarea-label: var(--component-textarea-font-size-label);
   --text-textarea-value: var(--component-textarea-font-size-value);
-  --text-textarea-message: var(--component-textarea-font-size-message);
   --text-textarea-label--line-height: var(--component-textarea-line-height-label);
   --text-textarea-value--line-height: var(--component-textarea-line-height-value);
-  --text-textarea-message--line-height: var(--component-textarea-line-height-message);
   --text-textarea-label--font-weight: var(--component-textarea-font-weight-label);
   --text-textarea-value--font-weight: var(--component-textarea-font-weight-value);
-  --text-textarea-message--font-weight: var(--component-textarea-font-weight-message);
-  --icon-stroke-width-textarea-message-icon-stroke: var(--component-textarea-message-icon-stroke);
   --transition-duration-textarea-transition: var(--component-textarea-transition-duration);
   --ease-textarea-transition: var(--component-textarea-transition-easing);
+
+  /* component.field-message */
+  --color-field-message-text-neutral: var(--component-field-message-text-neutral);
+  --color-field-message-text-error: var(--component-field-message-text-error);
+  --color-field-message-icon-error: var(--component-field-message-icon-error);
+  --spacing-field-message-gap: var(--component-field-message-gap);
+  --spacing-field-message-icon-size: var(--component-field-message-icon-size);
+  --text-field-message: var(--component-field-message-font-size);
+  --text-field-message--line-height: var(--component-field-message-line-height);
+  --text-field-message--font-weight: var(--component-field-message-font-weight);
+  --icon-stroke-width-field-message-icon-stroke: var(--component-field-message-icon-stroke);
 
   /* component.dialog */
   --color-dialog-background-neutral: var(--component-dialog-background-neutral-default);

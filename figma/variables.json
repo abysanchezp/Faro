@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T16:02:22Z",
+  "syncedAt": "2026-12-18T06:13:12Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -3107,17 +3107,6 @@
         "codeSyntax": "var(--color-input-text-neutral-disabled)"
       },
       {
-        "name": "input/text/error",
-        "token": "component.input.text.error",
-        "id": "VariableID:6:52",
-        "type": "COLOR",
-        "alias": "Semantic/color/text/error/default",
-        "scopes": [
-          "TEXT_FILL"
-        ],
-        "codeSyntax": "var(--color-input-text-error)"
-      },
-      {
         "name": "input/icon/neutral",
         "token": "component.input.icon.neutral",
         "id": "VariableID:6:53",
@@ -3128,18 +3117,6 @@
           "SHAPE_FILL"
         ],
         "codeSyntax": "var(--color-input-icon-neutral)"
-      },
-      {
-        "name": "input/icon/error",
-        "token": "component.input.icon.error",
-        "id": "VariableID:6:54",
-        "type": "COLOR",
-        "alias": "Semantic/color/icon/error/default",
-        "scopes": [
-          "STROKE_COLOR",
-          "SHAPE_FILL"
-        ],
-        "codeSyntax": "var(--color-input-icon-error)"
       },
       {
         "name": "input/border/neutral/default",
@@ -3318,17 +3295,6 @@
         "codeSyntax": "var(--spacing-input-gap-icon)"
       },
       {
-        "name": "input/gap-message",
-        "token": "component.input.gap-message",
-        "id": "VariableID:6:71",
-        "type": "FLOAT",
-        "alias": "Semantic/space/xs",
-        "scopes": [
-          "GAP"
-        ],
-        "codeSyntax": "var(--spacing-input-gap-message)"
-      },
-      {
         "name": "input/icon-size/sm",
         "token": "component.input.icon-size.sm",
         "id": "VariableID:6:72",
@@ -3362,17 +3328,6 @@
         "codeSyntax": "var(--spacing-input-icon-size-lg)"
       },
       {
-        "name": "input/message-icon-size",
-        "token": "component.input.message-icon-size",
-        "id": "VariableID:6:75",
-        "type": "FLOAT",
-        "alias": "Semantic/size/icon/sm",
-        "scopes": [
-          "WIDTH_HEIGHT"
-        ],
-        "codeSyntax": "var(--spacing-input-message-icon-size)"
-      },
-      {
         "name": "input/font-size/label",
         "token": "component.input.font-size.label",
         "id": "VariableID:6:76",
@@ -3393,17 +3348,6 @@
           "FONT_SIZE"
         ],
         "codeSyntax": "var(--text-input-value)"
-      },
-      {
-        "name": "input/font-size/message",
-        "token": "component.input.font-size.message",
-        "id": "VariableID:6:78",
-        "type": "FLOAT",
-        "alias": "Semantic/font-size/caption",
-        "scopes": [
-          "FONT_SIZE"
-        ],
-        "codeSyntax": "var(--text-input-message)"
       },
       {
         "name": "input/line-height/label",
@@ -3428,17 +3372,6 @@
         "codeSyntax": "var(--text-input-value--line-height)"
       },
       {
-        "name": "input/line-height/message",
-        "token": "component.input.line-height.message",
-        "id": "VariableID:6:81",
-        "type": "FLOAT",
-        "alias": "Semantic/line-height/caption",
-        "scopes": [
-          "LINE_HEIGHT"
-        ],
-        "codeSyntax": "var(--text-input-message--line-height)"
-      },
-      {
         "name": "input/font-weight/label",
         "token": "component.input.font-weight.label",
         "id": "VariableID:6:82",
@@ -3461,17 +3394,6 @@
         "codeSyntax": "var(--text-input-value--font-weight)"
       },
       {
-        "name": "input/font-weight/message",
-        "token": "component.input.font-weight.message",
-        "id": "VariableID:6:84",
-        "type": "FLOAT",
-        "alias": "Semantic/font-weight/caption",
-        "scopes": [
-          "FONT_WEIGHT"
-        ],
-        "codeSyntax": "var(--text-input-message--font-weight)"
-      },
-      {
         "name": "input/icon-stroke",
         "token": "component.input.icon-stroke",
         "id": "VariableID:6:85",
@@ -3481,17 +3403,6 @@
           "STROKE_FLOAT"
         ],
         "codeSyntax": "var(--icon-stroke-width-input-icon-stroke)"
-      },
-      {
-        "name": "input/message-icon-stroke",
-        "token": "component.input.message-icon-stroke",
-        "id": "VariableID:6:86",
-        "type": "FLOAT",
-        "alias": "Semantic/stroke-width/default",
-        "scopes": [
-          "STROKE_FLOAT"
-        ],
-        "codeSyntax": "var(--icon-stroke-width-input-message-icon-stroke)"
       },
       {
         "name": "input/transition/duration",
@@ -4433,29 +4344,6 @@
         "codeSyntax": "var(--color-textarea-text-neutral-disabled)"
       },
       {
-        "name": "textarea/text/error",
-        "token": "component.textarea.text.error",
-        "id": "VariableID:7:49",
-        "type": "COLOR",
-        "alias": "Semantic/color/text/error/default",
-        "scopes": [
-          "TEXT_FILL"
-        ],
-        "codeSyntax": "var(--color-textarea-text-error)"
-      },
-      {
-        "name": "textarea/icon/error",
-        "token": "component.textarea.icon.error",
-        "id": "VariableID:7:50",
-        "type": "COLOR",
-        "alias": "Semantic/color/icon/error/default",
-        "scopes": [
-          "STROKE_COLOR",
-          "SHAPE_FILL"
-        ],
-        "codeSyntax": "var(--color-textarea-icon-error)"
-      },
-      {
         "name": "textarea/border/neutral/default",
         "token": "component.textarea.border.neutral.default",
         "id": "VariableID:7:51",
@@ -4577,28 +4465,6 @@
         "codeSyntax": "var(--spacing-textarea-gap)"
       },
       {
-        "name": "textarea/gap-message",
-        "token": "component.textarea.gap-message",
-        "id": "VariableID:7:62",
-        "type": "FLOAT",
-        "alias": "Semantic/space/xs",
-        "scopes": [
-          "GAP"
-        ],
-        "codeSyntax": "var(--spacing-textarea-gap-message)"
-      },
-      {
-        "name": "textarea/message-icon-size",
-        "token": "component.textarea.message-icon-size",
-        "id": "VariableID:7:63",
-        "type": "FLOAT",
-        "alias": "Semantic/size/icon/sm",
-        "scopes": [
-          "WIDTH_HEIGHT"
-        ],
-        "codeSyntax": "var(--spacing-textarea-message-icon-size)"
-      },
-      {
         "name": "textarea/font-size/label",
         "token": "component.textarea.font-size.label",
         "id": "VariableID:7:64",
@@ -4619,17 +4485,6 @@
           "FONT_SIZE"
         ],
         "codeSyntax": "var(--text-textarea-value)"
-      },
-      {
-        "name": "textarea/font-size/message",
-        "token": "component.textarea.font-size.message",
-        "id": "VariableID:7:66",
-        "type": "FLOAT",
-        "alias": "Semantic/font-size/caption",
-        "scopes": [
-          "FONT_SIZE"
-        ],
-        "codeSyntax": "var(--text-textarea-message)"
       },
       {
         "name": "textarea/line-height/label",
@@ -4654,17 +4509,6 @@
         "codeSyntax": "var(--text-textarea-value--line-height)"
       },
       {
-        "name": "textarea/line-height/message",
-        "token": "component.textarea.line-height.message",
-        "id": "VariableID:7:69",
-        "type": "FLOAT",
-        "alias": "Semantic/line-height/caption",
-        "scopes": [
-          "LINE_HEIGHT"
-        ],
-        "codeSyntax": "var(--text-textarea-message--line-height)"
-      },
-      {
         "name": "textarea/font-weight/label",
         "token": "component.textarea.font-weight.label",
         "id": "VariableID:7:70",
@@ -4687,28 +4531,6 @@
         "codeSyntax": "var(--text-textarea-value--font-weight)"
       },
       {
-        "name": "textarea/font-weight/message",
-        "token": "component.textarea.font-weight.message",
-        "id": "VariableID:7:72",
-        "type": "FLOAT",
-        "alias": "Semantic/font-weight/caption",
-        "scopes": [
-          "FONT_WEIGHT"
-        ],
-        "codeSyntax": "var(--text-textarea-message--font-weight)"
-      },
-      {
-        "name": "textarea/message-icon-stroke",
-        "token": "component.textarea.message-icon-stroke",
-        "id": "VariableID:7:73",
-        "type": "FLOAT",
-        "alias": "Semantic/stroke-width/default",
-        "scopes": [
-          "STROKE_FLOAT"
-        ],
-        "codeSyntax": "var(--icon-stroke-width-textarea-message-icon-stroke)"
-      },
-      {
         "name": "textarea/transition/duration",
         "token": "component.textarea.transition.duration",
         "id": "VariableID:7:74",
@@ -4725,6 +4547,106 @@
         "alias": "Semantic/motion/easing/standard",
         "scopes": [],
         "codeSyntax": "var(--ease-textarea-transition)"
+      },
+      {
+        "name": "field-message/text/neutral",
+        "token": "component.field-message.text.neutral",
+        "id": "VariableID:60:2",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-text-neutral)"
+      },
+      {
+        "name": "field-message/text/error",
+        "token": "component.field-message.text.error",
+        "id": "VariableID:60:3",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/error/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-text-error)"
+      },
+      {
+        "name": "field-message/icon/error",
+        "token": "component.field-message.icon.error",
+        "id": "VariableID:60:4",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/error/default",
+        "scopes": [
+          "STROKE_COLOR",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-field-message-icon-error)"
+      },
+      {
+        "name": "field-message/gap",
+        "token": "component.field-message.gap",
+        "id": "VariableID:60:5",
+        "type": "FLOAT",
+        "alias": "Semantic/space/xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-field-message-gap)"
+      },
+      {
+        "name": "field-message/icon-size",
+        "token": "component.field-message.icon-size",
+        "id": "VariableID:60:6",
+        "type": "FLOAT",
+        "alias": "Semantic/size/icon/sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-field-message-icon-size)"
+      },
+      {
+        "name": "field-message/font-size",
+        "token": "component.field-message.font-size",
+        "id": "VariableID:60:7",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-field-message)"
+      },
+      {
+        "name": "field-message/line-height",
+        "token": "component.field-message.line-height",
+        "id": "VariableID:60:8",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-field-message--line-height)"
+      },
+      {
+        "name": "field-message/font-weight",
+        "token": "component.field-message.font-weight",
+        "id": "VariableID:60:9",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-field-message--font-weight)"
+      },
+      {
+        "name": "field-message/icon-stroke",
+        "token": "component.field-message.icon-stroke",
+        "id": "VariableID:60:10",
+        "type": "FLOAT",
+        "alias": "Semantic/stroke-width/default",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--icon-stroke-width-field-message-icon-stroke)"
       },
       {
         "name": "dialog/background/neutral/default",

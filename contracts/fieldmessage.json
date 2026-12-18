@@ -1,0 +1,162 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "FieldMessage",
+  "file": "src/components/FieldMessage.tsx",
+  "import": "import { FieldMessage } from '@/components'",
+  "purpose": "Mensaje corto debajo de un campo de formulario: la ayuda que explica qué escribir (neutral) o el error que dice qué falla y cómo arreglarlo (error). Lo usan Input y Textarea con sus props hint y errorMessage.",
+  "neverUseFor": [
+    {
+      "case": "Avisar de algo que acaba de pasar, como «Guardado» o un fallo al enviar.",
+      "useInstead": "Toast."
+    },
+    {
+      "case": "Marcar el estado o la categoría de algo.",
+      "useInstead": "Badge."
+    },
+    {
+      "case": "Un texto que no acompaña a un campo, como un párrafo o una nota de la pantalla.",
+      "useInstead": "Texto normal."
+    },
+    {
+      "case": "La ayuda o el error de un Input o de un Textarea.",
+      "useInstead": "Sus props hint y errorMessage, que ya pintan un FieldMessage y lo unen al campo."
+    }
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Texto del mensaje. Obligatorio.",
+      "inherited": false
+    },
+    {
+      "name": "color",
+      "type": "'neutral' | 'error'",
+      "default": "neutral",
+      "required": false,
+      "description": "Rol de color, con el mismo nombre que sus tokens: neutral (la ayuda, en gris) y error (el error, en rojo, con un icono de alerta y anunciado al lector de pantalla con role=\"alert\").",
+      "inherited": false
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del mensaje, para unirlo al campo con aria-describedby.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el mensaje en la pantalla. Se añaden al final de las del componente.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "p",
+      "optional": false,
+      "description": "Párrafo que pone en fila el icono y el texto. Recibe id y className."
+    },
+    {
+      "part": "icon",
+      "element": "TablerIcon",
+      "optional": true,
+      "description": "Icono de alerta decorativo (IconAlertCircle, aria-hidden) delante del texto. Solo aparece con color=\"error\"."
+    },
+    {
+      "part": "label",
+      "element": "children",
+      "optional": false,
+      "description": "El texto del mensaje."
+    }
+  ],
+  "tokens": [
+    "component.field-message.text.neutral",
+    "component.field-message.text.error",
+    "component.field-message.icon.error",
+    "component.field-message.gap",
+    "component.field-message.icon-size",
+    "component.field-message.font-size",
+    "component.field-message.line-height",
+    "component.field-message.font-weight",
+    "component.field-message.icon-stroke"
+  ],
+  "a11y": {
+    "role": "none",
+    "keyboard": [],
+    "notes": [
+      "Con color=\"neutral\" no tiene un rol propio: el lector lo lee como texto. Con color=\"error\" tiene role=\"alert\": se anuncia en cuanto aparece.",
+      "Lector de pantalla (regla 4): para que se lea con el campo, el campo lo enlaza con aria-describedby usando su id. Input y Textarea ya lo hacen.",
+      "No es un control (reglas 2 y 5): nunca recibe el foco. Su historia Teclado comprueba que Tab se lo salta.",
+      "El error no depende solo del color: lleva un icono de alerta y un texto que dice qué falla. El icono es decorativo y está oculto (aria-hidden).",
+      "Contraste (regla 1): usa los colores semánticos de la ayuda y del error de Input, que pasan en docs/contraste.md con 4,5:1 o más.",
+      "Zona táctil (regla 5): no se aplica, porque no se pulsa.",
+      "El panel Accessibility de Storybook no marca fallos en ninguna de sus 3 historias."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes o posición.",
+      "Elegir entre los colores que ya ofrece con color."
+    ],
+    "mustEscalateToDS": [
+      "Un color nuevo, como warning, info o success.",
+      "Cualquier color, medida o texto: se cambian en los tokens component.field-message.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Ponlo justo debajo del campo al que se refiere y únelo a él con aria-describedby.",
+      "Usa neutral para la ayuda y error para el error: el error sustituye a la ayuda, nunca van los dos a la vez."
+    ],
+    "dont": [
+      "No lo uses suelto, sin un campo al que acompañe.",
+      "No lo pongas a mano debajo de un Input o un Textarea: usa sus props hint y errorMessage.",
+      "No uses error para avisos que no son errores del campo."
+    ],
+    "combinations": [
+      {
+        "with": "Input",
+        "guidance": "Input lo pinta con hint (neutral) y errorMessage (error)."
+      },
+      {
+        "with": "Textarea",
+        "guidance": "Textarea lo pinta con hint (neutral) y errorMessage (error)."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Una frase corta, con punto final.",
+      "La ayuda dice qué escribir o para qué sirve el dato.",
+      "El error dice qué falla y cómo arreglarlo, sin culpar a la persona."
+    ],
+    "maxLength": 100,
+    "examples": [
+      {
+        "correct": "Escribe un correo con @, como nombre@correo.com.",
+        "incorrect": "Error.",
+        "why": "El error tiene que decir qué falla y cómo arreglarlo."
+      },
+      {
+        "correct": "No lo compartiremos con nadie.",
+        "incorrect": "Introduzca obligatoriamente el campo",
+        "why": "La ayuda es una frase corta y cercana, con punto."
+      }
+    ]
+  }
+}

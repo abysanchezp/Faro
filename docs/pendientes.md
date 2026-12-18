@@ -37,7 +37,8 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 - **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
 - **Falta `ds-component-creator`.** La skill `components-to-figma` la cita para crear el contrato de un componente nuevo, pero aún no existe.
-- **Solo Button, Badge y Card están en Figma.** Faltan Dialog, FieldMessage, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`. FieldMessage va antes que Input y Textarea, que lo usan dentro.
+- **Solo Button, Badge, Card y FieldMessage están en Figma.** Faltan Dialog, Input, Textarea y Toast; hay que pasarlos con `components-to-figma`.
+- **En Figma, las dos variantes de FieldMessage comparten el texto de ejemplo.** La propiedad `children` tiene un solo valor por defecto para todo el component set, así que la variante `error` enseña la ayuda de `PorDefecto` («No lo compartiremos con nadie.») en lugar del error de la historia `Colores`. Al usarla, hay que cambiar el texto en la instancia.
 - **En Figma, la rueda de carga de Button siempre va delante.** En el código, si el botón solo tiene icono detrás, la rueda lo sustituye detrás; en Figma no hay una variante para ese caso.
 - **En Figma, la cabecera vacía de Card no desaparece sola.** En el código, si la tarjeta no tiene título, descripción ni icono, la cabecera no se pinta. En Figma, al apagar `heading.`, `description.` e `icon.`, la capa `header` sigue ocupando su sitio: hay que ocultarla a mano.
 

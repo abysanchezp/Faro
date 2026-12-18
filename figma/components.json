@@ -61,6 +61,19 @@
         { "name": "headingLevel", "type": "VARIANT", "values": ["2", "3", "4", "5", "6"], "default": "3" },
         { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost"], "default": "secondary" }
       ]
+    },
+    {
+      "name": "FieldMessage",
+      "file": "src/components/FieldMessage.tsx",
+      "page": "FieldMessage",
+      "id": "35:237",
+      "key": "e53b23d48baccec2c96380353ffdee9be60d8dcb",
+      "syncedAt": "2026-12-18T07:20:06Z",
+      "properties": [
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "No lo compartiremos con nadie." },
+        { "name": "color", "type": "VARIANT", "values": ["neutral", "error"], "default": "neutral" }
+      ]
     }
   ]
 }

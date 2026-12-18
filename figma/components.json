@@ -41,6 +41,26 @@
         { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"], "default": "default" }
       ]
+    },
+    {
+      "name": "Card",
+      "file": "src/components/Card.tsx",
+      "page": "Card",
+      "id": "32:327",
+      "key": "13e081ff1167dc4602e81ecd5da76546579905f3",
+      "syncedAt": "2026-12-18T05:21:43Z",
+      "properties": [
+        { "name": "heading.", "type": "BOOLEAN", "default": true },
+        { "name": "heading", "type": "TEXT", "default": "Fuerza: tren inferior" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "45 minutos · 6 ejercicios" },
+        { "name": "icon", "type": "INSTANCE_SWAP", "default": "Barbell" },
+        { "name": "icon.", "type": "BOOLEAN", "default": false },
+        { "name": "footer", "type": "BOOLEAN", "default": false },
+        { "name": "children", "type": "BOOLEAN", "default": true },
+        { "name": "headingLevel", "type": "VARIANT", "values": ["2", "3", "4", "5", "6"], "default": "3" },
+        { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "ghost"], "default": "secondary" }
+      ]
     }
   ]
 }

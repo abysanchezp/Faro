@@ -68,7 +68,7 @@
       "page": "FieldMessage",
       "id": "35:237",
       "key": "e53b23d48baccec2c96380353ffdee9be60d8dcb",
-      "syncedAt": "2026-12-18T07:20:06Z",
+      "syncedAt": "2026-12-21T06:41:46Z",
       "properties": [
         { "name": "children.", "type": "BOOLEAN", "default": true },
         { "name": "children", "type": "TEXT", "default": "No lo compartiremos con nadie." },
@@ -93,6 +93,25 @@
         { "name": "value", "type": "TEXT", "default": "Ana" },
         { "name": "invalid", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/Textarea.tsx",
+      "page": "Textarea",
+      "id": "46:269",
+      "key": "cfa5536d94fd9cda18d01aa93cb98e551dd007b8",
+      "syncedAt": "2026-12-21T06:41:46Z",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Notas" },
+        { "name": "message", "type": "BOOLEAN", "default": false },
+        { "name": "placeholder.", "type": "BOOLEAN", "default": true },
+        { "name": "placeholder", "type": "TEXT", "default": "Cómo te has sentido hoy" },
+        { "name": "value.", "type": "BOOLEAN", "default": false },
+        { "name": "value", "type": "TEXT", "default": "No se puede editar" },
+        { "name": "invalid", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
       ]

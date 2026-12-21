@@ -37,7 +37,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 - **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
 - **Falta `ds-component-creator`.** La skill `components-to-figma` la cita para crear el contrato de un componente nuevo, pero aún no existe.
-- **Faltan Dialog y Toast en Figma.** El resto de componentes ya está; hay que pasarlos con `components-to-figma`.
+- **Falta Toast en Figma.** El resto de componentes ya está; hay que pasarlo con `components-to-figma`.
 - **En Figma, las dos variantes de FieldMessage comparten el texto de ejemplo.** La propiedad `children` tiene un solo valor por defecto para todo el component set, así que la variante `error` enseña la ayuda de `PorDefecto` («No lo compartiremos con nadie.») en lugar del error de la historia `Colores`. Al usarla, hay que cambiar el texto en la instancia.
 - **En Figma, Input y Textarea pueden enseñar a la vez el placeholder y el valor.** En el código, el placeholder desaparece en cuanto hay un valor; en Figma son dos textos con su propia booleana (`placeholder.` y `value.`), así que hay que apagar uno al encender el otro.
 - **En Figma, el alto de Textarea es fijo (4 líneas).** En el código lo cambia `rows`, que no pasa a Figma, y la persona puede estirarlo con el tirador de la esquina, que en Figma no se dibuja. Para otro alto, se cambia el alto de la capa `control` en la instancia.

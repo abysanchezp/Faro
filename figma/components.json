@@ -115,6 +115,21 @@
         { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
       ]
+    },
+    {
+      "name": "Dialog",
+      "file": "src/components/Dialog.tsx",
+      "page": "Dialog",
+      "id": "50:229",
+      "key": "0d964532149cac857122a2090abc8df85ef01e33",
+      "syncedAt": "2026-12-21T06:52:38Z",
+      "properties": [
+        { "name": "heading", "type": "TEXT", "default": "¿Terminar el entrenamiento?" },
+        { "name": "description.", "type": "BOOLEAN", "default": true },
+        { "name": "description", "type": "TEXT", "default": "Guardaremos lo que llevas hecho hasta ahora." },
+        { "name": "children", "type": "BOOLEAN", "default": false },
+        { "name": "footer", "type": "BOOLEAN", "default": true }
+      ]
     }
   ]
 }

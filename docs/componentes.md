@@ -7,7 +7,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Badge | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Button | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Card | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | FieldMessage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

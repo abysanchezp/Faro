@@ -130,6 +130,22 @@
         { "name": "children", "type": "BOOLEAN", "default": false },
         { "name": "footer", "type": "BOOLEAN", "default": true }
       ]
+    },
+    {
+      "name": "Toast",
+      "file": "src/components/Toast.tsx",
+      "page": "Toast",
+      "id": "53:313",
+      "key": "e61df000d9c56da5b677a498f993738d993a2d02",
+      "syncedAt": "2026-12-21T07:08:22Z",
+      "properties": [
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "Lo encontrarás en tu historial." },
+        { "name": "heading.", "type": "BOOLEAN", "default": true },
+        { "name": "heading", "type": "TEXT", "default": "Entrenamiento guardado" },
+        { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" },
+        { "name": "onClose", "type": "BOOLEAN", "default": false }
+      ]
     }
   ]
 }

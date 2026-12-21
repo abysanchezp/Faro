@@ -11,7 +11,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | FieldMessage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Qué significa cada columna
 

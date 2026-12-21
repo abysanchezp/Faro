@@ -120,6 +120,7 @@ Contrato: [contracts/card.json](../contracts/card.json)
 | `header` | Sí | Cabecera con el icono, el título y la descripción. Aparece si hay alguno de los tres. |
 | `iconContainer` | Sí | Cuadrado de fondo suave de marca que contiene el icono. |
 | `icon` | Sí | Icono decorativo (aria-hidden). |
+| `titleGroup` | Sí | Columna que apila el título y la descripción, al lado del icono. Está siempre que está la cabecera. |
 | `heading` | Sí | Título (heading), con el nivel de headingLevel. |
 | `description` | Sí | Texto corto bajo el título, en gris. |
 | `body` | Sí | Contenido principal (children). |
@@ -151,6 +152,7 @@ Contrato: [contracts/dialog.json](../contracts/dialog.json)
 |---|---|---|
 | `root` | No | El <dialog> nativo, con el fondo, el radio, el relleno y la sombra. Su ::backdrop es la capa oscura de detrás. |
 | `header` | No | Cabecera con el título, la descripción y el botón de cerrar. |
+| `titleGroup` | No | Columna que apila el título y la descripción, al lado del botón de cerrar. |
 | `heading` | No | Título del diálogo (heading). Es su nombre accesible. |
 | `description` | Sí | Texto corto bajo el título (description). |
 | `close` | No | Botón de solo icono (IconX, variante ghost, tamaño sm) con aria-label «Cerrar». Siempre está, para que se pueda cerrar sin teclado. |
@@ -276,7 +278,9 @@ Contrato: [contracts/toast.json](../contracts/toast.json)
 | Capa | Opcional | Qué es |
 |---|---|---|
 | `root` | No | Caja del aviso con el fondo, el borde, el radio, el relleno y la sombra. Lleva role="status" o role="alert". Recibe className. |
+| `iconBox` | No | Caja del icono, con la altura de la primera línea del título, para centrar el icono con ella. |
 | `icon` | No | Icono decorativo (aria-hidden) de su color, centrado con la primera línea. |
+| `content` | No | Columna que apila el título y el mensaje. Ocupa el ancho que queda entre el icono y el botón de cerrar. |
 | `heading` | Sí | Título corto (heading). |
 | `message` | No | Mensaje del aviso (children). |
 | `close` | Sí | Botón de solo icono (IconX, variante ghost, tamaño sm) con aria-label «Cerrar aviso». Solo aparece con onClose. |

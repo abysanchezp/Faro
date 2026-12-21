@@ -107,10 +107,22 @@
       "description": "Caja del aviso con el fondo, el borde, el radio, el relleno y la sombra. Lleva role=\"status\" o role=\"alert\". Recibe className."
     },
     {
+      "part": "icon-box",
+      "element": "span",
+      "optional": false,
+      "description": "Caja del icono, con la altura de la primera línea del título, para centrar el icono con ella."
+    },
+    {
       "part": "icon",
       "element": "TablerIcon",
       "optional": false,
       "description": "Icono decorativo (aria-hidden) de su color, centrado con la primera línea."
+    },
+    {
+      "part": "content",
+      "element": "div",
+      "optional": false,
+      "description": "Columna que apila el título y el mensaje. Ocupa el ancho que queda entre el icono y el botón de cerrar."
     },
     {
       "part": "heading",

@@ -65,6 +65,16 @@ Lo que lleva dentro otro componente (el botón de cerrar de Dialog, los botones 
 
 - **Cada capa se llama como su parte de `anatomy`**, en inglés y en camelCase, como las props: `iconStart`, `icon`, `label`, `message`. `docs/figma-map.md` ya las da así, en la tabla «Capas».
 - **La parte `root` es el propio componente** (cada variante), no una capa dentro de él.
+- **Si el código tiene un `div` o un `span` que agrupa partes y no está en `anatomy`,** no se inventa una capa: para y propón añadir esa parte al contrato ([ADR-003](../../../docs/adr/003-fuente-de-verdad.md)).
+- **Las únicas capas que no salen de `anatomy` son las capas de ayuda de Figma.** Dibujan algo que el contrato ya dice, pero que en el código pinta el CSS o el navegador, o enseñan contenido de ejemplo. Son estas, y no se añade ninguna otra sin cambiar esta lista:
+
+  | Capa | Dónde va | Qué dibuja |
+  |---|---|---|
+  | `focusRing` | Dentro de la parte que lleva el foco, con posición absoluta | El anillo doble del estado `focus`, con los tokens que el contrato da a ese estado. Dentro lleva un rectángulo `focus` con el anillo de color. |
+  | `placeholder` y `value` | Dentro de `control` | Los dos textos que puede tener un campo, cada uno con su propiedad de `docs/figma-map.md`. |
+  | Contenido de ejemplo | Dentro de un hueco (`body`, `footer`) | Lo que la historia pone en `children` o `footer`: un texto o instancias de otros componentes. Se llama como el componente (`Button`, `Textarea`) o `content` si es un texto. |
+
+- **Una capa de ayuda nunca añade nada que el código no tenga:** ni un color, ni una parte, ni un estado. Si hace falta algo así, se cambia antes el contrato.
 
 ### 7. Los iconos, como instancias de la página Icons
 
@@ -221,7 +231,7 @@ Antes de terminar, comprueba:
 - [ ] Los componentes de dentro son instancias, y los iconos, instancias de la página `Icons`.
 - [ ] Los textos tienen su estilo de texto.
 - [ ] Ningún valor suelto: colores, espacios, radios, sombras y bordes enlazados a variables o estilos.
-- [ ] Las capas tienen los nombres de `anatomy`, en inglés y en camelCase.
+- [ ] Las capas tienen los nombres de `anatomy`, en inglés y en camelCase. Las únicas que no están en `anatomy` son las capas de ayuda del paso 6.
 - [ ] La cuadrícula está dentro de un marco con el título y la línea, sin descripción.
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.
 - [ ] Ningún nombre de propiedad aparece suelto: solo el valor, salvo en las de `false` y `true`, que llevan «nombre: valor».

@@ -126,6 +126,12 @@
       "description": "Icono decorativo (aria-hidden)."
     },
     {
+      "part": "title-group",
+      "element": "div",
+      "optional": true,
+      "description": "Columna que apila el título y la descripción, al lado del icono. Está siempre que está la cabecera."
+    },
+    {
       "part": "heading",
       "element": "h2 | h3 | h4 | h5 | h6",
       "optional": true,

@@ -131,6 +131,12 @@
       "description": "Cabecera con el título, la descripción y el botón de cerrar."
     },
     {
+      "part": "title-group",
+      "element": "div",
+      "optional": false,
+      "description": "Columna que apila el título y la descripción, al lado del botón de cerrar."
+    },
+    {
       "part": "heading",
       "element": "h2",
       "optional": false,

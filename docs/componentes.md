@@ -10,7 +10,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | FieldMessage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Toast | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 
 ## Qué significa cada columna

@@ -74,6 +74,28 @@
         { "name": "children", "type": "TEXT", "default": "No lo compartiremos con nadie." },
         { "name": "color", "type": "VARIANT", "values": ["neutral", "error"], "default": "neutral" }
       ]
+    },
+    {
+      "name": "Input",
+      "file": "src/components/Input.tsx",
+      "page": "Input",
+      "id": "42:409",
+      "key": "21de36a3b08e3a4cf751251aa2ec87c84ce6a9e8",
+      "syncedAt": "2026-12-21T06:25:42Z",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Nombre" },
+        { "name": "message", "type": "BOOLEAN", "default": false },
+        { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Mail" },
+        { "name": "iconStart.", "type": "BOOLEAN", "default": false },
+        { "name": "placeholder.", "type": "BOOLEAN", "default": true },
+        { "name": "placeholder", "type": "TEXT", "default": "Escribe tu nombre" },
+        { "name": "value.", "type": "BOOLEAN", "default": false },
+        { "name": "value", "type": "TEXT", "default": "Ana" },
+        { "name": "invalid", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
     }
   ]
 }

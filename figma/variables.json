@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T06:13:12Z",
+  "syncedAt": "2026-12-22T16:53:16Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -2477,6 +2477,39 @@
           "WIDTH_HEIGHT"
         ],
         "codeSyntax": "var(--spacing-size-icon-container)"
+      },
+      {
+        "name": "size/toggle/width",
+        "token": "semantic.size.toggle.width",
+        "id": "VariableID:80:2",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/1200",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-toggle-width)"
+      },
+      {
+        "name": "size/toggle/height",
+        "token": "semantic.size.toggle.height",
+        "id": "VariableID:80:3",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/600",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-toggle-height)"
+      },
+      {
+        "name": "size/toggle/thumb",
+        "token": "semantic.size.toggle.thumb",
+        "id": "VariableID:80:4",
+        "type": "FLOAT",
+        "alias": "Primitives/spacing/400",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-size-toggle-thumb)"
       },
       {
         "name": "size/container/sm",
@@ -5095,6 +5128,317 @@
           "STROKE_FLOAT"
         ],
         "codeSyntax": "var(--icon-stroke-width-toast-icon-stroke)"
+      },
+      {
+        "name": "switch/background/neutral/default",
+        "token": "component.switch.background.neutral.default",
+        "id": "VariableID:80:5",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-background-neutral)"
+      },
+      {
+        "name": "switch/background/neutral/disabled",
+        "token": "component.switch.background.neutral.disabled",
+        "id": "VariableID:80:6",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/neutral/disabled",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-background-neutral-disabled)"
+      },
+      {
+        "name": "switch/background/brand/default",
+        "token": "component.switch.background.brand.default",
+        "id": "VariableID:80:7",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/default",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-background-brand)"
+      },
+      {
+        "name": "switch/background/brand/hover",
+        "token": "component.switch.background.brand.hover",
+        "id": "VariableID:80:8",
+        "type": "COLOR",
+        "alias": "Semantic/color/background/brand/hover",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-background-brand-hover)"
+      },
+      {
+        "name": "switch/border/neutral/default",
+        "token": "component.switch.border.neutral.default",
+        "id": "VariableID:80:9",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/strong",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-neutral)"
+      },
+      {
+        "name": "switch/border/neutral/hover",
+        "token": "component.switch.border.neutral.hover",
+        "id": "VariableID:80:10",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/hover",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-neutral-hover)"
+      },
+      {
+        "name": "switch/border/neutral/disabled",
+        "token": "component.switch.border.neutral.disabled",
+        "id": "VariableID:80:11",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/neutral/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-neutral-disabled)"
+      },
+      {
+        "name": "switch/border/brand",
+        "token": "component.switch.border.brand",
+        "id": "VariableID:80:12",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/brand",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-brand)"
+      },
+      {
+        "name": "switch/border/focus/default",
+        "token": "component.switch.border.focus.default",
+        "id": "VariableID:80:13",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/default",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-focus)"
+      },
+      {
+        "name": "switch/border/focus/inverted",
+        "token": "component.switch.border.focus.inverted",
+        "id": "VariableID:80:14",
+        "type": "COLOR",
+        "alias": "Semantic/color/border/focus/inverted",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "codeSyntax": "var(--color-switch-border-focus-inverted)"
+      },
+      {
+        "name": "switch/icon/neutral/default",
+        "token": "component.switch.icon.neutral.default",
+        "id": "VariableID:80:15",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/subtle",
+        "scopes": [
+          "STROKE_COLOR",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-icon-neutral)"
+      },
+      {
+        "name": "switch/icon/neutral/disabled",
+        "token": "component.switch.icon.neutral.disabled",
+        "id": "VariableID:80:16",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/neutral/disabled",
+        "scopes": [
+          "STROKE_COLOR",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-icon-neutral-disabled)"
+      },
+      {
+        "name": "switch/icon/brand/inverted",
+        "token": "component.switch.icon.brand.inverted",
+        "id": "VariableID:80:17",
+        "type": "COLOR",
+        "alias": "Semantic/color/icon/brand/inverted",
+        "scopes": [
+          "STROKE_COLOR",
+          "SHAPE_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-icon-brand-inverted)"
+      },
+      {
+        "name": "switch/text/neutral/default",
+        "token": "component.switch.text.neutral.default",
+        "id": "VariableID:80:18",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-text-neutral)"
+      },
+      {
+        "name": "switch/text/neutral/disabled",
+        "token": "component.switch.text.neutral.disabled",
+        "id": "VariableID:80:19",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/disabled",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-switch-text-neutral-disabled)"
+      },
+      {
+        "name": "switch/border-width/default",
+        "token": "component.switch.border-width.default",
+        "id": "VariableID:80:20",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/strong",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-switch-border-width)"
+      },
+      {
+        "name": "switch/border-width/focus",
+        "token": "component.switch.border-width.focus",
+        "id": "VariableID:80:21",
+        "type": "FLOAT",
+        "alias": "Semantic/border-width/focus",
+        "scopes": [
+          "STROKE_FLOAT"
+        ],
+        "codeSyntax": "var(--border-width-switch-border-width-focus)"
+      },
+      {
+        "name": "switch/radius",
+        "token": "component.switch.radius",
+        "id": "VariableID:80:22",
+        "type": "FLOAT",
+        "alias": "Semantic/radius/full",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "codeSyntax": "var(--radius-switch-radius)"
+      },
+      {
+        "name": "switch/width",
+        "token": "component.switch.width",
+        "id": "VariableID:80:23",
+        "type": "FLOAT",
+        "alias": "Semantic/size/toggle/width",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-switch-width)"
+      },
+      {
+        "name": "switch/height",
+        "token": "component.switch.height",
+        "id": "VariableID:80:24",
+        "type": "FLOAT",
+        "alias": "Semantic/size/toggle/height",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-switch-height)"
+      },
+      {
+        "name": "switch/icon-size",
+        "token": "component.switch.icon-size",
+        "id": "VariableID:80:25",
+        "type": "FLOAT",
+        "alias": "Semantic/size/toggle/thumb",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "codeSyntax": "var(--spacing-switch-icon-size)"
+      },
+      {
+        "name": "switch/padding",
+        "token": "component.switch.padding",
+        "id": "VariableID:80:26",
+        "type": "FLOAT",
+        "alias": "Semantic/space/2xs",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-switch-padding)"
+      },
+      {
+        "name": "switch/gap",
+        "token": "component.switch.gap",
+        "id": "VariableID:80:27",
+        "type": "FLOAT",
+        "alias": "Semantic/space/md",
+        "scopes": [
+          "GAP"
+        ],
+        "codeSyntax": "var(--spacing-switch-gap)"
+      },
+      {
+        "name": "switch/font-size/label",
+        "token": "component.switch.font-size.label",
+        "id": "VariableID:80:28",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-switch-label)"
+      },
+      {
+        "name": "switch/line-height/label",
+        "token": "component.switch.line-height.label",
+        "id": "VariableID:80:29",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-switch-label--line-height)"
+      },
+      {
+        "name": "switch/font-weight/label",
+        "token": "component.switch.font-weight.label",
+        "id": "VariableID:80:30",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-switch-label--font-weight)"
+      },
+      {
+        "name": "switch/transition/duration",
+        "token": "component.switch.transition.duration",
+        "id": "VariableID:80:31",
+        "type": "FLOAT",
+        "alias": "Semantic/motion/duration/fast",
+        "scopes": [],
+        "codeSyntax": "var(--transition-duration-switch-transition)"
+      },
+      {
+        "name": "switch/transition/easing",
+        "token": "component.switch.transition.easing",
+        "id": "VariableID:80:32",
+        "type": "STRING",
+        "alias": "Semantic/motion/easing/standard",
+        "scopes": [],
+        "codeSyntax": "var(--ease-switch-transition)"
       }
     ]
   },

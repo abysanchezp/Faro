@@ -220,6 +220,36 @@ Contrato: [contracts/input.json](../contracts/input.json)
 | `control` | No | El campo donde se escribe. Recibe el resto de props de HTML. |
 | `message` | Sí | Ayuda (hint, color neutral) o error (errorMessage, solo con invalid, color error) debajo de la caja. Aparece solo si hay alguno de los dos. |
 
+## Switch
+
+Contrato: [contracts/switch.json](../contracts/switch.json)
+
+### Propiedades
+
+| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
+|---|---|---|---|---|---|
+| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `checked` | `checked` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `defaultChecked` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `name` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
+
+### Capas
+
+| Capa | Opcional | Qué es |
+|---|---|---|
+| `root` | No | Contenedor de fuera que une el interruptor y su texto: un clic en cualquier parte cambia el interruptor. Recibe className. |
+| `track` | No | Carril del interruptor, con el fondo, el borde, el radio y el anillo de foco. |
+| `control` | No | Casilla de HTML (type="checkbox") con role="switch", invisible y del tamaño del carril. Recibe el foco, el resto de props de HTML y el clic. |
+| `thumb` | No | Círculo que se mueve dentro del carril: a la izquierda desactivado, a la derecha activado. Es decorativo (aria-hidden). |
+| `label` | No | Texto visible (label), a la derecha del carril. |
+
 ## Textarea
 
 Contrato: [contracts/textarea.json](../contracts/textarea.json)

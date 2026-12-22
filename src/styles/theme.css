@@ -134,6 +134,9 @@
   --spacing-size-icon-md: var(--semantic-size-icon-md);
   --spacing-size-icon-lg: var(--semantic-size-icon-lg);
   --spacing-size-icon-container: var(--semantic-size-icon-container);
+  --spacing-size-toggle-width: var(--semantic-size-toggle-width);
+  --spacing-size-toggle-height: var(--semantic-size-toggle-height);
+  --spacing-size-toggle-thumb: var(--semantic-size-toggle-thumb);
   --spacing-size-container-sm: var(--semantic-size-container-sm);
   --spacing-size-container-md: var(--semantic-size-container-md);
 
@@ -396,6 +399,36 @@
   --icon-stroke-width-toast-icon-stroke: var(--component-toast-icon-stroke);
   --shadow-toast-elevation: var(--component-toast-elevation);
 
+  /* component.switch */
+  --color-switch-background-neutral: var(--component-switch-background-neutral-default);
+  --color-switch-background-neutral-disabled: var(--component-switch-background-neutral-disabled);
+  --color-switch-background-brand: var(--component-switch-background-brand-default);
+  --color-switch-background-brand-hover: var(--component-switch-background-brand-hover);
+  --color-switch-border-neutral: var(--component-switch-border-neutral-default);
+  --color-switch-border-neutral-hover: var(--component-switch-border-neutral-hover);
+  --color-switch-border-neutral-disabled: var(--component-switch-border-neutral-disabled);
+  --color-switch-border-brand: var(--component-switch-border-brand);
+  --color-switch-border-focus: var(--component-switch-border-focus-default);
+  --color-switch-border-focus-inverted: var(--component-switch-border-focus-inverted);
+  --color-switch-icon-neutral: var(--component-switch-icon-neutral-default);
+  --color-switch-icon-neutral-disabled: var(--component-switch-icon-neutral-disabled);
+  --color-switch-icon-brand-inverted: var(--component-switch-icon-brand-inverted);
+  --color-switch-text-neutral: var(--component-switch-text-neutral-default);
+  --color-switch-text-neutral-disabled: var(--component-switch-text-neutral-disabled);
+  --border-width-switch-border-width: var(--component-switch-border-width-default);
+  --border-width-switch-border-width-focus: var(--component-switch-border-width-focus);
+  --radius-switch-radius: var(--component-switch-radius);
+  --spacing-switch-width: var(--component-switch-width);
+  --spacing-switch-height: var(--component-switch-height);
+  --spacing-switch-icon-size: var(--component-switch-icon-size);
+  --spacing-switch-padding: var(--component-switch-padding);
+  --spacing-switch-gap: var(--component-switch-gap);
+  --text-switch-label: var(--component-switch-font-size-label);
+  --text-switch-label--line-height: var(--component-switch-line-height-label);
+  --text-switch-label--font-weight: var(--component-switch-font-weight-label);
+  --transition-duration-switch-transition: var(--component-switch-transition-duration);
+  --ease-switch-transition: var(--component-switch-transition-easing);
+
   /* Ruedas de carga: giran con la duración y la curva de sus tokens. */
   --animate-button-spinner: spin var(--component-button-spinner-duration) var(--component-button-spinner-easing) infinite;
 }
@@ -426,6 +459,13 @@
   outline: var(--component-textarea-border-width-focus) solid var(--component-textarea-border-focus-default);
   outline-offset: var(--component-textarea-border-width-focus);
   box-shadow: 0 0 0 calc(var(--component-textarea-border-width-focus) * 3) var(--component-textarea-border-focus-inverted);
+}
+
+/* Anillo de foco doble: de color por dentro y blanco por fuera (component.switch). */
+@utility focus-ring-switch {
+  outline: var(--component-switch-border-width-focus) solid var(--component-switch-border-focus-default);
+  outline-offset: var(--component-switch-border-width-focus);
+  box-shadow: 0 0 0 calc(var(--component-switch-border-width-focus) * 3) var(--component-switch-border-focus-inverted);
 }
 
 /* Tailwind no tiene clases de grosor de borde con nombre: se crean aquí. */

@@ -98,6 +98,20 @@
       ]
     },
     {
+      "name": "Switch",
+      "file": "src/components/Switch.tsx",
+      "page": "Switch",
+      "id": "74:74",
+      "key": "c1c531a15b6bdcb5a02d280a94062cb02d5535bf",
+      "syncedAt": "2026-12-22T17:38:20Z",
+      "properties": [
+        { "name": "label", "type": "TEXT", "default": "Recordatorios de la medicación" },
+        { "name": "checked", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
+    },
+    {
       "name": "Textarea",
       "file": "src/components/Textarea.tsx",
       "page": "Textarea",

@@ -12,6 +12,7 @@ Los nombres son los que un agente escribiría por defecto. Cuando dos nombres di
 | `size` | `scale`, `dimension`, `sizing` | Valores: `sm`, `md` y `lg`, en ese orden. Prohibidos `small`, `medium`, `large`, `s`, `m` y `l`. |
 | `isLoading` | `loading`, `busy`, `isBusy`, `pending`, `isPending` | `true` mientras se espera una respuesta. El componente se bloquea sin perder el foco (con `aria-disabled` y `aria-busy`). |
 | `disabled` | `isDisabled`, `inactive`, `enabled` | Va sin `is` porque es el atributo de HTML (ver la sección 3). No se escribe en negativo (`enabled={false}`). |
+| `checked` | `isChecked`, `on`, `isOn`, `active`, `selected`, `toggled`, `enabled`, `value` (como booleano) | `true` si un interruptor o una casilla está activado. Es el atributo de HTML de `<input type="checkbox">`, así que va sin `is`. Lo controla la pantalla con `onChange`; si no, se usa `defaultChecked` para el valor con el que empieza. |
 | `invalid` | `isInvalid`, `hasError`, `error` (como booleano), `aria-invalid` (como prop propio) | `true` si el valor no es válido. Pinta el componente en rojo y pone `aria-invalid`. Va separado del mensaje: un campo puede estar marcado sin mensaje. |
 | `errorMessage` | `error`, `errorText`, `helperError`, `validationMessage` | Texto que explica el error y cómo arreglarlo. Se muestra solo si `invalid` es `true`, y se anuncia al lector de pantalla. |
 | `onClick` | `onPress`, `onTap`, `onSelect`, `handleClick`, `action` | Qué pasa al pulsar, con el ratón, Enter o Espacio. Es el evento de HTML. |
@@ -51,6 +52,7 @@ Los atributos y eventos de HTML se llaman igual que en HTML, aunque no sigan el 
 | `title` | Texto que aparece al dejar el ratón encima. Nunca es el nombre de un campo (eso es `label`) ni el título de un componente (eso es `heading`) |
 | `id` | Identificador único del elemento |
 | `value` y `defaultValue` | Valor de un campo |
+| `checked` y `defaultChecked` | Si un interruptor o una casilla está activado (ver la sección 1) |
 | `placeholder` | Ejemplo de lo que se escribe en un campo |
 | `disabled`, `required` y `readOnly` | Estados de HTML de un control |
 | `autoComplete`, `inputMode`, `maxLength`, `min`, `max`, `pattern` y `rows` | Ayudas y límites de un campo. `rows` es el número de líneas que se ven en un área de texto |

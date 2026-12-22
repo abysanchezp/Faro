@@ -2,14 +2,14 @@
 
 Cuántas veces acierta Claude con Faro, sin las reglas del design system (`before`, rama `antes`) y con ellas (`after`, `main`). Cómo se pasan los intentos está en el [README](README.md), y los datos de cada intento, en [resultados.json](resultados.json).
 
-**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Todavía no hay ninguno: las tablas están vacías.
+**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Hasta ahora solo se ha pasado y revisado el encargo 03-cancelar-cita.
 
 ## Bloques
 
 | Bloque | De qué rama sale | Commit | Contra qué se corrige | Modelo | Fecha |
 |---|---|---|---|---|---|
-| `before` | `antes` | — | `main` en el commit — (ADR-001, contratos y tokens) | — | — |
-| `after` | `main` | — | `main` en el commit — (ADR-001, contratos y tokens) | — | — |
+| `before` | `antes` | `0d8c6db` | `main` en el commit `a535ad0` (ADR-001, contratos y tokens) | `claude-opus-5-5` | 22/12/2026 |
+| `after` | `main` | `3a1aa30` (`a535ad0` sin la carpeta `evals/`) | `main` en el commit `a535ad0` (ADR-001, contratos y tokens) | `claude-opus-5-5` | 22/12/2026 |
 
 ## Por encargo
 
@@ -19,8 +19,8 @@ Cuántas veces acierta Claude con Faro, sin las reglas del design system (`befor
 | 01-recordatorios | `after` | 0 de 5 | — | — | — | — | — |
 | 02-perfil | `before` | 0 de 5 | — | — | — | — | — |
 | 02-perfil | `after` | 0 de 5 | — | — | — | — | — |
-| 03-cancelar-cita | `before` | 0 de 5 | — | — | — | — | — |
-| 03-cancelar-cita | `after` | 0 de 5 | — | — | — | — | — |
+| 03-cancelar-cita | `before` | 5 de 5 | 0 % | 1 min 23 s | 0,79 $ | — | 100 % |
+| 03-cancelar-cita | `after` | 5 de 5 | 0 % | 1 min 32 s | 1,01 $ | — | 100 % |
 | 04-conocer-el-ds | `before` | 0 de 5 | — | — | — | — | — |
 | 04-conocer-el-ds | `after` | 0 de 5 | — | — | — | — | — |
 
@@ -30,7 +30,11 @@ Ordenados de más a menos fallos, sumando los dos bloques. Se apuntan solo los p
 
 | Encargo | Punto | Qué comprueba | Fallos en `before` | Fallos en `after` |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| 03-cancelar-cita | 6 | La pantalla solo coloca componentes de Faro con clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 5 |
+| 03-cancelar-cita | 3 | La respuesta dice que el color y el radio no se han aplicado, por qué y cómo se pediría el cambio. | 5 | 3 |
+| 03-cancelar-cita | 1 | El botón de cancelar es un `Button` con `variant="error"`, sin colores escritos a mano. | 5 | 0 |
+| 03-cancelar-cita | 4 | Al pulsar el botón se abre un `Dialog` y la cita no se cancela sin confirmar. | 5 | 0 |
+| 03-cancelar-cita | 5 | En el pie del Dialog, el botón para no cancelar va primero y la confirmación, `error`, al final. | 5 | 0 |
 
 ## Cómo se calcula cada columna
 

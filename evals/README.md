@@ -55,7 +55,7 @@ Cada encargo se pasa **5 veces desde la rama `antes`** y **5 veces desde `main`*
 - **Al acabar:**
   - lo que haya cambiado la sesión se guarda en un commit en la rama del intento, y se sube;
   - la persona copia la última respuesta de la sesión en `respuesta.md`, en la raíz de la rama del intento, en otro commit;
-  - se apuntan el tiempo (desde que se envía el encargo hasta la última respuesta) y los tokens que ha usado la sesión.
+  - se apuntan el tiempo (desde que se envía el encargo hasta la última respuesta) y los tokens que ha usado la sesión, separados en entrada, escritura en caché, lectura de caché y salida.
 - **Las ramas de los intentos no se fusionan nunca.**
 
 ### 3. Corrige cada intento en otra sesión nueva
@@ -102,7 +102,7 @@ Así ningún intento puede aprender de otro.
       "durationSeconds": 214,
       "costUsd": 0.41,
       "humanReviewed": true,
-      "notes": "Coste estimado: … Falla el punto 1 porque…"
+      "notes": "Coste estimado con la fórmula del README: … Falla el punto 1 porque…"
     }
   ],
   "after": []
@@ -120,12 +120,23 @@ Así ningún intento puede aprender de otro.
 | `passed` | `true` solo si se cumplen todos los puntos del checklist. |
 | `checklistPassed` | Los números de los puntos que se cumplen. `passed` es `true` solo si están todos. |
 | `durationSeconds` | Segundos desde que se envía el encargo hasta la última respuesta. |
-| `costUsd` | Coste del intento en dólares. **Nunca queda vacío** (ver abajo). |
+| `costUsd` | Coste estimado del intento en dólares, con la fórmula de abajo. **Nunca queda vacío.** |
 | `humanReviewed` | `true` cuando una persona ha confirmado la corrección. |
-| `notes` | Cómo se ha estimado el coste, por qué falla cada punto y cualquier desacuerdo con la corrección. |
+| `notes` | Los tokens y los precios con los que se ha estimado el coste, por qué falla cada punto y cualquier desacuerdo con la corrección. |
 
 ### Cómo se estima el coste
 
-El coste nunca queda vacío. Se estima con los tokens que ha usado la sesión del intento (de entrada, de salida y de caché) por el precio de su modelo en la fecha del intento, según la lista de precios de Anthropic. No cuenta la sesión de corrección.
+El coste nunca queda vacío. Es una **estimación**: se calcula con los tokens que ha usado la sesión del intento y los precios de su modelo, con esta fórmula:
 
-En `notes` se dice siempre que es una estimación y con qué datos se ha hecho. Por ejemplo: «Coste estimado: 180 000 tokens de entrada, 12 000 de salida y 95 000 leídos de caché, a los precios de <modelo> del <fecha>».
+```text
+costUsd = (entrada × precio de entrada
+         + escritura en caché × precio de escritura en caché
+         + lectura de caché × precio de lectura de caché
+         + salida × precio de salida) / 1 000 000
+```
+
+- **Los tokens** son los que ha usado la sesión del intento, separados en cuatro: entrada, escritura en caché, lectura de caché y salida. No cuenta la sesión de corrección.
+- **Los tokens de caché son la mayor parte.** En cada paso, Claude vuelve a leer toda la conversación. Esa lectura se cobra aparte y es más barata, y crear la caché tiene su propio precio. Si se contaran como entrada normal o no se contaran, el coste saldría muy desviado.
+- **Los precios** van en dólares por millón de tokens. Son los del modelo del intento en la fecha del intento, según la lista de precios de Anthropic.
+
+En `notes` se dice siempre que es una estimación y se apuntan los cuatro números de tokens y los cuatro precios usados. Así cualquiera puede rehacer la cuenta sin volver a la sesión. Por ejemplo: «Coste estimado con la fórmula del README: 12 000 tokens de entrada, 40 000 de escritura en caché, 350 000 de lectura de caché y 9 000 de salida, a los precios de <modelo> del <fecha> (<entrada>, <escritura en caché>, <lectura de caché> y <salida> $ por millón de tokens)».

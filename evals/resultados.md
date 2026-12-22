@@ -45,7 +45,7 @@ Todas las cuentas se hacen por encargo y por bloque, solo con los intentos revis
 | **Revisados** | Intentos con `humanReviewed: true`, de los 5 que se pasan. |
 | **Acierto** | Intentos que aciertan (`passed: true`) entre intentos revisados, en %. Por ejemplo, 3 de 5 es un 60 %. |
 | **Tiempo medio** | La media de `durationSeconds`, en minutos y segundos. |
-| **Coste medio** | La media de `costUsd`, en dólares. Es una estimación (ver el README). |
+| **Coste medio** | La media de `costUsd`, en dólares. Es una estimación, con la fórmula de «Cómo se estima el coste» del [README](README.md#cómo-se-estima-el-coste). |
 | **Coste por intento que acierta** | La suma de `costUsd` de todos los intentos revisados, dividida entre los que aciertan. Cuenta también lo que cuestan los que fallan, porque hay que pagarlos para llegar a un acierto. Si no acierta ninguno, «—». |
 | **Consistencia** | Cuántos intentos dan el mismo resultado que la mayoría (aciertan o fallan), entre intentos revisados, en %. 100 % es que siempre sale lo mismo; con 5 intentos, lo mínimo es 60 % (3 contra 2). Se lee junto al acierto: 100 % de consistencia con 0 % de acierto es que falla siempre. |
 | **Fallos en `before` y en `after`** | Intentos revisados del bloque cuyo `checklistPassed` no incluye ese punto. |

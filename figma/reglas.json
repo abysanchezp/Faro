@@ -7,7 +7,7 @@
       "description": "true/false que cambia cómo se ve: el color, el tamaño o el ancho.",
       "why": "Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true.",
       "match": [
-        { "type": ["boolean"], "names": ["disabled", "isLoading", "fullWidth", "invalid", "iconOnly"] }
+        { "type": ["boolean"], "names": ["disabled", "isLoading", "fullWidth", "invalid", "iconOnly", "checked"] }
       ],
       "figma": [
         { "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }
@@ -35,7 +35,7 @@
         { "names": ["id", "ref", "key", "className"], "why": "Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja." },
         {
           "names": [
-            "type", "name", "title", "defaultValue", "required", "readOnly",
+            "type", "name", "title", "defaultValue", "defaultChecked", "required", "readOnly",
             "autoComplete", "inputMode", "maxLength", "min", "max", "pattern", "rows",
             "href", "target", "rel", "htmlFor", "tabIndex", "open", "role"
           ],

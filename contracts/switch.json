@@ -1,0 +1,307 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Switch",
+  "file": "src/components/Switch.tsx",
+  "import": "import { Switch } from '@/components'",
+  "purpose": "Interruptor que activa o desactiva una opción al momento, con su texto al lado. El cambio se aplica en cuanto se pulsa, sin botón de guardar: por ejemplo, los recordatorios de la medicación.",
+  "neverUseFor": [
+    {
+      "case": "Una opción que solo se aplica al enviar un formulario, como aceptar las condiciones.",
+      "useInstead": "Una casilla. Faro aún no la tiene."
+    },
+    {
+      "case": "Elegir una opción entre varias, como el tipo de dieta.",
+      "useInstead": "Botones de opción o un selector. Faro aún no los tiene."
+    },
+    {
+      "case": "Una acción que pasa una sola vez, como empezar un entrenamiento o borrar un dato.",
+      "useInstead": "Button."
+    },
+    {
+      "case": "Mostrar un estado que la persona no puede cambiar, como «Completado».",
+      "useInstead": "Badge."
+    },
+    {
+      "case": "Varios interruptores para decidir lo mismo en partes, como cada día de la semana.",
+      "useInstead": "Varias casillas. Faro aún no las tiene."
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto visible al lado del interruptor. Es su nombre accesible, y un clic en él también cambia el interruptor.",
+      "inherited": false
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "true si el interruptor está activado, como el atributo checked de HTML. Si lo controla la pantalla, va con onChange. Nunca isChecked.",
+      "inherited": true
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Si empieza activado cuando no lo controla la pantalla. Es el atributo de HTML.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Qué pasa cada vez que se activa o se desactiva, con un clic o con Espacio. El nuevo valor está en event.target.checked.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Desactiva el interruptor: no recibe el foco ni se puede cambiar. Conserva su valor.",
+      "inherited": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Nombre con el que se envía en un formulario, si lo hay.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del interruptor (el <input>).",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía el texto visible (label).",
+      "inherited": true
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: taparía el texto visible (label).",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el conjunto (interruptor y texto) en la pantalla. Va en el contenedor de fuera, no en el <input>.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      {
+        "name": "hover",
+        "description": "Con el ratón encima del interruptor o de su texto, el carril se oscurece: el borde gris pasa a gris oscuro si está desactivado, y el fondo de marca, a uno más oscuro si está activado. No cambia si está desactivado (disabled).",
+        "tokens": [
+          "component.switch.border.neutral.hover",
+          "component.switch.background.brand.hover"
+        ]
+      },
+      {
+        "name": "focus-visible",
+        "description": "Al llegar con el teclado, el carril muestra el anillo doble (focus-ring-switch). No aparece al hacer clic.",
+        "tokens": [
+          "component.switch.border.focus.default",
+          "component.switch.border.focus.inverted",
+          "component.switch.border-width.focus"
+        ]
+      }
+    ],
+    "authored": [
+      {
+        "name": "checked",
+        "prop": "checked",
+        "description": "Activado: el carril se rellena con el color de marca y el círculo, blanco, pasa a la derecha. Desactivado: carril blanco con borde gris y círculo gris a la izquierda. El estado no depende solo del color: también cambia la posición del círculo.",
+        "tokens": [
+          "component.switch.background.brand.default",
+          "component.switch.border.brand",
+          "component.switch.icon.brand.inverted"
+        ]
+      },
+      {
+        "name": "disabled",
+        "prop": "disabled",
+        "description": "Carril gris claro, borde gris claro, círculo y texto desactivados y cursor de prohibido. Conserva la posición del círculo. No recibe el foco.",
+        "tokens": [
+          "component.switch.background.neutral.disabled",
+          "component.switch.border.neutral.disabled",
+          "component.switch.icon.neutral.disabled",
+          "component.switch.text.neutral.disabled"
+        ]
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "label",
+      "optional": false,
+      "description": "Contenedor de fuera que une el interruptor y su texto: un clic en cualquier parte cambia el interruptor. Recibe className."
+    },
+    {
+      "part": "track",
+      "element": "span",
+      "optional": false,
+      "description": "Carril del interruptor, con el fondo, el borde, el radio y el anillo de foco."
+    },
+    {
+      "part": "control",
+      "element": "input",
+      "optional": false,
+      "description": "Casilla de HTML (type=\"checkbox\") con role=\"switch\", invisible y del tamaño del carril. Recibe el foco, el resto de props de HTML y el clic."
+    },
+    {
+      "part": "thumb",
+      "element": "span",
+      "optional": false,
+      "description": "Círculo que se mueve dentro del carril: a la izquierda desactivado, a la derecha activado. Es decorativo (aria-hidden)."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "Texto visible (label), a la derecha del carril."
+    }
+  ],
+  "tokens": [
+    "component.switch.background.neutral.default",
+    "component.switch.background.neutral.disabled",
+    "component.switch.background.brand.default",
+    "component.switch.background.brand.hover",
+    "component.switch.border.neutral.default",
+    "component.switch.border.neutral.hover",
+    "component.switch.border.neutral.disabled",
+    "component.switch.border.brand",
+    "component.switch.border.focus.default",
+    "component.switch.border.focus.inverted",
+    "component.switch.icon.neutral.default",
+    "component.switch.icon.neutral.disabled",
+    "component.switch.icon.brand.inverted",
+    "component.switch.text.neutral.default",
+    "component.switch.text.neutral.disabled",
+    "component.switch.border-width.default",
+    "component.switch.border-width.focus",
+    "component.switch.radius",
+    "component.switch.width",
+    "component.switch.height",
+    "component.switch.icon-size",
+    "component.switch.padding",
+    "component.switch.gap",
+    "component.switch.font-size.label",
+    "component.switch.line-height.label",
+    "component.switch.font-weight.label",
+    "component.switch.transition.duration",
+    "component.switch.transition.easing"
+  ],
+  "a11y": {
+    "role": "switch",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Llega al interruptor y muestra el anillo de foco doble en su carril. No llega si está desactivado."
+      },
+      {
+        "key": "Mayúsculas + Tab",
+        "action": "Vuelve al elemento anterior."
+      },
+      {
+        "key": "Espacio",
+        "action": "Activa o desactiva el interruptor (lo hace el navegador)."
+      }
+    ],
+    "notes": [
+      "Es una casilla de HTML (<input type=\"checkbox\">) con role=\"switch\": el lector de pantalla anuncia «interruptor, activado» o «desactivado». El navegador ya le da el foco, el cambio con Espacio y el envío en un formulario.",
+      "Enter no lo cambia, igual que una casilla de HTML: Enter envía el formulario en el que está, si lo hay.",
+      "Nombre accesible (regla 3): es siempre su label visible, porque el <input> va dentro de la <label>. TypeScript da error si falta el label o si se pone aria-label o aria-labelledby. Un texto vacío lo avisa la consola al desarrollar («Faro · Switch»).",
+      "Lector de pantalla (regla 4): el círculo es decorativo y está oculto. El estado lo anuncia el propio control.",
+      "El estado no depende solo del color: el círculo cambia de lado, además de cambiar el color del carril.",
+      "Teclado (regla 2): el anillo lo pinta el carril cuando su <input> tiene el foco del teclado (focus-visible). Pasa su historia Teclado: Tab, Espacio, el foco visible y el interruptor desactivado, que se salta.",
+      "Contraste (regla 1): el borde y el círculo del interruptor desactivado, sobre blanco, y el carril de marca, sobre el fondo de la pantalla, tienen 3:1 o más; el círculo blanco sobre el carril de marca, también. El texto tiene 4,5:1 o más. Lo desactivado está exento.",
+      "Zona táctil (regla 5): el carril mide 48 × 24 px, y un clic en el texto también lo cambia, así que la zona que responde es todo el conjunto."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una lista o en una rejilla.",
+      "Si lo controla la pantalla (checked con onChange) o no (defaultChecked).",
+      "Los atributos de HTML de la casilla: name, value, required…"
+    ],
+    "mustEscalateToDS": [
+      "Un tamaño, un color o un estado nuevo, o poner el texto a la izquierda.",
+      "Un texto de ayuda debajo, o iconos dentro del carril.",
+      "Cualquier color, medida, radio, borde, texto o anillo de foco: se cambian en los tokens component.switch.",
+      "Cómo toma su nombre accesible o qué teclas lo cambian.",
+      "Un interruptor sin texto visible.",
+      "Cambiar sus colores o medidas desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Úsalo para lo que se aplica al momento: si se activa, ya está activado, sin pulsar Guardar.",
+      "Un texto que diga qué se activa, sin la palabra «activar»: el interruptor ya dice si está encendido.",
+      "Si la opción se guarda en el servidor, cambia el interruptor al momento y, si falla, vuelve a su valor y avisa con un Toast.",
+      "Si hay varios, ponlos en una lista, uno debajo de otro, con el mismo hueco entre ellos."
+    ],
+    "dont": [
+      "No lo uses en un formulario que se envía con un botón: ahí va una casilla.",
+      "No pongas «Sí» o «No», «On» u «Off» al lado: el carril y el círculo ya lo dicen.",
+      "No pidas confirmación al activarlo: si hace algo que no se puede deshacer, es un Button.",
+      "No escribas el texto como una pregunta («¿Quieres recordatorios?»)."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "guidance": "Una Card puede agrupar varios interruptores de un mismo tema, como los avisos de la app, con su heading arriba."
+      },
+      {
+        "with": "Toast",
+        "guidance": "Si el cambio falla al guardarse, el interruptor vuelve a su valor y un Toast error explica qué ha pasado."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "El texto nombra lo que se activa, en positivo, con mayúscula solo en la primera letra y sin punto final: «Recordatorios de la medicación».",
+      "Corto: una línea, de dos a cinco palabras.",
+      "Sin «Activar» ni «Desactivar» delante, porque el texto no cambia con el estado.",
+      "Sin negaciones: «Avisos por correo», no «No recibir avisos por correo»."
+    ],
+    "maxLength": 40,
+    "examples": [
+      {
+        "correct": "Recordatorios de la medicación",
+        "incorrect": "Activar recordatorios",
+        "why": "Cuando ya está activado, «Activar» confunde: el texto nombra la opción, y el interruptor dice si está encendida."
+      },
+      {
+        "correct": "Avisos por correo",
+        "incorrect": "No quiero recibir avisos por correo",
+        "why": "Con una negación, activarlo quiere decir «no»: es difícil de entender."
+      }
+    ]
+  }
+}

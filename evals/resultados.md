@@ -38,7 +38,8 @@ Todas las cuentas se hacen por encargo y por bloque, solo con los intentos revis
 
 | Columna | Cómo se calcula |
 |---|---|
-| **Commit** | El commit del que salen los intentos del bloque (`commit` en `resultados.json`). |
+| **De qué rama sale** | El `branch` del bloque en `resultados.json`: `antes` o `main`. |
+| **Commit** | El commit del que salen los intentos del bloque (`commit` de cada intento de `runs`). |
 | **Contra qué se corrige** | El commit de `main` con el que se han corregido (`checkedAgainst`). Es el mismo en los dos bloques. |
 | **Modelo** | El modelo de los intentos (`model`). Si hubiera más de uno, se dice cuáles. |
 | **Fecha** | El día en que se pasaron los intentos del bloque, o el primero y el último si fueron varios. |

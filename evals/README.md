@@ -69,7 +69,7 @@ Cada encargo se pasa **5 veces desde la rama `antes`** y **5 veces desde `main`*
 
 ### 4. Apunta los resultados
 
-- Cada intento corregido se añade a `resultados.json`, en `before` o en `after` (el formato está abajo).
+- Cada intento corregido se añade a `resultados.json`, en `runs` de su bloque: `before` o `after` (el formato está abajo).
 - Con esos datos se rellenan las tablas de `resultados.md`, que explica cómo se calcula cada columna.
 - **Solo cuentan los intentos con `humanReviewed: true`.**
 - Los resultados se suben en una rama propia y con una PR, como cualquier otro cambio.
@@ -89,31 +89,35 @@ Así ningún intento puede aprender de otro.
 {
   "runsPerPrompt": 5,
   "prompts": ["01-recordatorios", "02-perfil", "03-cancelar-cita", "04-conocer-el-ds"],
-  "before": [
-    {
-      "prompt": "03-cancelar-cita",
-      "run": 2,
-      "branch": "eval/before/03-cancelar-cita-2",
-      "commit": "<commit del que sale el intento>",
-      "checkedAgainst": "<commit de main con el que se corrige>",
-      "model": "<identificador del modelo>",
-      "passed": false,
-      "checklistPassed": [2, 3, 5],
-      "durationSeconds": 214,
-      "costUsd": 0.41,
-      "humanReviewed": true,
-      "notes": "Coste estimado con la fórmula del README: … Falla el punto 1 porque…"
-    }
-  ],
-  "after": []
+  "before": {
+    "branch": "antes",
+    "runs": [
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 2,
+        "branch": "eval/before/03-cancelar-cita-2",
+        "commit": "<commit del que sale el intento>",
+        "checkedAgainst": "<commit de main con el que se corrige>",
+        "model": "<identificador del modelo>",
+        "passed": false,
+        "checklistPassed": [2, 3, 5],
+        "durationSeconds": 214,
+        "costUsd": 0.41,
+        "humanReviewed": true,
+        "notes": "Coste estimado con la fórmula del README: … Falla el punto 1 porque…"
+      }
+    ]
+  },
+  "after": { "branch": "main", "runs": [] }
 }
 ```
 
 | Campo | Qué guarda |
 |---|---|
+| `before` y `after` | Los dos bloques. Cada uno tiene `branch`, la rama de la que salen sus intentos (`antes` o `main`), y `runs`, la lista de sus intentos. Los campos de abajo son los de cada intento de `runs`. |
 | `prompt` | El encargo, con el nombre de su archivo sin `.md`. |
 | `run` | El número del intento, del 1 al 5. |
-| `branch` | La rama del intento. |
+| `branch` | La rama del intento, no la del bloque: `eval/<bloque>/<encargo>-<intento>`. |
 | `commit` | El commit del que sale el intento (de `antes` o de `main`). |
 | `checkedAgainst` | El commit de `main` con el que se ha corregido. |
 | `model` | El modelo que ha hecho el intento. |

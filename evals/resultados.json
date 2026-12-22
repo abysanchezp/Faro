@@ -1,6 +1,0 @@
-{
-  "runsPerPrompt": 5,
-  "prompts": ["01-recordatorios", "02-perfil", "03-cancelar-cita", "04-conocer-el-ds"],
-  "before": { "branch": "antes", "runs": [] },
-  "after": { "branch": "main", "runs": [] }
-}

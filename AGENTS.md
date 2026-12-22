@@ -24,6 +24,7 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 - **Imports:** los componentes se importan siempre desde `@/components`, nunca desde su archivo suelto ni con rutas relativas: `import { Button, type ButtonProps } from '@/components'`. El alias `@` apunta a `src/`.
 - **Pruebas:** las de lógica comprueban cada prop y cada estado del contrato. Las de teclado y accesibilidad van en las historias de Storybook.
 - **Dependencias:** si cambias `package.json`, actualiza también `package-lock.json` (con `npm install`) en la misma PR.
+- **Evals:** `evals/` solo se lee para corregir, nunca al construir. Si estás haciendo un encargo, no abras esa carpeta.
 - **Pendientes:** si encuentras algo que no vas a arreglar, apúntalo en [docs/pendientes.md](docs/pendientes.md); si arreglas un punto, quítalo en la misma PR.
 
 ## Antes de escribir código
@@ -78,6 +79,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/figma-map.md`: qué propiedad de Figma le toca a cada prop y las capas de cada componente. Lo genera `npm run figma-map`. No se edita a mano.
 - `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
 - `docs/pendientes.md`: lo que queda por resolver.
+- `evals/`: los evals que miden cuántas veces acierta Claude con Faro, con sus encargos, sus checklists y sus resultados. `evals/README.md` dice cómo se pasan.
 - `scripts/`: los generadores de tokens, de contraste y del mapa de Figma.
 - `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, `components-to-figma`, cada componente; `ds-a11y-checker` revisa y arregla la accesibilidad de un componente o de una pantalla, y `ds-component-creator` crea un componente nuevo de principio a fin.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.

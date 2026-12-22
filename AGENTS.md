@@ -66,7 +66,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `src/components/`: los componentes, con sus historias, sus pruebas e `index.ts`, que los exporta.
 - `src/screens/`: las pantallas de ejemplo; `src/App.tsx` las carga en su menú.
 - `src/pages/Tailwind.tsx`: página de consulta de la escala de Tailwind.
-- `src/stories/`: las páginas de fundamentos de Storybook y sus ayudas.
+- `src/stories/`: las páginas de fundamentos de Storybook, la página Datos/Evals y sus ayudas.
 - `src/styles/`: el CSS que genera `npm run tokens`. No se edita a mano.
 - `tokens/tokens.json`: los tokens. `tokens/README.md` dice cómo se nombran y se usan.
 - `tokens/contrast-pairs.json`: las parejas de colores que comprueba `npm run contrast`.

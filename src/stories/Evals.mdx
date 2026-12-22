@@ -1,0 +1,28 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { EvalLegend, EvalPrompts, EvalTotals } from './Evals'
+
+<Meta title="Datos/Evals" />
+
+# Evals
+
+Cuántas veces acierta Claude con Faro, **antes** (sin las reglas del design system, rama `antes`) y **después** (con ellas, rama `main`). Esta página lee `evals/resultados.json` y los encargos de `evals/prompts/`, y no copia ningún dato: si cambian, cambia la página. Cómo se pasan los intentos y cómo se calcula cada cuenta está en `evals/README.md` y en `evals/resultados.md`.
+
+**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Cada encargo se pasa 5 veces en cada bloque (`runsPerPrompt`), así que cada barra tiene una casilla por intento:
+
+<Unstyled>
+  <EvalLegend />
+</Unstyled>
+
+## Por encargo
+
+<Unstyled>
+  <EvalPrompts />
+</Unstyled>
+
+## Total de cada bloque
+
+Las mismas cuentas, sumando los intentos de todos los encargos.
+
+<Unstyled>
+  <EvalTotals />
+</Unstyled>

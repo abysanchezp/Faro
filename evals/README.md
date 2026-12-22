@@ -71,6 +71,7 @@ Cada encargo se pasa **5 veces desde la rama `antes`** y **5 veces desde `main`*
 
 - Cada intento corregido se añade a `resultados.json`, en `runs` de su bloque: `before` o `after` (el formato está abajo).
 - Con esos datos se rellenan las tablas de `resultados.md`, que explica cómo se calcula cada columna.
+- La página **Datos/Evals** de Storybook lee `resultados.json` y los encargos de `prompts/`, y enseña las mismas cuentas en barras y tablas. No hay que tocarla: cambia sola con los datos.
 - **Solo cuentan los intentos con `humanReviewed: true`.**
 - Los resultados se suben en una rama propia y con una PR, como cualquier otro cambio.
 

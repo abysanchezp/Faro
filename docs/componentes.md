@@ -10,6 +10,7 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Dialog | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | FieldMessage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Input | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Toast | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 

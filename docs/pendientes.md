@@ -31,7 +31,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 - **Dialog no bloquea el desplazamiento de la página de detrás.** Con el diálogo abierto, la rueda del ratón o el dedo pueden mover lo de detrás, aunque no se pueda usar.
 - **Faltan componentes:**
   - los de la pantalla del asistente y de la pantalla «después»;
-  - los que citan los contratos como alternativa y aún no existen: enlace (Link), interruptor y casilla, selector y contador.
+  - los que citan los contratos como alternativa y aún no existen: enlace (Link), casilla, selector y contador.
 
 ## Skills
 

@@ -1,6 +1,6 @@
 ---
 name: ds-a11y-checker
-description: Revisa la accesibilidad de un componente de src/components o de una pantalla de src/screens con cuatro reglas de docs/accesibilidad.md (contraste, teclado y foco visible, nombre accesible, y encabezados en orden y texto alternativo), da un informe por regla y arregla lo que falle. Úsala cuando alguien pida revisar, auditar o comprobar la accesibilidad de un componente o de una pantalla, antes de dar por terminado un componente o una pantalla nuevos, o antes de abrir su PR. No sirve para la zona táctil (regla 5), ni para el contenido o los criterios que docs/accesibilidad.md deja fuera, ni para revisar Figma.
+description: Revisa la accesibilidad de un componente de src/components o de una pantalla de src/screens con las cinco reglas de docs/accesibilidad.md, agrupadas en cuatro puntos (contraste; teclado, foco visible y zona táctil; nombre accesible; y encabezados en orden y texto alternativo), da un informe por regla y arregla lo que falle. Úsala cuando alguien pida revisar, auditar o comprobar la accesibilidad de un componente o de una pantalla, antes de dar por terminado un componente o una pantalla nuevos, o antes de abrir su PR. No sirve para el contenido o los criterios que docs/accesibilidad.md deja fuera, ni para revisar Figma.
 ---
 
 # ds-a11y-checker
@@ -10,12 +10,11 @@ Revisa un componente o una pantalla de Faro con las reglas de accesibilidad del 
 ## Alcance
 
 - **Revisa una cosa cada vez:** un componente de `src/components/` (con sus historias) o una pantalla de `src/screens/`. Si piden revisar varias, se hace un informe para cada una.
-- **Cuatro reglas de [docs/accesibilidad.md](../../../docs/accesibilidad.md),** con sus checklists:
+- **Las cinco reglas de [docs/accesibilidad.md](../../../docs/accesibilidad.md),** con sus checklists, en cuatro puntos:
   1. **Contraste** (regla 1).
-  2. **Teclado y foco visible** (regla 2).
+  2. **Teclado, foco visible y zona táctil** (reglas 2 y 5). Van juntas porque la historia `Teclado` comprueba las dos: mide cada elemento al que llega con Tab.
   3. **Nombre accesible** (regla 3).
   4. **Encabezados en orden y texto alternativo** (regla 4, lectura con lector de pantalla).
-- **No revisa la zona táctil** (regla 5). Si la herramienta automática la marca, se apunta en el informe como «fuera de esta revisión», sin arreglarla.
 - **No revisa lo que `docs/accesibilidad.md` deja fuera** (su tabla «Lo que este design system no cubre»): ampliar el texto, movimiento reducido, lenguaje sencillo…
 - **Revisa el código y lo que se ve en el navegador,** no Figma.
 - **`src/screens/antes.tsx` no se arregla nunca:** se guarda tal cual como ejemplo del estado anterior a las reglas ([ADR-001](../../../docs/adr/001-alcance.md)). Se puede revisar para enseñar sus fallos, pero solo se informa.
@@ -30,9 +29,9 @@ Revisa un componente o una pantalla de Faro con las reglas de accesibilidad del 
   - un componente: `src/components/<Componente>.tsx`, sus historias `<Componente>.stories.tsx` y su contrato `contracts/<componente>.json` (sobre todo `a11y`, `states` y `anatomy`);
   - una pantalla: `src/screens/<pantalla>.tsx` y los componentes que usa.
 - **`docs/tokens.md`:** las clases de cada token, para saber qué color pinta cada clase y si es un token de Faro.
-- **`tokens/tokens.json`:** la `$description` de cada color, que dice su contraste.
+- **`tokens/tokens.json`:** la `$description` de cada color, que dice su contraste, y `size.control`, las alturas de los controles (32, 40 y 48 px).
 - **`tokens/contrast-pairs.json` y `docs/contraste.md`:** qué parejas de color se comprueban y su resultado.
-- **`src/stories/keyboard.ts`:** las ayudas de la historia `Teclado` (`tabTo`, `tabOut`, `expectFocusVisible`).
+- **`src/stories/keyboard.ts`:** las ayudas de la historia `Teclado` (`tabTo`, `tabOut`, `expectFocusVisible`, `expectMinTargetSize`).
 - **`.storybook/preview.ts`:** la configuración del panel Accessibility.
 
 ## Pasos
@@ -57,7 +56,7 @@ Con Playwright (ya instalado), abre cada historia del componente, o la pantalla,
   | Regla | Fallos de axe |
   |---|---|
   | 1. Contraste | `color-contrast` |
-  | 2. Teclado y foco visible | `tabindex`, `nested-interactive`, `scrollable-region-focusable`, `aria-hidden-focus`, `focus-order-semantics` |
+  | 2. Teclado, foco visible y zona táctil | `tabindex`, `nested-interactive`, `scrollable-region-focusable`, `aria-hidden-focus`, `focus-order-semantics`, `target-size` |
   | 3. Nombre accesible | `button-name`, `link-name`, `label`, `input-button-name`, `aria-input-field-name`, `select-name`, `label-content-name-mismatch` |
   | 4. Encabezados y texto alternativo | `heading-order`, `page-has-heading-one`, `empty-heading`, `image-alt`, `svg-img-alt`, `role-img-alt` |
 
@@ -71,7 +70,7 @@ axe no lo ve todo: encuentra los fallos que se pueden medir. Los pasos 3 a 6 rev
 - **Lo desactivado está exento:** no se cuenta como fallo.
 - **Si una pareja no llega al mínimo,** el arreglo es cambiar de token por otro que ya cumpla. Si ninguno cumple, no se cambia el valor de un token: se propone (paso 7).
 
-### 4. Regla 2 · Teclado y foco visible
+### 4. Reglas 2 y 5 · Teclado, foco visible y zona táctil
 
 - **Todo lo que se pulsa es un elemento nativo:** `<button>`, `<a href>` o un campo, o un componente de Faro que lo sea. Ningún `<div>` o `<span>` con `onClick`.
 - **No hay `tabIndex` mayor que 0,** y Tab recorre todo en el orden de lectura.
@@ -79,7 +78,10 @@ axe no lo ve todo: encuentra los fallos que se pueden medir. Los pasos 3 a 6 rev
 - **Lo que se abre encima se cierra con Esc,** y al cerrarse el foco vuelve a donde estaba.
 - **Lo que está cargando no pierde el foco:** se bloquea con `aria-disabled`, no con `disabled`.
 - **Un componente tiene su historia `Teclado`:** recorre con `tabTo` cada parte que se usa, en orden, y acaba con `tabOut`. Si falta, créala con las ayudas de `src/stories/keyboard.ts`. Ábrela y comprueba que pasa: en el panel Interactions de Storybook, o con Playwright (si la historia falla, Storybook enseña el error en lugar de la historia).
-- **En una pantalla,** recorre con Tab de arriba abajo con Playwright y comprueba en cada paso, con `expectFocusVisible` o a mano, que el foco se ve y que el orden es el de lectura.
+- **En una pantalla,** recorre con Tab de arriba abajo con Playwright y comprueba en cada paso, con `expectFocusVisible` o a mano, que el foco se ve, que el orden es el de lectura y que el elemento mide al menos 24 × 24 px.
+- **Todo lo que se pulsa mide al menos 24 × 24 px,** contando todo el área que responde, no solo el icono. Los botones y campos usan los tamaños de Faro (`sm`, `md` o `lg`), que salen de `size.control`, y las acciones principales en el móvil, `md` o `lg`.
+- **Entre dos elementos que se pulsan hay separación,** con los tokens `space` o los `gap` de cada componente: si uno mide menos de 24 px, un círculo de 24 px a su alrededor no toca a su vecino.
+- **Nada que no sea un control responde al toque:** un icono suelto, una `Badge` o un texto con `onClick` es un fallo; si hace falta pulsarlo, se usa un `Button`.
 
 ### 5. Regla 3 · Nombre accesible
 
@@ -126,7 +128,7 @@ axe no lo ve todo: encuentra los fallos que se pueden medir. Los pasos 3 a 6 rev
   | Regla | Estado | Fallos | Arreglados | Por decidir |
   |---|---|---|---|---|
   | 1. Contraste | ✅ / ❌ | 0 | 0 | 0 |
-  | 2. Teclado y foco visible | … | … | … | … |
+  | 2. Teclado, foco visible y zona táctil | … | … | … | … |
   | 3. Nombre accesible | … | … | … | … |
   | 4. Encabezados y texto alternativo | … | … | … | … |
 
@@ -137,7 +139,7 @@ axe no lo ve todo: encuentra los fallos que se pueden medir. Los pasos 3 a 6 rev
   ```
 
   - **Estado ✅** si no queda ningún fallo; **❌** si queda alguno, aunque sea uno por decidir.
-  - Al final, **«Fuera de esta revisión»**: lo que axe ha marcado de otras reglas (por ejemplo, `target-size`), sin arreglar.
+  - Al final, **«Fuera de esta revisión»**: lo que axe ha marcado fuera de estas reglas (por ejemplo, `landmark-one-main` o `region`), sin arreglar.
   - Explicado sin jerga, para que lo entienda alguien que no programa.
 - **Si hay arreglos:** en una rama y con una PR, con el informe en la descripción y la lista de lo que queda por decidir.
 - **Lo que queda por decidir** y no se va a resolver en esta PR se apunta en [docs/pendientes.md](../../../docs/pendientes.md).
@@ -148,9 +150,10 @@ Antes de terminar, comprueba:
 
 - [ ] Se ha revisado todo lo que se ve: cada historia del componente, o la pantalla entera, también en foco, error, desactivado y abierto.
 - [ ] axe se ha pasado con `target-size` y `label-content-name-mismatch` activadas, y cada fallo está en su regla o en «fuera de esta revisión».
-- [ ] Las cuatro reglas tienen su sección en el informe, con estado, fallos y arreglo, aunque no haya fallos.
+- [ ] Los cuatro puntos tienen su sección en el informe, con estado, fallos y arreglo, aunque no haya fallos.
 - [ ] Ningún color está escrito a mano y cada pareja de color que se usa está en `docs/contraste.md` y pasa.
 - [ ] Tab llega a todo, en orden, con el anillo doble visible; el componente tiene una historia `Teclado` que pasa.
+- [ ] Todo lo que se pulsa mide al menos 24 × 24 px, tiene separación con su vecino y es un control de verdad.
 - [ ] Cada botón, enlace y campo tiene un nombre que dice qué hace.
 - [ ] Los encabezados van en orden, los iconos e imágenes con significado tienen texto alternativo y los decorativos están ocultos.
 - [ ] Los arreglos usan solo tokens, componentes y nombres del prop map, y no se ha tocado `src/screens/antes.tsx`.

@@ -20,8 +20,9 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `focus-ring-button` | `component.button.border.focus.default` | `component.button.border.focus.inverted` | `component.button.border-width.focus` |
 | `focus-ring-input` | `component.input.border.focus.default` | `component.input.border.focus.inverted` | `component.input.border-width.focus` |
 | `focus-ring-textarea` | `component.textarea.border.focus.default` | `component.textarea.border.focus.inverted` | `component.textarea.border-width.focus` |
+| `focus-ring-switch` | `component.switch.border.focus.default` | `component.switch.border.focus.inverted` | `component.switch.border-width.focus` |
 
-## Semánticos (117)
+## Semánticos (120)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -131,6 +132,9 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.size.icon.md` | `size-size-icon-md` | `--semantic-size-icon-md` |
 | `semantic.size.icon.lg` | `size-size-icon-lg` | `--semantic-size-icon-lg` |
 | `semantic.size.icon-container` | `size-size-icon-container` | `--semantic-size-icon-container` |
+| `semantic.size.toggle.width` | `size-size-toggle-width` | `--semantic-size-toggle-width` |
+| `semantic.size.toggle.height` | `size-size-toggle-height` | `--semantic-size-toggle-height` |
+| `semantic.size.toggle.thumb` | `size-size-toggle-thumb` | `--semantic-size-toggle-thumb` |
 | `semantic.size.container.sm` | `max-w-size-container-sm` | `--semantic-size-container-sm` |
 | `semantic.size.container.md` | `max-w-size-container-md` | `--semantic-size-container-md` |
 | `semantic.elevation.sm` | `shadow-elevation-sm` | `--semantic-elevation-sm` |
@@ -143,7 +147,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.motion.easing.standard` | `ease-motion-standard` | `--semantic-motion-easing-standard` |
 | `semantic.motion.easing.linear` | `ease-motion-linear` | `--semantic-motion-easing-linear` |
 
-## Componentes (230)
+## Componentes (258)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -377,3 +381,31 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.toast.font-weight.message` | `text-toast-message` | `--component-toast-font-weight-message` |
 | `component.toast.icon-stroke` | `stroke-width-toast-icon-stroke` | `--component-toast-icon-stroke` |
 | `component.toast.elevation` | `shadow-toast-elevation` | `--component-toast-elevation` |
+| `component.switch.background.neutral.default` | `bg-switch-background-neutral` | `--component-switch-background-neutral-default` |
+| `component.switch.background.neutral.disabled` | `bg-switch-background-neutral-disabled` | `--component-switch-background-neutral-disabled` |
+| `component.switch.background.brand.default` | `bg-switch-background-brand` | `--component-switch-background-brand-default` |
+| `component.switch.background.brand.hover` | `bg-switch-background-brand-hover` | `--component-switch-background-brand-hover` |
+| `component.switch.border.neutral.default` | `border-switch-border-neutral` | `--component-switch-border-neutral-default` |
+| `component.switch.border.neutral.hover` | `border-switch-border-neutral-hover` | `--component-switch-border-neutral-hover` |
+| `component.switch.border.neutral.disabled` | `border-switch-border-neutral-disabled` | `--component-switch-border-neutral-disabled` |
+| `component.switch.border.brand` | `border-switch-border-brand` | `--component-switch-border-brand` |
+| `component.switch.border.focus.default` | `outline-switch-border-focus` | `--component-switch-border-focus-default` |
+| `component.switch.border.focus.inverted` | `outline-switch-border-focus-inverted` | `--component-switch-border-focus-inverted` |
+| `component.switch.icon.neutral.default` | `text-switch-icon-neutral` | `--component-switch-icon-neutral-default` |
+| `component.switch.icon.neutral.disabled` | `text-switch-icon-neutral-disabled` | `--component-switch-icon-neutral-disabled` |
+| `component.switch.icon.brand.inverted` | `text-switch-icon-brand-inverted` | `--component-switch-icon-brand-inverted` |
+| `component.switch.text.neutral.default` | `text-switch-text-neutral` | `--component-switch-text-neutral-default` |
+| `component.switch.text.neutral.disabled` | `text-switch-text-neutral-disabled` | `--component-switch-text-neutral-disabled` |
+| `component.switch.border-width.default` | `border-width-switch-border-width` | `--component-switch-border-width-default` |
+| `component.switch.border-width.focus` | `outline-width-switch-border-width-focus` | `--component-switch-border-width-focus` |
+| `component.switch.radius` | `rounded-switch-radius` | `--component-switch-radius` |
+| `component.switch.width` | `w-switch-width` | `--component-switch-width` |
+| `component.switch.height` | `h-switch-height` | `--component-switch-height` |
+| `component.switch.icon-size` | `size-switch-icon-size` | `--component-switch-icon-size` |
+| `component.switch.padding` | `p-switch-padding` | `--component-switch-padding` |
+| `component.switch.gap` | `gap-switch-gap` | `--component-switch-gap` |
+| `component.switch.font-size.label` | `text-switch-label` | `--component-switch-font-size-label` |
+| `component.switch.line-height.label` | `text-switch-label` | `--component-switch-line-height-label` |
+| `component.switch.font-weight.label` | `text-switch-label` | `--component-switch-font-weight-label` |
+| `component.switch.transition.duration` | `duration-switch-transition` | `--component-switch-transition-duration` |
+| `component.switch.transition.easing` | `ease-switch-transition` | `--component-switch-transition-easing` |

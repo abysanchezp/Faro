@@ -319,6 +319,10 @@
 
   --semantic-size-icon-container: var(--primitive-spacing-1000);
 
+  --semantic-size-toggle-width: var(--primitive-spacing-1200);
+  --semantic-size-toggle-height: var(--primitive-spacing-600);
+  --semantic-size-toggle-thumb: var(--primitive-spacing-400);
+
   --semantic-size-container-sm: var(--primitive-container-100);
   --semantic-size-container-md: var(--primitive-container-200);
 
@@ -673,4 +677,47 @@
   --component-toast-icon-stroke: var(--semantic-stroke-width-default);
 
   --component-toast-elevation: var(--semantic-elevation-lg);
+
+  --component-switch-background-neutral-default: var(--semantic-color-background-neutral-default);
+  --component-switch-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
+  --component-switch-background-brand-default: var(--semantic-color-background-brand-default);
+  --component-switch-background-brand-hover: var(--semantic-color-background-brand-hover);
+
+  --component-switch-border-neutral-default: var(--semantic-color-border-neutral-strong);
+  --component-switch-border-neutral-hover: var(--semantic-color-border-neutral-hover);
+  --component-switch-border-neutral-disabled: var(--semantic-color-border-neutral-default);
+  --component-switch-border-brand: var(--semantic-color-border-brand);
+  --component-switch-border-focus-default: var(--semantic-color-border-focus-default);
+  --component-switch-border-focus-inverted: var(--semantic-color-border-focus-inverted);
+
+  --component-switch-icon-neutral-default: var(--semantic-color-icon-neutral-subtle);
+  --component-switch-icon-neutral-disabled: var(--semantic-color-icon-neutral-disabled);
+  --component-switch-icon-brand-inverted: var(--semantic-color-icon-brand-inverted);
+
+  --component-switch-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-switch-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
+
+  --component-switch-border-width-default: var(--semantic-border-width-strong);
+  --component-switch-border-width-focus: var(--semantic-border-width-focus);
+
+  --component-switch-radius: var(--semantic-radius-full);
+
+  --component-switch-width: var(--semantic-size-toggle-width);
+
+  --component-switch-height: var(--semantic-size-toggle-height);
+
+  --component-switch-icon-size: var(--semantic-size-toggle-thumb);
+
+  --component-switch-padding: var(--semantic-space-2xs);
+
+  --component-switch-gap: var(--semantic-space-md);
+
+  --component-switch-font-size-label: var(--semantic-font-size-body);
+
+  --component-switch-line-height-label: var(--semantic-line-height-body);
+
+  --component-switch-font-weight-label: var(--semantic-font-weight-body);
+
+  --component-switch-transition-duration: var(--semantic-motion-duration-fast);
+  --component-switch-transition-easing: var(--semantic-motion-easing-standard);
 }

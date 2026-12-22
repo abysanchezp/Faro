@@ -79,7 +79,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
 - `docs/pendientes.md`: lo que queda por resolver.
 - `scripts/`: los generadores de tokens, de contraste y del mapa de Figma.
-- `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, `components-to-figma`, cada componente, y `ds-a11y-checker` revisa y arregla la accesibilidad de un componente o de una pantalla.
+- `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, `components-to-figma`, cada componente; `ds-a11y-checker` revisa y arregla la accesibilidad de un componente o de una pantalla, y `ds-component-creator` crea un componente nuevo de principio a fin.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
 - `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
 - `figma/components.json`: los componentes que hay en Figma, con su ID, su clave y sus propiedades. Lo escribe la skill `components-to-figma`.

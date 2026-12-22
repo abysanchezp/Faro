@@ -1,79 +1,91 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-// Historia provisional del paso 4 de ds-component-creator: vista previa de Switch montada
-// con la anatomía de contracts/switch.json y sus tokens reales, antes de construir el componente.
-// Se sustituye por las historias definitivas en el paso 6.
+import { expect, fn, userEvent } from 'storybook/test'
+import { expectFocusVisible, expectMinTargetSize, tabOut, tabTo } from '../stories/keyboard'
+import { Button, Switch } from '@/components'
 
 const meta = {
   title: 'Componentes/Switch',
-} satisfies Meta
+  component: Switch,
+  args: { label: 'Recordatorios de la medicación', onChange: fn() },
+} satisfies Meta<typeof Switch>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-interface PreviewProps {
-  name: string
-  checked?: boolean
-  hover?: boolean
-  focus?: boolean
-  disabled?: boolean
+/** Interruptor por defecto, desactivado. Pulsa en él o en su texto para cambiarlo. */
+export const PorDefecto: Story = {}
+
+/** Estado checked: carril de marca y círculo blanco a la derecha. */
+export const Activado: Story = {
+  args: { defaultChecked: true },
 }
 
-// Cada estado se pinta con las clases que tendrá el componente. El ratón encima y el foco
-// se simulan con las mismas clases, sin hover: ni focus-visible:, para verlos a la vez.
-function Preview({ name, checked = false, hover = false, focus = false, disabled = false }: PreviewProps) {
-  const track = disabled
-    ? 'bg-switch-background-neutral-disabled border-switch-border-neutral-disabled'
-    : checked
-      ? `border-switch-border-brand ${hover ? 'bg-switch-background-brand-hover' : 'bg-switch-background-brand'}`
-      : `bg-switch-background-neutral ${hover ? 'border-switch-border-neutral-hover' : 'border-switch-border-neutral'}`
-  const thumb = disabled
-    ? 'text-switch-icon-neutral-disabled'
-    : checked
-      ? 'text-switch-icon-brand-inverted'
-      : 'text-switch-icon-neutral'
-  return (
-    <div className="flex flex-col items-start gap-space-sm">
-      <label className={`inline-flex items-center gap-switch-gap ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
-        <span
-          className={[
-            'relative inline-flex h-switch-height w-switch-width shrink-0 items-center rounded-switch-radius border-solid border-width-switch-border-width p-switch-padding transition-colors duration-switch-transition ease-switch-transition',
-            checked ? 'justify-end' : 'justify-start',
-            focus ? 'focus-ring-switch' : '',
-            track,
-          ].join(' ')}
-        >
-          <input
-            type="checkbox"
-            role="switch"
-            checked={checked}
-            disabled={disabled}
-            readOnly
-            className="absolute inset-0 m-0 cursor-pointer opacity-0 disabled:cursor-not-allowed"
-          />
-          <span aria-hidden="true" className={`size-switch-icon-size rounded-switch-radius bg-current ${thumb}`} />
-        </span>
-        <span className={`text-switch-label ${disabled ? 'text-switch-text-neutral-disabled' : 'text-switch-text-neutral'}`}>
-          Recordatorios de la medicación
-        </span>
-      </label>
-      <span className="text-caption text-text-neutral-subtle">{name}</span>
-    </div>
-  )
-}
-
-/** Vista previa provisional con todos los estados del contrato, uno al lado de otro. */
-export const VistaPrevia: Story = {
-  render: () => (
-    <div className="grid grid-cols-2 gap-space-xl p-space-md">
-      <Preview name="Por defecto (desactivado)" />
-      <Preview name="Activado (checked)" checked />
-      <Preview name="Ratón encima" hover />
-      <Preview name="Ratón encima, activado" checked hover />
-      <Preview name="Foco con teclado" focus />
-      <Preview name="Foco con teclado, activado" checked focus />
-      <Preview name="Desactivado (disabled)" disabled />
-      <Preview name="Desactivado y activado" checked disabled />
+/** Estado disabled, apagado y encendido: no recibe el foco ni se puede cambiar. */
+export const Desactivado: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-space-md">
+      <Switch {...args} disabled label="Avisos por correo" />
+      <Switch {...args} disabled defaultChecked label="Recordatorios de la medicación" />
     </div>
   ),
+}
+
+/** La pantalla controla el valor con checked y onChange, y lo usa para otras cosas. */
+export const Controlado: Story = {
+  render: function Render(args) {
+    const [checked, setChecked] = useState(true)
+    return (
+      <div className="flex flex-col items-start gap-space-sm">
+        <Switch {...args} checked={checked} onChange={(event) => setChecked(event.target.checked)} />
+        <p className="text-body text-text-neutral-subtle">
+          {checked ? 'Te avisaremos a la hora de cada toma.' : 'No recibirás recordatorios.'}
+        </p>
+      </div>
+    )
+  },
+}
+
+/** Varios interruptores, uno debajo de otro y con el mismo hueco. */
+export const Lista: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-space-md">
+      <Switch {...args} defaultChecked label="Recordatorios de la medicación" />
+      <Switch {...args} label="Recordatorio de entrenamiento" />
+      <Switch {...args} label="Avisos por correo" />
+    </div>
+  ),
+}
+
+/**
+ * Teclado (regla 2 de docs/accesibilidad.md): Tab llega al interruptor con el anillo doble visible,
+ * Espacio lo cambia, Enter no lo cambia y el interruptor desactivado se salta.
+ */
+export const Teclado: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-space-md">
+      <Switch {...args} label="Recordatorios de la medicación" />
+      <Switch {...args} disabled label="Avisos por correo" />
+      <Button size="sm">Guardar</Button>
+    </div>
+  ),
+  play: async ({ canvas, args }) => {
+    const reminders = canvas.getByRole('switch', { name: 'Recordatorios de la medicación' })
+    // La casilla invisible queda dentro del borde del carril (44 × 20 px), pero lo que responde
+    // al toque es toda la <label>: el carril y su texto. Esa es la zona que se mide (regla 5).
+    await userEvent.tab()
+    await expectFocusVisible(reminders)
+    await expectMinTargetSize(reminders.closest('label') as HTMLElement)
+    await expect(reminders).not.toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(reminders).toBeChecked()
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+    await userEvent.keyboard('{Enter}')
+    await expect(reminders).toBeChecked()
+    await userEvent.keyboard(' ')
+    await expect(reminders).not.toBeChecked()
+    // El interruptor desactivado se salta: el siguiente es el botón.
+    await tabTo(canvas.getByRole('button', { name: 'Guardar' }))
+    await tabOut()
+  },
 }

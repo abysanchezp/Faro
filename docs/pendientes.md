@@ -23,6 +23,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Componentes
 
+- **Las historias de Card no enseñan todos los valores de `headingLevel`** (solo el 3). Por eso Card no cumple el criterio 2 del [ADR-004](adr/004-estado-de-componentes.md).
 - **Card acepta `onClick` y `tabIndex`.** Badge ya los rechaza. Una tarjeta con `onClick` no se podría usar con el teclado.
 - **Nombres internos en español dentro del código.** Por ejemplo, `Variante`, `Tamano`, `tamanos`, `colores`, `resto` o `Icono`. El principio 5 del [ADR-001](adr/001-alcance.md) pide el código en inglés, así que hay que pasarlos.
 - **La rueda de carga de Button no se para** si la persona pidió menos animaciones en su sistema (movimiento reducido, fuera de las cinco reglas).
@@ -35,7 +36,8 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Skills
 
-- **No hay un script que compare los tokens con Figma.** El [ADR-003](adr/003-fuente-de-verdad.md) pide que `tokens/tokens.json` y `figma/variables.json` no tengan diferencias, pero hoy se comprueba a mano.
+- **En Figma, 5 componentes tienen sus propiedades en otro orden que `docs/figma-map.md`:** Badge, Button, Card, Input y Textarea. En Figma, las variantes van detrás de los textos, las booleanas y los iconos; en el mapa, en el orden de las props del contrato. Lo dice el check `drift` de `npm run checks`, que por eso no pasa. Hay que volver a pasarlos con `components-to-figma`, o decidir si el orden se compara por grupos.
+- **Card, Dialog y Toast han cambiado después de pasarlos a Figma** (su contrato): para llegar a `stable` hay que volver a pasarlos con `components-to-figma`.
 - **En Figma, las dos variantes de FieldMessage comparten el texto de ejemplo.** La propiedad `children` tiene un solo valor por defecto para todo el component set, así que la variante `error` enseña la ayuda de `PorDefecto` («No lo compartiremos con nadie.») en lugar del error de la historia `Colores`. Al usarla, hay que cambiar el texto en la instancia. Pasa lo mismo en Toast: los cinco colores enseñan el título y el mensaje de `PorDefecto`.
 - **En Figma, el mensaje de Toast sin título no cambia de color.** En el código, si no hay `heading`, el mensaje pasa de gris suave (`toast/text/neutral/subtle`) a gris oscuro (`toast/text/neutral/default`). En Figma, al apagar `heading.`, el mensaje sigue en gris suave: hay que cambiar su color a mano.
 - **En Figma, Input y Textarea pueden enseñar a la vez el placeholder y el valor.** En el código, el placeholder desaparece en cuanto hay un valor; en Figma son dos textos con su propia booleana (`placeholder.` y `value.`), así que hay que apagar uno al encender el otro.
@@ -46,10 +48,11 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Contratos
 
 - **El nombre de los archivos no coincide con el esquema.** Los contratos se llaman en minúsculas (`contracts/button.json`), pero la descripción de `contracts/contract.schema.json` dice `contracts/<Nombre>.json`. Hay que ajustar esa frase.
-- **No hay un `npm run contracts`.** Debería validar cada contrato contra el esquema y comprobar que sus tokens existen en `tokens/tokens.json`, como ya hacen `npm run tokens -- --check` y `npm run contrast`.
+- **Toast usa Button por dentro, pero su contrato no tiene `composedOf`.** Lo enseña `docs/relaciones.json`. Hay que añadirlo al contrato, y eso lo decide una persona.
 
 ## Documentación
 
+- **El principio 3 del [ADR-001](adr/001-alcance.md) busca una fila `| X | ✅ |` en `docs/componentes.md`.** Desde el ADR-004, esa tabla la genera `npm run checks` y la fila empieza por el estado (`| X | beta | ✅ …`). Hay que ajustar la frase cuando se revise el ADR-001.
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.
 - **Las páginas «Primitivos» y «Semánticos» de Storybook no enseñan los tokens nuevos** de grosor de trazo, movimiento y ancho máximo. Solo aparecen en la sección de tokens de componente. Hay que añadirles una sección propia.
 - **La tabla «Estado del proyecto» del `README.md` está desactualizada:** marca como pendientes la configuración, los tokens y los componentes base, que ya están hechos.

@@ -1,0 +1,61 @@
+# Comprobaciones de cada PR: las mismas que pide «Antes de terminar» de AGENTS.md.
+# npm run checks ejecuta los cinco checks de las reglas críticas (scripts/checks/), calcula el
+# estado de cada componente (ADR-004) y falla si algún check no pasa.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          # Toda la historia: el estado de cada componente mira en git cuándo cambió su código
+          # y cuándo se pasó a Figma.
+          fetch-depth: 0
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12
+          cache: npm
+
+      - name: Instalar las dependencias
+        run: npm ci
+
+      - name: Instalar Chromium para las historias de Storybook
+        run: npx playwright install --with-deps chromium
+
+      - name: npm run lint
+        run: npm run lint
+
+      - name: npm run tokens -- --check
+        run: npm run tokens -- --check
+
+      - name: npm run figma-map -- --check
+        run: npm run figma-map -- --check
+
+      - name: npm test
+        run: npm test
+
+      - name: npm run build
+        run: npm run build
+
+      - name: npm run checks
+        run: npm run checks
+
+      - name: Guardar el estado calculado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: estado-de-componentes
+          path: |
+            docs/componentes.md
+            docs/relaciones.json
+            metrics/metrics.json
+            docs/contraste.md

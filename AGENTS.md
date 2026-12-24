@@ -42,9 +42,11 @@ Todo lo nuevo (un componente, una pantalla o un prototipo) cumple esto antes de 
 
 - Usa solo componentes del design system (desde `@/components`), solo tokens y solo nombres del prop map.
 - Cumple las cinco reglas de [docs/accesibilidad.md](docs/accesibilidad.md).
-- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run contrast`.
+- Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run checks`, que comprueba las cinco reglas críticas (con `npm run contrast` dentro). GitHub los pasa en cada PR (`.github/workflows/checks.yml`).
 
 ## Reglas críticas
+
+Cada una tiene su check en `scripts/checks/`, y `npm run checks` los pasa todos.
 
 1. **Ningún valor escrito a mano.** En `src/components/` y `src/screens/` no hay colores (`#fff`), medidas (`12px`), clases con corchetes (`max-w-[80%]`) ni colores de la paleta de Tailwind (`gray-500`): todo sale de `tokens/tokens.json`. La única excepción es `src/screens/antes.tsx`, que se guarda como ejemplo (ADR-001).
 2. **Solo nombres del prop map.** Cada prop y cada valor de variante está en [docs/prop-map.md](docs/prop-map.md) ([ADR-002](docs/adr/002-api.md)). Un nombre que no está en el mapa no se inventa.
@@ -66,7 +68,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `src/components/`: los componentes, con sus historias, sus pruebas e `index.ts`, que los exporta.
 - `src/screens/`: las pantallas de ejemplo; `src/App.tsx` las carga en su menú.
 - `src/pages/Tailwind.tsx`: página de consulta de la escala de Tailwind.
-- `src/stories/`: las páginas de fundamentos de Storybook, la página Datos/Evals y sus ayudas.
+- `src/stories/`: las páginas de fundamentos de Storybook, las páginas Datos/Evals y Datos/Estado de componentes, y sus ayudas.
 - `src/styles/`: el CSS que genera `npm run tokens`. No se edita a mano.
 - `tokens/tokens.json`: los tokens. `tokens/README.md` dice cómo se nombran y se usan.
 - `tokens/contrast-pairs.json`: las parejas de colores que comprueba `npm run contrast`.
@@ -74,28 +76,34 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 - `docs/adr/`: las decisiones (ADR).
 - `docs/prop-map.md`: los nombres de props y variantes.
 - `docs/accesibilidad.md`: las cinco reglas de accesibilidad y su checklist.
-- `docs/componentes.md`: el estado de cada componente.
+- `docs/componentes.md`: el estado de cada componente, calculado según el [ADR-004](docs/adr/004-estado-de-componentes.md). Lo genera `npm run checks`. No se edita a mano.
+- `docs/relaciones.json`: el mapa de Faro (qué componentes usa cada uno, quién lo usa, cuántas veces aparece y qué tokens usa). Lo genera `npm run checks`. No se edita a mano.
+- `metrics/metrics.json`: el histórico de los checks y del estado de cada componente, con una entrada por fecha. Lo escribe `npm run checks`. No se edita a mano.
 - `docs/tokens.md` y `docs/contraste.md`: los generan `npm run tokens` y `npm run contrast`. No se editan a mano.
 - `docs/figma-map.md`: qué propiedad de Figma le toca a cada prop y las capas de cada componente. Lo genera `npm run figma-map`. No se edita a mano.
 - `docs/audit.md`: la auditoría de partida, de donde salen los errores típicos.
 - `docs/pendientes.md`: lo que queda por resolver.
 - `evals/`: los evals que miden cuántas veces acierta Claude con Faro, con sus encargos, sus checklists y sus resultados. `evals/README.md` dice cómo se pasan.
 - `scripts/`: los generadores de tokens, de contraste y del mapa de Figma.
+- `scripts/checks.mjs` y `scripts/checks/`: `npm run checks` y sus cinco checks, uno por regla crítica (`raw-values`, `prop-map`, `contracts`, `accessibility` y `drift`).
+- `.github/workflows/checks.yml`: las comprobaciones que GitHub pasa en cada PR.
 - `.claude/skills/`: las skills para agentes. `tokens-to-figma` pasa los tokens a Figma; `icons-to-figma`, los iconos que usan los componentes, `components-to-figma`, cada componente; `ds-a11y-checker` revisa y arregla la accesibilidad de un componente o de una pantalla, y `ds-component-creator` crea un componente nuevo de principio a fin.
 - `figma/variables.json`: lo que hay en Figma después de pasar los tokens. Lo escribe la skill `tokens-to-figma`.
 - `figma/reglas.json`: las reglas para convertir cada prop del código en una propiedad de Figma.
 - `figma/components.json`: los componentes que hay en Figma, con su ID, su clave y sus propiedades. Lo escribe la skill `components-to-figma`.
-- `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
+- `.storybook/`, `vite.config.ts`, `vitest.config.ts`, `vitest.storybook.config.ts`, `tsconfig*.json` y `src/test/setup.ts`: la configuración.
 
 ## Comandos
 
 - `npm run dev` y `npm run storybook`: abren la app y Storybook en el navegador.
 - `npm test`: ejecuta las pruebas de lógica.
+- `npm run test-storybook`: ejecuta cada historia de Storybook como una prueba, en un navegador, con el complemento de accesibilidad.
 - `npm run lint`: busca errores en el código.
 - `npm run build`: comprueba los tipos y compila la app.
 - `npm run tokens`: genera el CSS y `docs/tokens.md` desde los tokens. Con `-- --check`, solo comprueba que están al día.
 - `npm run contrast`: comprueba el contraste de los colores.
-- `npm run figma-map`: genera `docs/figma-map.md` desde los contratos y `figma/reglas.json`. Con `-- --check`, solo comprueba que está al día.
+- `npm run figma-map`: genera `docs/figma-map.md` desde los contratos, `figma/reglas.json` y la historia principal de cada componente. Con `-- --check`, solo comprueba que está al día.
+- `npm run checks`: pasa los cinco checks de las reglas críticas, calcula el estado de cada componente y escribe `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json`. Falla si algún check no pasa. Con `-- <check>` (por ejemplo, `-- drift`), solo pasa ese check y no escribe nada.
 
 ## Errores típicos
 

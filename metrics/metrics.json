@@ -1,0 +1,374 @@
+{
+  "$description": "Histórico de Faro, con una entrada por fecha: qué checks pasan, cuántos componentes hay en cada estado y, de cada componente, su estado, cada criterio del ADR-004 (con lo que falta) y Figma. Lo escribe npm run checks (scripts/checks.mjs); no se edita a mano. Si se ejecuta varias veces el mismo día, la entrada de ese día se sustituye.",
+  "history": [
+    {
+      "date": "2026-12-24",
+      "commit": "478011f",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "errors": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "errors": 0
+        },
+        "contracts": {
+          "passed": true,
+          "errors": 0
+        },
+        "accessibility": {
+          "passed": true,
+          "errors": 0
+        },
+        "drift": {
+          "passed": false,
+          "errors": 5
+        }
+      },
+      "states": {
+        "draft": 7,
+        "beta": 2,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": {
+          "state": "beta",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "las propiedades van en otro orden: en Figma children., children, iconStart, iconStart., color, variant, size; en docs/figma-map.md children., children, color, variant, size, iconStart, iconStart.."
+            ]
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Button": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "las propiedades van en otro orden: en Figma children, iconStart, iconStart., iconEnd, iconEnd., icon, icon., variant, size, iconOnly, fullWidth, isLoading, disabled, state; en docs/figma-map.md children, variant, size, iconStart, iconStart., iconEnd, iconEnd., icon, icon., iconOnly, fullWidth, isLoading, disabled, state."
+            ]
+          },
+          "evals": [
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
+          "deprecated": null
+        },
+        "Card": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": false,
+              "missing": [
+                "Ninguna historia enseña headingLevel=2.",
+                "Ninguna historia enseña headingLevel=4.",
+                "Ninguna historia enseña headingLevel=5.",
+                "Ninguna historia enseña headingLevel=6."
+              ]
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "las propiedades van en otro orden: en Figma heading., heading, description., description, icon, icon., footer, children, headingLevel, variant; en docs/figma-map.md heading., heading, headingLevel, description., description, icon, icon., footer, variant, children.",
+              "contracts/card.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Dialog": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/dialog.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [
+            "03-cancelar-cita",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        },
+        "FieldMessage": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Input": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "las propiedades van en otro orden: en Figma label, message, iconStart, iconStart., placeholder., placeholder, value., value, invalid, size, disabled, state; en docs/figma-map.md label, message, invalid, iconStart, iconStart., size, placeholder., placeholder, value., value, disabled, state."
+            ]
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Switch": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "01-recordatorios"
+          ],
+          "deprecated": null
+        },
+        "Textarea": {
+          "state": "beta",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "las propiedades van en otro orden: en Figma label, message, placeholder., placeholder, value., value, invalid, disabled, state; en docs/figma-map.md label, message, invalid, placeholder., placeholder, value., value, disabled, state."
+            ]
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Toast": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/toast.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [
+            "02-perfil",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        }
+      }
+    }
+  ]
+}

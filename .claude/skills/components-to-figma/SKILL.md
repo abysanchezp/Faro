@@ -217,7 +217,7 @@ Haz una captura de la cuadrícula y comprueba:
 - **`figma/variables.json`:**
   - se vuelve a escribir si las variables o los estilos de Figma han cambiado durante el trabajo (por ejemplo, porque se ha vuelto a pasar `tokens-to-figma`);
   - esta skill no crea variables ni estilos.
-- **`docs/componentes.md`:** ✅ en la columna **Figma** del componente.
+- **`docs/componentes.md`:** no se edita a mano. Ejecuta `npm run checks`: el check `drift` compara lo que has guardado en `figma/components.json` con `docs/figma-map.md` (nombre, tipo, valores, valor por defecto y orden de cada propiedad) y, si coincide, la columna **Figma** del componente sale con ✅.
 - **En una rama y con una PR,** como cualquier otro cambio, con la lista «Decisiones que he tomado».
 
 ## Checklist
@@ -236,4 +236,4 @@ Antes de terminar, comprueba:
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.
 - [ ] Ningún nombre de propiedad aparece suelto: solo el valor, salvo en las de `false` y `true`, que llevan «nombre: valor».
 - [ ] Hay una línea discontinua lila entre cada casilla.
-- [ ] `figma/components.json` tiene el componente con sus propiedades tal como han quedado en Figma, y `docs/componentes.md` tiene ✅ en la columna Figma.
+- [ ] `figma/components.json` tiene el componente con sus propiedades tal como han quedado en Figma, y `npm run checks` da ✅ en su columna Figma de `docs/componentes.md`.

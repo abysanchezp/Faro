@@ -5,6 +5,7 @@
 Qué propiedad de Figma le toca a cada prop del código y cómo se llaman las capas de cada componente. Todo lo que acaba en Figma (las propiedades, sus tipos, sus valores y las capas) va en inglés, igual que en el código.
 
 - **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final.
+- **El valor por defecto solo se fija en las variantes,** como lo pone la skill `components-to-figma`: el de las `args` de la historia principal (`PorDefecto`) y, si no lo dice, el `default` del contrato (`false` en una booleana sin valor por defecto). El de los textos, los iconos y las booleanas que enseñan una parte lo elige diseño.
 - **Un nombre con un punto al final** (`hint.`, `iconStart.`) es la booleana que enseña u oculta la propiedad que se llama igual sin el punto. Figma no deja que dos propiedades se llamen igual.
 - **Las capas son las partes de `anatomy` del contrato**, en camelCase, como las props: `icon-start` es `iconStart`. La parte `root` es el propio componente.
 
@@ -34,16 +35,16 @@ Contrato: [contracts/badge.json](../contracts/badge.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `color` | `color` | `VARIANT` | `neutral`, `brand`, `success`, `warning`, `error`, `info` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `size` | `size` | `VARIANT` | `sm`, `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconStart` | `iconStart.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `children` | `children.` | `BOOLEAN` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `color` | `color` | `VARIANT` | `neutral`, `brand`, `success`, `warning`, `error`, `info` | `neutral` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost` | `ghost` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `size` | `size` | `VARIANT` | `sm`, `md` | `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconStart` | `iconStart.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 
 ### Capas
 
@@ -59,26 +60,26 @@ Contrato: [contracts/button.json](../contracts/button.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `children` | `children` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost`, `error` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconStart` | `iconStart.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconEnd` | `iconEnd` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconEnd` | `iconEnd.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `icon` | `icon` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `icon` | `icon.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconOnly` | `iconOnly` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `fullWidth` | `fullWidth` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `isLoading` | `isLoading` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `type` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `onClick` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus`, `pressed` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `children` | `children` | `TEXT` | — | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost`, `error` | `primary` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconStart` | `iconStart.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconEnd` | `iconEnd` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconEnd` | `iconEnd.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `icon` | `icon` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `icon` | `icon.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconOnly` | `iconOnly` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `aria-label` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `fullWidth` | `fullWidth` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `isLoading` | `isLoading` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `type` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `onClick` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus`, `pressed` | `default` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
 
 ### Capas
 
@@ -97,20 +98,20 @@ Contrato: [contracts/card.json](../contracts/card.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `heading` | `heading.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `heading` | `heading` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `title` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `headingLevel` | `headingLevel` | `VARIANT` | `2`, `3`, `4`, `5`, `6` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `description` | `description.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `description` | `description` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `icon` | `icon` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `icon` | `icon.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `footer` | `footer` | `BOOLEAN` | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
-| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `children` | `children` | `BOOLEAN` | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `heading` | `heading.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `heading` | `heading` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `title` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `headingLevel` | `headingLevel` | `VARIANT` | `2`, `3`, `4`, `5`, `6` | `3` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `description` | `description.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `description` | `description` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `icon` | `icon` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `icon` | `icon.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `footer` | `footer` | `BOOLEAN` | — | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
+| `variant` | `variant` | `VARIANT` | `primary`, `secondary`, `ghost` | `secondary` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `children` | `children` | `BOOLEAN` | — | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 
 ### Capas
 
@@ -132,19 +133,19 @@ Contrato: [contracts/dialog.json](../contracts/dialog.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `open` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `onClose` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
-| `heading` | `heading` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `title` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `description` | `description.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `description` | `description` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `children` | `children` | `BOOLEAN` | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
-| `footer` | `footer` | `BOOLEAN` | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `open` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `onClose` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `heading` | `heading` | `TEXT` | — | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `title` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `aria-label` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `aria-labelledby` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `description` | `description.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `description` | `description` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `BOOLEAN` | — | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
+| `footer` | `footer` | `BOOLEAN` | — | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 
 ### Capas
 
@@ -165,13 +166,13 @@ Contrato: [contracts/fieldmessage.json](../contracts/fieldmessage.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `color` | `color` | `VARIANT` | `neutral`, `error` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `children` | `children.` | `BOOLEAN` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `color` | `color` | `VARIANT` | `neutral`, `error` | `neutral` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `id` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 
 ### Capas
 
@@ -187,27 +188,27 @@ Contrato: [contracts/input.json](../contracts/input.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `hint` | `message` | `BOOLEAN` | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
-| `invalid` | `invalid` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `errorMessage` | — (no pasa a Figma) | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
-| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `iconStart` | `iconStart.` | `BOOLEAN` | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
-| `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `type` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `placeholder` | `placeholder.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `placeholder` | `placeholder` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `value` | `value.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `value` | `value` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
-| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `label` | `label` | `TEXT` | — | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `hint` | `message` | `BOOLEAN` | — | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
+| `invalid` | `invalid` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `errorMessage` | — (no pasa a Figma) | — | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
+| `iconStart` | `iconStart` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `iconStart` | `iconStart.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
+| `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `id` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `aria-label` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `aria-labelledby` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `type` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `placeholder` | `placeholder.` | `BOOLEAN` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `placeholder` | `placeholder` | `TEXT` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `value` | `value.` | `BOOLEAN` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `value` | `value` | `TEXT` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `onChange` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `default` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
 
 ### Capas
 
@@ -226,19 +227,19 @@ Contrato: [contracts/switch.json](../contracts/switch.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `checked` | `checked` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `defaultChecked` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
-| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `name` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `label` | `label` | `TEXT` | — | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `checked` | `checked` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `defaultChecked` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `onChange` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `name` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `id` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `aria-label` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `aria-labelledby` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `default` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
 
 ### Capas
 
@@ -256,25 +257,25 @@ Contrato: [contracts/textarea.json](../contracts/textarea.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
-| `hint` | `message` | `BOOLEAN` | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
-| `invalid` | `invalid` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `errorMessage` | — (no pasa a Figma) | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
-| `rows` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `id` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| `aria-label` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `aria-labelledby` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
-| `placeholder` | `placeholder.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `placeholder` | `placeholder` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `value` | `value.` | `BOOLEAN` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `value` | `value` | `TEXT` | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
-| `onChange` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
-| `maxLength` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
-| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `label` | `label` | `TEXT` | — | — | `text` | Es un texto que siempre se ve: en Figma es una propiedad de texto. |
+| `hint` | `message` | `BOOLEAN` | — | — | `exception` | El texto se cambia en la propia instancia de FieldMessage, que también decide si es ayuda o error. |
+| `invalid` | `invalid` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `errorMessage` | — (no pasa a Figma) | — | — | — | `exception` | El error se pinta con la misma instancia de FieldMessage que la ayuda, eligiendo su color error: no hace falta otra propiedad. |
+| `rows` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `id` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `aria-label` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `aria-labelledby` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de accesibilidad o de datos: no se dibuja. |
+| `placeholder` | `placeholder.` | `BOOLEAN` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `placeholder` | `placeholder` | `TEXT` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `value` | `value.` | `BOOLEAN` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `value` | `value` | `TEXT` | — | — | `editable-html-text` | Es un atributo de HTML, pero es un texto que se ve en el diseño y se puede editar: pasa como texto opcional, con una booleana con un punto al final y una propiedad de texto. |
+| `onChange` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un evento: en Figma no hay interacción. |
+| `maxLength` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `false` | `boolean-variant` | Cambia cómo se ve el componente, no solo si una parte aparece: en Figma es una variante con los valores false y true. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| — (solo en Figma) | `state` | `VARIANT` | `default`, `hover`, `focus` | `default` | `state` | No es una prop: son los estados que pone el navegador al pasar el ratón, enfocar o pulsar. Solo tiene los que el contrato pone en states.intrinsic. |
 
 ### Capas
 
@@ -291,17 +292,17 @@ Contrato: [contracts/toast.json](../contracts/toast.json)
 
 ### Propiedades
 
-| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
-|---|---|---|---|---|---|
-| `children` | `children.` | `BOOLEAN` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `children` | `children` | `TEXT` | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `heading` | `heading.` | `BOOLEAN` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `heading` | `heading` | `TEXT` | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
-| `title` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `color` | `color` | `VARIANT` | `neutral`, `success`, `warning`, `error`, `info` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
-| `onClose` | `onClose` | `BOOLEAN` | — | `exception` | En Figma hay que poder enseñar u ocultar el botón de cerrar. |
-| `role` | — (no pasa a Figma) | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
-| `className` | — (no pasa a Figma) | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `children` | `children.` | `BOOLEAN` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `heading` | `heading.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `heading` | `heading` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `title` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `color` | `color` | `VARIANT` | `neutral`, `success`, `warning`, `error`, `info` | `success` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `onClose` | `onClose` | `BOOLEAN` | — | — | `exception` | En Figma hay que poder enseñar u ocultar el botón de cerrar. |
+| `role` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es un atributo de HTML: lo usa el navegador, no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
 
 ### Capas
 

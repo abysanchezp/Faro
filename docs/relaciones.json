@@ -1,0 +1,412 @@
+{
+  "$description": "Mapa de Faro: qué componentes usa cada componente, quién lo usa (otros componentes y pantallas de src/screens), cuántas veces aparece y qué tokens usa. Lo genera npm run checks (scripts/checks.mjs) a partir del código; no se edita a mano. Las historias y las pruebas no cuentan. example-screen es src/screens/antes.tsx, que se guarda como ejemplo de lo que no se hace.",
+  "generatedAt": "2026-12-24",
+  "components": {
+    "Badge": {
+      "file": "src/components/Badge.tsx",
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "example-screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
+      "tokens": [
+        "component.badge.background.brand.default",
+        "component.badge.background.brand.subtle",
+        "component.badge.background.error.default",
+        "component.badge.background.error.subtle",
+        "component.badge.background.info.default",
+        "component.badge.background.info.subtle",
+        "component.badge.background.neutral.inverted",
+        "component.badge.background.neutral.subtle",
+        "component.badge.background.success.default",
+        "component.badge.background.success.subtle",
+        "component.badge.background.warning.default",
+        "component.badge.background.warning.subtle",
+        "component.badge.border-width",
+        "component.badge.border.brand",
+        "component.badge.border.error",
+        "component.badge.border.info",
+        "component.badge.border.neutral",
+        "component.badge.border.success",
+        "component.badge.border.warning",
+        "component.badge.font-size",
+        "component.badge.gap",
+        "component.badge.icon-size",
+        "component.badge.icon-stroke",
+        "component.badge.icon.brand.default",
+        "component.badge.icon.brand.inverted",
+        "component.badge.icon.error.default",
+        "component.badge.icon.error.inverted",
+        "component.badge.icon.info.default",
+        "component.badge.icon.info.inverted",
+        "component.badge.icon.neutral.default",
+        "component.badge.icon.neutral.inverted",
+        "component.badge.icon.success.default",
+        "component.badge.icon.success.inverted",
+        "component.badge.icon.warning.default",
+        "component.badge.icon.warning.inverted",
+        "component.badge.padding-x.md",
+        "component.badge.padding-x.sm",
+        "component.badge.radius",
+        "component.badge.text.brand.default",
+        "component.badge.text.brand.inverted",
+        "component.badge.text.error.default",
+        "component.badge.text.error.inverted",
+        "component.badge.text.info.default",
+        "component.badge.text.info.inverted",
+        "component.badge.text.neutral.default",
+        "component.badge.text.neutral.inverted",
+        "component.badge.text.success.default",
+        "component.badge.text.success.inverted",
+        "component.badge.text.warning.default",
+        "component.badge.text.warning.inverted"
+      ],
+      "props": [
+        "color",
+        "variant",
+        "size",
+        "iconStart",
+        "children"
+      ]
+    },
+    "Button": {
+      "file": "src/components/Button.tsx",
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/components/Dialog.tsx",
+          "kind": "component",
+          "count": 1
+        },
+        {
+          "file": "src/components/Toast.tsx",
+          "kind": "component",
+          "count": 1
+        },
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "example-screen",
+          "count": 3
+        }
+      ],
+      "appearances": 5,
+      "tokens": [
+        "component.button.background.brand.default",
+        "component.button.background.brand.hover",
+        "component.button.background.brand.pressed",
+        "component.button.background.error.default",
+        "component.button.background.error.hover",
+        "component.button.background.error.pressed",
+        "component.button.background.neutral.disabled",
+        "component.button.background.neutral.hover",
+        "component.button.background.neutral.pressed",
+        "component.button.border-width.default",
+        "component.button.border.brand",
+        "component.button.border.neutral.disabled",
+        "component.button.font-size",
+        "component.button.gap.lg",
+        "component.button.gap.md",
+        "component.button.gap.sm",
+        "component.button.height.lg",
+        "component.button.height.md",
+        "component.button.height.sm",
+        "component.button.icon-size.lg",
+        "component.button.icon-size.md",
+        "component.button.icon-size.sm",
+        "component.button.icon-stroke",
+        "component.button.icon.brand.default",
+        "component.button.icon.brand.inverted",
+        "component.button.icon.error.inverted",
+        "component.button.icon.neutral.disabled",
+        "component.button.padding-x.lg",
+        "component.button.padding-x.md",
+        "component.button.padding-x.sm",
+        "component.button.radius",
+        "component.button.spinner.duration",
+        "component.button.text.brand.default",
+        "component.button.text.brand.inverted",
+        "component.button.text.error.inverted",
+        "component.button.text.neutral.disabled",
+        "component.button.transition.duration",
+        "component.button.transition.easing"
+      ],
+      "props": [
+        "variant",
+        "size",
+        "fullWidth",
+        "isLoading",
+        "aria-label",
+        "children",
+        "iconOnly",
+        "iconStart",
+        "iconEnd",
+        "icon"
+      ]
+    },
+    "Card": {
+      "file": "src/components/Card.tsx",
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "example-screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
+      "tokens": [
+        "component.card.background.brand.subtle",
+        "component.card.background.neutral.default",
+        "component.card.background.neutral.subtle",
+        "component.card.border-width",
+        "component.card.border.neutral",
+        "component.card.elevation",
+        "component.card.font-size.description",
+        "component.card.font-size.title",
+        "component.card.gap.content",
+        "component.card.gap.footer",
+        "component.card.gap.header",
+        "component.card.gap.title",
+        "component.card.icon-container-size",
+        "component.card.icon-size",
+        "component.card.icon-stroke",
+        "component.card.icon.brand",
+        "component.card.padding",
+        "component.card.radius.default",
+        "component.card.radius.icon",
+        "component.card.text.neutral.default",
+        "component.card.text.neutral.subtle"
+      ],
+      "props": [
+        "heading",
+        "headingLevel",
+        "description",
+        "icon",
+        "footer",
+        "variant"
+      ]
+    },
+    "Dialog": {
+      "file": "src/components/Dialog.tsx",
+      "uses": [
+        "Button"
+      ],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.dialog.background.neutral.default",
+        "component.dialog.background.overlay",
+        "component.dialog.elevation",
+        "component.dialog.font-size.description",
+        "component.dialog.font-size.title",
+        "component.dialog.gap.content",
+        "component.dialog.gap.footer",
+        "component.dialog.gap.header",
+        "component.dialog.gap.title",
+        "component.dialog.padding",
+        "component.dialog.radius",
+        "component.dialog.text.neutral.default",
+        "component.dialog.text.neutral.subtle",
+        "component.dialog.width"
+      ],
+      "props": [
+        "open",
+        "onClose",
+        "heading",
+        "description",
+        "footer"
+      ]
+    },
+    "FieldMessage": {
+      "file": "src/components/FieldMessage.tsx",
+      "uses": [],
+      "usedBy": [
+        {
+          "file": "src/components/Input.tsx",
+          "kind": "component",
+          "count": 1
+        },
+        {
+          "file": "src/components/Textarea.tsx",
+          "kind": "component",
+          "count": 1
+        }
+      ],
+      "appearances": 2,
+      "tokens": [
+        "component.field-message.font-size",
+        "component.field-message.gap",
+        "component.field-message.icon-size",
+        "component.field-message.icon-stroke",
+        "component.field-message.icon.error",
+        "component.field-message.text.error",
+        "component.field-message.text.neutral"
+      ],
+      "props": [
+        "color",
+        "children"
+      ]
+    },
+    "Input": {
+      "file": "src/components/Input.tsx",
+      "uses": [
+        "FieldMessage"
+      ],
+      "usedBy": [
+        {
+          "file": "src/screens/antes.tsx",
+          "kind": "example-screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
+      "tokens": [
+        "component.input.background.neutral.default",
+        "component.input.background.neutral.disabled",
+        "component.input.border-width.default",
+        "component.input.border.error",
+        "component.input.border.focus.default",
+        "component.input.border.neutral.default",
+        "component.input.border.neutral.hover",
+        "component.input.font-size.label",
+        "component.input.font-size.value",
+        "component.input.gap",
+        "component.input.gap-icon",
+        "component.input.height.lg",
+        "component.input.height.md",
+        "component.input.height.sm",
+        "component.input.icon-size.lg",
+        "component.input.icon-size.md",
+        "component.input.icon-size.sm",
+        "component.input.icon-stroke",
+        "component.input.icon.neutral",
+        "component.input.padding-x.lg",
+        "component.input.padding-x.md",
+        "component.input.padding-x.sm",
+        "component.input.radius",
+        "component.input.text.neutral.default",
+        "component.input.text.neutral.disabled",
+        "component.input.text.neutral.subtle",
+        "component.input.transition.duration",
+        "component.input.transition.easing"
+      ],
+      "props": [
+        "label",
+        "hint",
+        "invalid",
+        "errorMessage",
+        "iconStart",
+        "size"
+      ]
+    },
+    "Switch": {
+      "file": "src/components/Switch.tsx",
+      "uses": [],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.switch.background.brand.default",
+        "component.switch.background.brand.hover",
+        "component.switch.background.neutral.default",
+        "component.switch.background.neutral.disabled",
+        "component.switch.border-width.default",
+        "component.switch.border.brand",
+        "component.switch.border.neutral.default",
+        "component.switch.border.neutral.disabled",
+        "component.switch.border.neutral.hover",
+        "component.switch.font-size.label",
+        "component.switch.gap",
+        "component.switch.height",
+        "component.switch.icon-size",
+        "component.switch.icon.brand.inverted",
+        "component.switch.icon.neutral.default",
+        "component.switch.icon.neutral.disabled",
+        "component.switch.padding",
+        "component.switch.radius",
+        "component.switch.text.neutral.default",
+        "component.switch.text.neutral.disabled",
+        "component.switch.transition.duration",
+        "component.switch.transition.easing",
+        "component.switch.width"
+      ],
+      "props": [
+        "label"
+      ]
+    },
+    "Textarea": {
+      "file": "src/components/Textarea.tsx",
+      "uses": [
+        "FieldMessage"
+      ],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.textarea.background.neutral.default",
+        "component.textarea.background.neutral.disabled",
+        "component.textarea.border-width.default",
+        "component.textarea.border.error",
+        "component.textarea.border.focus.default",
+        "component.textarea.border.neutral.default",
+        "component.textarea.border.neutral.hover",
+        "component.textarea.font-size.label",
+        "component.textarea.font-size.value",
+        "component.textarea.gap",
+        "component.textarea.padding-x",
+        "component.textarea.padding-y",
+        "component.textarea.radius",
+        "component.textarea.text.neutral.default",
+        "component.textarea.text.neutral.disabled",
+        "component.textarea.text.neutral.subtle",
+        "component.textarea.transition.duration",
+        "component.textarea.transition.easing"
+      ],
+      "props": [
+        "label",
+        "hint",
+        "invalid",
+        "errorMessage",
+        "rows"
+      ]
+    },
+    "Toast": {
+      "file": "src/components/Toast.tsx",
+      "uses": [
+        "Button"
+      ],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.toast.background.neutral.default",
+        "component.toast.border-width",
+        "component.toast.border.neutral",
+        "component.toast.elevation",
+        "component.toast.font-size.message",
+        "component.toast.font-size.title",
+        "component.toast.gap.content",
+        "component.toast.gap.title",
+        "component.toast.icon-size",
+        "component.toast.icon-stroke",
+        "component.toast.icon.error",
+        "component.toast.icon.info",
+        "component.toast.icon.neutral",
+        "component.toast.icon.success",
+        "component.toast.icon.warning",
+        "component.toast.max-width",
+        "component.toast.padding",
+        "component.toast.radius",
+        "component.toast.text.neutral.default",
+        "component.toast.text.neutral.subtle"
+      ],
+      "props": [
+        "color",
+        "heading",
+        "children",
+        "onClose"
+      ]
+    }
+  }
+}

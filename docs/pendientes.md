@@ -59,6 +59,8 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Repositorio
 
+- **La versión mínima de Node.js no es la real.** `package.json` (`engines`) y `AGENTS.md` dicen 22.12, pero `jsdom`, que usan las pruebas de lógica, necesita 22.22.2 o superior: con 22.12, `npm test` no arranca. GitHub ya usa la última 22 (`.github/workflows/checks.yml`); hay que subir el mínimo en los dos sitios.
+
 - **npm avisa de 3 problemas de seguridad** (1 crítico y 2 moderados) en herramientas de desarrollo, no en la app: `cross-spawn`, que viene de ESLint, y `glob` y `minimatch`, que vienen de Storybook. `npm audit fix` (sin `--force`) dice que los arregla; hay que probarlo en su propia PR.
 - **Proteger la rama `antes`** en GitHub, para que nadie la cambie por error.
 - **Atajos de terminal** para los comandos habituales (aplazado).

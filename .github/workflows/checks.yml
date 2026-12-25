@@ -22,7 +22,8 @@ jobs:
       - name: Instalar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.12
+          # La última 22: jsdom (pruebas de lógica) necesita Node.js 22.22.2 o superior.
+          node-version: 22
           cache: npm
 
       - name: Instalar las dependencias

@@ -52,6 +52,7 @@ Todo lo que se crea en Figma se nombra en inglés: páginas, marcos, capas, prop
 ### 4. Las propiedades, exactamente como dice el mapa
 
 - **Las propiedades son las de `docs/figma-map.md`,** con sus nombres, tipos, valores y orden. No se añade, quita ni renombra ninguna.
+- **En el orden, las variantes van siempre detrás.** Figma pone primero las propiedades normales (textos, booleanas e iconos) y después las variantes, y no deja cambiarlo. Así que cada grupo va en el orden del mapa: primero las normales y después las variantes. Es lo que compara el check `drift` de `npm run checks`.
 - **El valor por defecto de cada propiedad sale de las `args` de la historia principal,** y si la historia no lo dice, del `default` del contrato.
 - **El contenido de ejemplo también sale de la historia principal:** los textos, los iconos y lo que va en `children` o `footer`. Nunca se inventa.
 - **Si una variante necesita otro texto o icono,** sale de su propia historia (por ejemplo, `SoloIcono` para `iconOnly=true`).
@@ -190,7 +191,7 @@ Haz una captura de la cuadrícula y comprueba:
 - **`figma/components.json`:**
   - si no existe, créalo y añade su línea en «Dónde está cada cosa» de `AGENTS.md`;
   - una entrada por componente, que se actualiza si ya estaba;
-  - las propiedades, tal como han quedado en Figma y en su orden.
+  - las propiedades, tal como han quedado en Figma y en el orden en que las da Figma (`componentPropertyDefinitions`), no en el del mapa.
 
   ```json
   {
@@ -217,7 +218,7 @@ Haz una captura de la cuadrícula y comprueba:
 - **`figma/variables.json`:**
   - se vuelve a escribir si las variables o los estilos de Figma han cambiado durante el trabajo (por ejemplo, porque se ha vuelto a pasar `tokens-to-figma`);
   - esta skill no crea variables ni estilos.
-- **`docs/componentes.md`:** ✅ en la columna **Figma** del componente.
+- **`docs/componentes.md`:** no se edita a mano. Ejecuta `npm run checks`: el check `drift` compara lo que has guardado en `figma/components.json` con `docs/figma-map.md` (nombre, tipo, valores, valor por defecto y orden de cada propiedad) y, si coincide, la columna **Figma** del componente sale con ✅.
 - **En una rama y con una PR,** como cualquier otro cambio, con la lista «Decisiones que he tomado».
 
 ## Checklist
@@ -226,7 +227,7 @@ Antes de terminar, comprueba:
 
 - [ ] Se ve igual que su historia de Storybook.
 - [ ] Todos los nombres en Figma están en inglés.
-- [ ] Cada propiedad es igual que en el mapa (nombre, tipo, valores y orden), con el valor por defecto de la historia principal.
+- [ ] Cada propiedad es igual que en el mapa (nombre, tipo, valores y orden, con las variantes detrás), con el valor por defecto de la historia principal.
 - [ ] Ningún texto ni contenido está inventado: todo sale de las historias.
 - [ ] Los componentes de dentro son instancias, y los iconos, instancias de la página `Icons`.
 - [ ] Los textos tienen su estilo de texto.
@@ -236,4 +237,4 @@ Antes de terminar, comprueba:
 - [ ] Las filas y las columnas están agrupadas por niveles, y cada grupo tiene su corchete y su etiqueta lila.
 - [ ] Ningún nombre de propiedad aparece suelto: solo el valor, salvo en las de `false` y `true`, que llevan «nombre: valor».
 - [ ] Hay una línea discontinua lila entre cada casilla.
-- [ ] `figma/components.json` tiene el componente con sus propiedades tal como han quedado en Figma, y `docs/componentes.md` tiene ✅ en la columna Figma.
+- [ ] `figma/components.json` tiene el componente con sus propiedades tal como han quedado en Figma, y `npm run checks` da ✅ en su columna Figma de `docs/componentes.md`.

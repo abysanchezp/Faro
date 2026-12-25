@@ -222,3 +222,6 @@ writeFileSync(join(root, 'docs/contraste.md'), lines.join('\n'))
 console.log(`Escrito docs/contraste.md: ${total} parejas, ${total - failing.length} pasan y ${failing.length} no pasan.`)
 for (const p of failing) console.log(`  ✗ ${short(p.fg)} sobre ${short(p.bg)}: ${fmt(p.ratio)}:1 (mínimo ${min(p.rule.min)})`)
 if (forgotten.length) console.log(`\n⚠️ Fondos sin grupo: ${forgotten.map(short).join(', ')}`)
+
+// Si alguna pareja no llega a su mínimo, el comando falla (lo usa el check de accesibilidad de npm run checks).
+if (failing.length) process.exitCode = 1

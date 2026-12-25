@@ -20,7 +20,8 @@ interface ModuloPantalla {
 
 // Busca automáticamente todas las pantallas de src/screens/.
 // Para añadir una pantalla nueva basta con crear el archivo: aparece sola en el menú.
-const modulos = import.meta.glob<ModuloPantalla>('./screens/*.tsx', { eager: true })
+// Las historias de Storybook de las pantallas (citas.stories.tsx) no son pantallas.
+const modulos = import.meta.glob<ModuloPantalla>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
 
 const pantallas: Pagina[] = Object.entries(modulos)
   .map(([archivo, modulo]) => {
@@ -49,8 +50,8 @@ function App() {
   const { Componente } = actual
 
   return (
-    <div className="flex h-dvh flex-col bg-white text-gray-900">
-      <header className="shrink-0 border-b border-gray-200">
+    <div className="flex h-dvh flex-col bg-background-neutral text-text-neutral">
+      <header className="shrink-0 border-b border-border-neutral">
         <nav aria-label="Páginas de Faro" className="flex items-center gap-1 overflow-x-auto px-4 py-2">
           <span className="mr-3 font-semibold">Faro</span>
           {paginas.map((pagina) => {
@@ -62,8 +63,8 @@ function App() {
                 aria-current={activa ? 'page' : undefined}
                 className={[
                   'rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
-                  activa ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100',
+                  'focus-visible:focus-ring',
+                  activa ? 'bg-background-neutral-inverted text-text-neutral-inverted' : 'text-text-neutral-subtle hover:bg-background-neutral-hover',
                 ].join(' ')}
               >
                 {pagina.titulo}

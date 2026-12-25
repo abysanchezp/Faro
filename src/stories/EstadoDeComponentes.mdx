@@ -1,0 +1,25 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { ChecksSummary, ComponentStatusTable } from './ComponentStatus'
+
+<Meta title="Datos/Estado de componentes" />
+
+# Estado de componentes
+
+El estado de cada componente **se calcula, nunca se edita a mano**, con los criterios del [ADR-004](https://github.com/abysanchezp/Faro/blob/main/docs/adr/004-estado-de-componentes.md). Esta página lee la última entrada de `metrics/metrics.json`, que escribe `npm run checks`, y no copia ningún dato.
+
+- **`draft`:** existe, pero falla algún criterio.
+- **`beta`:** cumple los cinco criterios. Un guion (—) en Evals quiere decir que ningún eval usa el componente, así que ese criterio no cuenta.
+- **`stable`:** está en `beta` y, además, en Figma y al día con el código.
+- **`deprecated`:** una persona ha decidido que ya no se usa. Es el único estado que se pone a mano.
+
+<Unstyled>
+  <ComponentStatusTable />
+</Unstyled>
+
+## Checks
+
+Los cinco checks de `npm run checks`, uno por cada regla crítica de `AGENTS.md`, en su última ejecución:
+
+<Unstyled>
+  <ChecksSummary />
+</Unstyled>

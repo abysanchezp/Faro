@@ -1,6 +1,6 @@
 ---
 name: ds-component-creator
-description: Crea un componente nuevo de Faro de principio a fin, en tres paradas con aprobación: el contrato, los tokens nuevos si hacen falta y una vista previa. Después lo construye, escribe sus historias y sus pruebas, lo exporta, revisa su accesibilidad, lo lleva a Figma y actualiza docs/componentes.md. Úsala cuando alguien pida crear, añadir o proponer un componente que Faro todavía no tiene, o cuando falte uno para montar una pantalla. No sirve para cambiar un componente que ya existe (se le añade un prop o una variante), ni para pasar a Figma uno ya hecho (components-to-figma) ni para revisar la accesibilidad de uno ya hecho (ds-a11y-checker).
+description: Crea un componente nuevo de Faro de principio a fin, en tres paradas con aprobación: el contrato, los tokens nuevos si hacen falta y una vista previa. Después lo construye, escribe sus historias y sus pruebas, lo exporta, revisa su accesibilidad, lo lleva a Figma y comprueba su estado con npm run checks. Úsala cuando alguien pida crear, añadir o proponer un componente que Faro todavía no tiene, o cuando falte uno para montar una pantalla. No sirve para cambiar un componente que ya existe (se le añade un prop o una variante), ni para pasar a Figma uno ya hecho (components-to-figma) ni para revisar la accesibilidad de uno ya hecho (ds-a11y-checker).
 ---
 
 # ds-component-creator
@@ -9,7 +9,7 @@ Crea un componente nuevo de Faro, desde el contrato hasta Figma, para que nazca 
 
 ## Alcance
 
-- **Crea un componente nuevo** en `src/components/`, con su contrato, sus tokens, sus historias, sus pruebas, su export, su accesibilidad revisada, su versión en Figma y su fila en `docs/componentes.md`.
+- **Crea un componente nuevo** en `src/components/`, con su contrato, sus tokens, sus historias, sus pruebas, su export, su accesibilidad revisada, su versión en Figma y su estado calculado en `docs/componentes.md` (`npm run checks`).
 - **Una persona decide tres veces,** y la skill para y espera en cada una (sección «Permisos» de [AGENTS.md](../../../AGENTS.md)):
   1. **el contrato** (paso 2);
   2. **los tokens nuevos,** si hacen falta (paso 3);
@@ -130,14 +130,15 @@ También consulta, cuando el paso lo pide:
 - **Si usa un icono que no está en Figma,** pásalo antes con `icons-to-figma`.
 - **Usa la skill `components-to-figma`** sobre el componente. Escribe su entrada en `figma/components.json`.
 
-### 10. Actualiza `docs/componentes.md`
+### 10. Comprueba su estado con `npm run checks`
 
-- **Añade su fila** en la tabla, en orden alfabético, con ✅ en cada columna que cumple y — en la que no, según «Qué significa cada columna».
+- **Ejecuta `npm run checks`.** Comprueba las cinco reglas críticas y escribe su fila en `docs/componentes.md`, con su estado (`draft`, `beta` o `stable`) calculado según el [ADR-004](../../../docs/adr/004-estado-de-componentes.md). Esa tabla no se edita a mano.
+- **Arregla lo que diga «Qué falta»** en `docs/componentes.md` para ese componente, salvo lo que pida cambiar un contrato o un token (eso lo decide la persona) y los evals que aún no se han pasado. Lo que quede, dilo en la PR.
 - **Quita de [docs/pendientes.md](../../../docs/pendientes.md)** el punto que pedía este componente, si lo había, y apunta lo que haya quedado por resolver.
 
 ### Antes de dar la PR por terminada
 
-- **Pasan** `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build`, `npm test`, `npm run lint` y `npm run contrast`.
+- **Pasan** `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build`, `npm test`, `npm run lint`, `npm run contrast` y `npm run checks`.
 - **La historia `Teclado` pasa** y el panel Accessibility no da fallos en ninguna historia.
 - **Fusionar a `main` lo decide la persona.**
 
@@ -149,7 +150,7 @@ También consulta, cuando el paso lo pide:
   - `src/components/<Nombre>.tsx`, con sus historias (`<Nombre>.stories.tsx`) y su prueba (`<Nombre>.test.tsx`);
   - su export en `src/components/index.ts`;
   - `docs/figma-map.md` regenerado y su entrada en `figma/components.json`;
-  - su fila en `docs/componentes.md`.
+  - su fila en `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json`, escritos por `npm run checks`.
 - **En Figma:** el componente en su página de MC-Components y, si los había, los tokens y los iconos nuevos.
 - **En la descripción de la PR:** qué es el componente, la captura de la vista previa, el informe de `ds-a11y-checker` y lo que queda por decidir.
 - **En la respuesta,** explicado sin jerga: qué se ha creado, qué decidió la persona en cada parada y qué queda pendiente.
@@ -168,6 +169,6 @@ Antes de terminar, comprueba:
 - [ ] El componente se exporta en `src/components/index.ts`, con su tipo de props.
 - [ ] `ds-a11y-checker` no deja fallos, y su informe está en la PR.
 - [ ] El componente está en Figma con `components-to-figma`, y su entrada en `figma/components.json`.
-- [ ] Su fila está en `docs/componentes.md`, y `docs/pendientes.md` está al día.
+- [ ] `npm run checks` pasa y ha escrito su fila en `docs/componentes.md`, y `docs/pendientes.md` está al día.
 - [ ] Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build`, `npm test`, `npm run lint` y `npm run contrast`.
 - [ ] Nada se ha fusionado a `main` sin que la persona lo pida.

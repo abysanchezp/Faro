@@ -372,7 +372,7 @@
     },
     {
       "date": "2026-12-25",
-      "commit": "3870275",
+      "commit": "54797e3",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -504,10 +504,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "contracts/card.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [],
           "deprecated": null
@@ -540,10 +538,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "contracts/dialog.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [
             "03-cancelar-cita",
@@ -717,10 +713,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "contracts/toast.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [
             "02-perfil",

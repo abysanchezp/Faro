@@ -8,13 +8,13 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 |---|---|---|---|---|---|---|---|
 | Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Card | `draft` | ✅ | ❌ | ✅ | ✅ | — | ❌ |
-| Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Card | `draft` | ✅ | ❌ | ✅ | ✅ | — | ✅ |
+| Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Switch | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 
 ## Qué significa cada estado
 
@@ -46,13 +46,11 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=4.
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=5.
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=6.
-- Figma: contracts/card.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma.
 
 ### Dialog
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
 - 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).
-- Figma: contracts/dialog.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma.
 
 ### FieldMessage
 
@@ -70,4 +68,3 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
 - 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).
-- Figma: contracts/toast.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma.

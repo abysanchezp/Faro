@@ -74,7 +74,7 @@ Componentes y patrones pensados para las funcionalidades de faro-training:
 ## Requisitos
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) LTS, versión **22.12 o superior**
+- [Node.js](https://nodejs.org/) LTS, versión **22.22.2 o superior**
 
 Para comprobar las versiones que tienes instaladas:
 

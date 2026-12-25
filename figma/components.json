@@ -48,7 +48,7 @@
       "page": "Card",
       "id": "32:327",
       "key": "13e081ff1167dc4602e81ecd5da76546579905f3",
-      "syncedAt": "2026-12-18T05:21:43Z",
+      "syncedAt": "2026-12-25T08:13:08Z",
       "properties": [
         { "name": "heading.", "type": "BOOLEAN", "default": true },
         { "name": "heading", "type": "TEXT", "default": "Fuerza: tren inferior" },
@@ -136,7 +136,7 @@
       "page": "Dialog",
       "id": "50:229",
       "key": "0d964532149cac857122a2090abc8df85ef01e33",
-      "syncedAt": "2026-12-21T06:52:38Z",
+      "syncedAt": "2026-12-25T08:13:08Z",
       "properties": [
         { "name": "heading", "type": "TEXT", "default": "¿Terminar el entrenamiento?" },
         { "name": "description.", "type": "BOOLEAN", "default": true },
@@ -151,14 +151,14 @@
       "page": "Toast",
       "id": "53:313",
       "key": "e61df000d9c56da5b677a498f993738d993a2d02",
-      "syncedAt": "2026-12-21T07:08:22Z",
+      "syncedAt": "2026-12-25T08:13:08Z",
       "properties": [
         { "name": "children.", "type": "BOOLEAN", "default": true },
         { "name": "children", "type": "TEXT", "default": "Lo encontrarás en tu historial." },
         { "name": "heading.", "type": "BOOLEAN", "default": true },
         { "name": "heading", "type": "TEXT", "default": "Entrenamiento guardado" },
-        { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" },
-        { "name": "onClose", "type": "BOOLEAN", "default": false }
+        { "name": "onClose", "type": "BOOLEAN", "default": false },
+        { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" }
       ]
     }
   ]

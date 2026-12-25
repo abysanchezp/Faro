@@ -95,7 +95,7 @@ Un componente pasa a `deprecated` cuando una persona decide que ya no se debe us
 ### Próximos pasos
 
 1. Revisar y aceptar este ADR.
-2. Un script, `npm run status`, que calcule el estado de cada componente y genere `docs/componentes.md` (con `-- --check`, que solo compruebe que está al día), y añadirlo a las comprobaciones de «Antes de terminar» de `AGENTS.md`.
+2. ~~Un script que calcule el estado de cada componente y genere `docs/componentes.md`, y añadirlo a las comprobaciones de «Antes de terminar» de `AGENTS.md`~~. Hecho: `npm run checks` (`scripts/checks.mjs`), que también pasa GitHub en cada PR.
 3. Añadir al esquema de los contratos un campo para `deprecated`, con qué se usa en su lugar. Es un cambio de contrato: lo decide una persona.
-4. Actualizar las skills `ds-component-creator` y `components-to-figma`, que hoy ponen ✅ a mano en `docs/componentes.md`.
+4. ~~Actualizar las skills `ds-component-creator` y `components-to-figma`, que hoy ponen ✅ a mano en `docs/componentes.md`~~. Hecho: las dos ejecutan `npm run checks`.
 5. Pasar los evals 01, 02 y 04 para que los componentes que usan puedan llegar a `beta`.

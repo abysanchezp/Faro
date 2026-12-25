@@ -1,4 +1,5 @@
-// Genera docs/figma-map.md a partir de contracts/*.json y figma/reglas.json:
+// Genera docs/figma-map.md a partir de contracts/*.json, figma/reglas.json y la historia
+// principal de cada componente (sus args dan el valor por defecto de las variantes):
 // por cada componente, qué propiedad de Figma le toca a cada prop del código,
 // qué regla lo decide y por qué, y los nombres de las capas (anatomy).
 //
@@ -9,6 +10,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import ts from 'typescript'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const checkOnly = process.argv.includes('--check')
@@ -44,14 +46,58 @@ function literalValues(type) {
   return type.split('|').map((value) => value.trim().replace(/^'(.*)'$/, '$1'))
 }
 
+/**
+ * Las args de la historia principal de un componente (PorDefecto), sumadas a las de su meta:
+ * { color: 'success', … }. Solo las que son un texto, un número o true/false.
+ */
+function mainStoryArgs(name) {
+  const file = join(root, `src/components/${name}.stories.tsx`)
+  if (!existsSync(file)) return {}
+  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const argsOf = (object) => {
+    const found = {}
+    if (!object) return found
+    if (ts.isSatisfiesExpression(object) || ts.isAsExpression(object)) object = object.expression
+    if (!ts.isObjectLiteralExpression(object)) return found
+    const args = object.properties.find((prop) => ts.isPropertyAssignment(prop) && prop.name.getText(source) === 'args')
+    if (!args || !ts.isObjectLiteralExpression(args.initializer)) return found
+    for (const prop of args.initializer.properties) {
+      if (!ts.isPropertyAssignment(prop)) continue
+      const key = prop.name.getText(source).replace(/^['"]|['"]$/g, '')
+      const value = prop.initializer
+      if (ts.isStringLiteral(value) || ts.isNumericLiteral(value)) found[key] = value.text
+      else if (value.kind === ts.SyntaxKind.TrueKeyword) found[key] = 'true'
+      else if (value.kind === ts.SyntaxKind.FalseKeyword) found[key] = 'false'
+    }
+    return found
+  }
+  const declarations = source.statements.filter(ts.isVariableStatement).flatMap((statement) => statement.declarationList.declarations)
+  const initializer = (variable) => declarations.find((declaration) => declaration.name.getText(source) === variable)?.initializer
+  return { ...argsOf(initializer('meta')), ...argsOf(initializer('PorDefecto')) }
+}
+
+/**
+ * Valor por defecto de una variante de Figma, como lo pone la skill components-to-figma: el de
+ * las args de la historia principal (PorDefecto) y, si no lo dice, el del contrato ('md' → md,
+ * 3 → 3), o false si es una booleana sin valor por defecto. Solo se fija en las variantes: el de
+ * los textos, los iconos y las booleanas que enseñan una parte lo elige diseño.
+ */
+function variantDefault(property, prop, storyArgs) {
+  if (property.type !== 'VARIANT') return null
+  if (prop.name in storyArgs) return storyArgs[prop.name]
+  if (prop.default === null) return prop.type === 'boolean' ? 'false' : null
+  return String(prop.default).replace(/^'(.*)'$/, '$1')
+}
+
 /** Las propiedades de Figma que salen de una regla para una prop. */
-function figmaProperties(rule, prop) {
+function figmaProperties(rule, prop, storyArgs) {
   return rule.figma
     .filter((property) => !(property.onlyIfOptional && prop.required))
     .map((property) => ({
       name: property.name.replace('{prop}', prop.name),
       type: property.type,
       values: property.values === '{values}' ? literalValues(prop.type) : (property.values ?? null),
+      default: variantDefault(property, prop, storyArgs),
     }))
 }
 
@@ -60,7 +106,7 @@ function exceptionFor(contract, prop) {
   return (contract.exceptions ?? []).find((exception) => exception.rule === EXCEPTION_RULE && exception.prop === prop.name)
 }
 
-function mapProp(contract, prop) {
+function mapProp(contract, prop, storyArgs) {
   const exception = exceptionFor(contract, prop)
   if (exception) {
     for (const property of exception.figma ?? []) {
@@ -72,7 +118,7 @@ function mapProp(contract, prop) {
       prop,
       rule: 'exception',
       why: exception.reason,
-      properties: (exception.figma ?? []).map((property) => ({ values: null, ...property })),
+      properties: (exception.figma ?? []).map((property) => ({ values: null, ...property, default: variantDefault(property, prop, storyArgs) })),
     }
   }
   let rule, condition
@@ -90,7 +136,7 @@ function mapProp(contract, prop) {
     )
     return { prop, rule: '—', why: 'Sin regla.', properties: [] }
   }
-  return { prop, rule: rule.id, why: condition.why ?? rule.why, properties: figmaProperties(rule, prop) }
+  return { prop, rule: rule.id, why: condition.why ?? rule.why, properties: figmaProperties(rule, prop, storyArgs) }
 }
 
 /** La propiedad state, con los estados del navegador que tiene el componente. */
@@ -104,7 +150,7 @@ function stateRow(contract) {
   }
   if (present.size === 0) return null
   const values = state.figma.values.filter((value) => value === 'default' || present.has(value))
-  return { prop: null, rule: state.id, why: state.why, properties: [{ name: state.figma.name, type: state.figma.type, values }] }
+  return { prop: null, rule: state.id, why: state.why, properties: [{ name: state.figma.name, type: state.figma.type, values, default: 'default' }] }
 }
 
 // ---------------------------------------------------------------------------
@@ -117,7 +163,8 @@ const camelCase = (text) => text.replace(/-([a-z0-9])/g, (_, letter) => letter.t
 const cell = (text) => String(text).replaceAll('|', '\\|').replaceAll('\n', ' ')
 
 function componentSection(contract) {
-  const rows = contract.props.map((prop) => mapProp(contract, prop))
+  const storyArgs = mainStoryArgs(contract.name)
+  const rows = contract.props.map((prop) => mapProp(contract, prop, storyArgs))
   const state = stateRow(contract)
   if (state) rows.push(state)
 
@@ -133,8 +180,8 @@ function componentSection(contract) {
     '',
     '### Propiedades',
     '',
-    '| Prop del código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |',
-    '|---|---|---|---|---|---|',
+    '| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |',
+    '|---|---|---|---|---|---|---|',
   ]
   for (const row of rows) {
     const prop = row.prop ? code(row.prop.name) : '— (solo en Figma)'
@@ -145,6 +192,7 @@ function componentSection(contract) {
         property ? code(property.name) : '— (no pasa a Figma)',
         property ? code(property.type) : '—',
         property?.values ? property.values.map(code).join(', ') : '—',
+        property?.default ? code(property.default) : '—',
         code(row.rule),
         cell(row.why),
       ]
@@ -191,7 +239,8 @@ const content = [
   '',
   'Qué propiedad de Figma le toca a cada prop del código y cómo se llaman las capas de cada componente. Todo lo que acaba en Figma (las propiedades, sus tipos, sus valores y las capas) va en inglés, igual que en el código.',
   '',
-  '- **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final.',
+  '- **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final. En Figma, las variantes van siempre detrás de las demás propiedades (Figma no deja mezclarlas): cada grupo sigue el orden de esta tabla.',
+  '- **El valor por defecto solo se fija en las variantes,** como lo pone la skill `components-to-figma`: el de las `args` de la historia principal (`PorDefecto`) y, si no lo dice, el `default` del contrato (`false` en una booleana sin valor por defecto). El de los textos, los iconos y las booleanas que enseñan una parte lo elige diseño.',
   '- **Un nombre con un punto al final** (`hint.`, `iconStart.`) es la booleana que enseña u oculta la propiedad que se llama igual sin el punto. Figma no deja que dos propiedades se llamen igual.',
   '- **Las capas son las partes de `anatomy` del contrato**, en camelCase, como las props: `icon-start` es `iconStart`. La parte `root` es el propio componente.',
   '',

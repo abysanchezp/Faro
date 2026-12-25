@@ -101,3 +101,23 @@ export const NivelDelTitulo: Story = {
     </section>
   ),
 }
+
+/**
+ * Todos los niveles de headingLevel, del 2 al 6. Cada tarjeta va un nivel por debajo de la
+ * anterior, como si cada una estuviera dentro de la sección de la de arriba: así los
+ * encabezados no se saltan ningún nivel (regla 4 de docs/accesibilidad.md). El tamaño del
+ * título es el mismo en todos: el nivel lo decide la estructura, no el aspecto.
+ */
+export const TodosLosNiveles: Story = {
+  name: 'Todos los niveles del título',
+  decorators: estrecho,
+  render: (args) => (
+    <div className="flex flex-col gap-space-md">
+      <Card {...args} headingLevel={2} heading="Plan de la semana" description="Nivel 2" children={undefined} />
+      <Card {...args} headingLevel={3} heading="Lunes" description="Nivel 3" children={undefined} />
+      <Card {...args} headingLevel={4} heading="Fuerza: tren inferior" description="Nivel 4" children={undefined} />
+      <Card {...args} headingLevel={5} heading="Calentamiento" description="Nivel 5" children={undefined} />
+      <Card {...args} headingLevel={6} heading="Movilidad de cadera" description="Nivel 6" children={undefined} />
+    </div>
+  ),
+}

@@ -8,7 +8,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 |---|---|---|---|---|---|---|---|
 | Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Card | `draft` | ✅ | ❌ | ✅ | ✅ | — | ✅ |
+| Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
@@ -39,13 +39,6 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
-
-### Card
-
-- 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=2.
-- 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=4.
-- 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=5.
-- 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=6.
 
 ### Dialog
 

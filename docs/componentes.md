@@ -8,3 +8,4 @@ Tabla de estado de los componentes de Faro. Este archivo es la fuente: Storybook
 | Button | ✅ |
 | Card | ✅ |
 | Input | ✅ |
+| Switch | ✅ |

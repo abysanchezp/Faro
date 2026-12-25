@@ -155,9 +155,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/recordatorios.tsx",
+          "kind": "screen",
+          "count": 1
         }
       ],
-      "appearances": 1,
+      "appearances": 2,
       "tokens": [
         "component.card.background.brand.subtle",
         "component.card.background.neutral.default",
@@ -306,8 +311,14 @@
     "Switch": {
       "file": "src/components/Switch.tsx",
       "uses": [],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/recordatorios.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.switch.background.brand.default",
         "component.switch.background.brand.hover",

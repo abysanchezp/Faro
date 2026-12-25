@@ -12,7 +12,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Switch | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 
@@ -37,27 +37,21 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ### Button
 
-- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
 
 ### Dialog
 
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
-- 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
 
 ### FieldMessage
 
-- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
 
 ### Input
 
-- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
-
-### Switch
-
-- 5. Los evals que lo usan aciertan: el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
 
 ### Toast
 
-- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
-- 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).

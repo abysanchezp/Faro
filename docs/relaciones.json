@@ -91,14 +91,9 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 3
-        },
-        {
-          "file": "src/screens/perfil.tsx",
-          "kind": "screen",
-          "count": 1
         }
       ],
-      "appearances": 6,
+      "appearances": 5,
       "tokens": [
         "component.button.background.brand.default",
         "component.button.background.brand.hover",
@@ -266,14 +261,9 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
-        },
-        {
-          "file": "src/screens/perfil.tsx",
-          "kind": "screen",
-          "count": 2
         }
       ],
-      "appearances": 3,
+      "appearances": 1,
       "tokens": [
         "component.input.background.neutral.default",
         "component.input.background.neutral.disabled",
@@ -387,14 +377,8 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [
-        {
-          "file": "src/screens/perfil.tsx",
-          "kind": "screen",
-          "count": 1
-        }
-      ],
-      "appearances": 1,
+      "usedBy": [],
+      "appearances": 0,
       "tokens": [
         "component.toast.background.neutral.default",
         "component.toast.border-width",

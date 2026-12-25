@@ -7,14 +7,14 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Componente | Estado | 1. Contrato | 2. Historias y pruebas | 3. Solo tokens | 4. Accesibilidad | 5. Evals | Figma |
 |---|---|---|---|---|---|---|---|
 | Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Button | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Dialog | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Input | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Switch | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Switch | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Toast | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 
 ## Qué significa cada estado
 
@@ -35,4 +35,29 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ## Qué falta
 
-Nada: todos los componentes están en `stable`. ✅
+### Button
+
+- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
+
+### Dialog
+
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).
+
+### FieldMessage
+
+- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
+
+### Input
+
+- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
+
+### Switch
+
+- 5. Los evals que lo usan aciertan: el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona).
+
+### Toast
+
+- 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
+- 5. Los evals que lo usan aciertan: el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona).

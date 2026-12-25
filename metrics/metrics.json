@@ -372,7 +372,7 @@
     },
     {
       "date": "2026-12-25",
-      "commit": "145f21c",
+      "commit": "7253a8b",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -396,9 +396,9 @@
         }
       },
       "states": {
-        "draft": 0,
+        "draft": 6,
         "beta": 0,
-        "stable": 9,
+        "stable": 3,
         "deprecated": 0
       },
       "components": {
@@ -436,7 +436,7 @@
           "deprecated": null
         },
         "Button": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -455,9 +455,10 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -465,7 +466,10 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
           "deprecated": null
         },
         "Card": {
@@ -502,7 +506,7 @@
           "deprecated": null
         },
         "Dialog": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -521,9 +525,10 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
               ]
             }
           },
@@ -531,11 +536,14 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "03-cancelar-cita",
+            "04-conocer-el-ds"
+          ],
           "deprecated": null
         },
         "FieldMessage": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -554,9 +562,9 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
               ]
             }
           },
@@ -564,11 +572,13 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "02-perfil"
+          ],
           "deprecated": null
         },
         "Input": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -587,9 +597,9 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
               ]
             }
           },
@@ -597,11 +607,13 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "02-perfil"
+          ],
           "deprecated": null
         },
         "Switch": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -620,9 +632,9 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona)."
               ]
             }
           },
@@ -630,7 +642,9 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "01-recordatorios"
+          ],
           "deprecated": null
         },
         "Textarea": {
@@ -667,7 +681,7 @@
           "deprecated": null
         },
         "Toast": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -686,9 +700,10 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
               ]
             }
           },
@@ -696,7 +711,10 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "02-perfil",
+            "04-conocer-el-ds"
+          ],
           "deprecated": null
         }
       }

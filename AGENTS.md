@@ -14,7 +14,7 @@ Faro reúne los tokens de diseño, los componentes de interfaz y las pautas de u
 - **Tailwind CSS** para los estilos y **Tabler Icons** para los iconos.
 - **Vitest** y **Testing Library** para las pruebas de lógica.
 - **Ninguna librería de componentes.** Todos los componentes se crean desde cero, como fija el alcance del [ADR-001](docs/adr/001-alcance.md).
-- **Node.js 22.12 o superior.** Las versiones de todo lo demás están en `package.json`.
+- **Node.js 22.22.2 o superior.** Lo pide `jsdom`, que usan las pruebas de lógica. Las versiones de todo lo demás están en `package.json`.
 
 ## Cómo trabajamos
 

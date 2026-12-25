@@ -48,7 +48,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Contratos
 
 - **El nombre de los archivos no coincide con el esquema.** Los contratos se llaman en minúsculas (`contracts/button.json`), pero la descripción de `contracts/contract.schema.json` dice `contracts/<Nombre>.json`. Hay que ajustar esa frase.
-- **Toast usa Button por dentro, pero su contrato no tiene `composedOf`.** Lo enseña `docs/relaciones.json`. Hay que añadirlo al contrato, y eso lo decide una persona.
 
 ## Documentación
 

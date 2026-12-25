@@ -2,10 +2,11 @@
 
 ## Estado
 
-**Propuesto**
+**Aceptado**
 
 - **Autora:** Abigail Sánchez · Diseñadora de producto
 - **Propuesto:** 24/12/2026
+- **Aceptado:** 25/12/2026
 
 ## Contexto
 
@@ -94,7 +95,7 @@ Un componente pasa a `deprecated` cuando una persona decide que ya no se debe us
 
 ### Próximos pasos
 
-1. Revisar y aceptar este ADR.
+1. ~~Revisar y aceptar este ADR~~. Hecho: aceptado el 25/12/2026.
 2. ~~Un script que calcule el estado de cada componente y genere `docs/componentes.md`, y añadirlo a las comprobaciones de «Antes de terminar» de `AGENTS.md`~~. Hecho: `npm run checks` (`scripts/checks.mjs`), que también pasa GitHub en cada PR.
 3. Añadir al esquema de los contratos un campo para `deprecated`, con qué se usa en su lugar. Es un cambio de contrato: lo decide una persona.
 4. ~~Actualizar las skills `ds-component-creator` y `components-to-figma`, que hoy ponen ✅ a mano en `docs/componentes.md`~~. Hecho: las dos ejecutan `npm run checks`.

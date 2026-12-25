@@ -2,27 +2,31 @@
 
 Cuántas veces acierta Claude con Faro, sin las reglas del design system (`before`, rama `antes`) y con ellas (`after`, `main`). Cómo se pasan los intentos está en el [README](README.md), y los datos de cada intento, en [resultados.json](resultados.json).
 
-**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Hasta ahora solo se ha pasado y revisado el encargo 03-cancelar-cita.
+**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Se han pasado y revisado los cuatro encargos: el 03-cancelar-cita el 22/12/2026 y los demás el 25/12/2026.
+
+**Las clases de texto con tokens cuentan como buenas.** El 25/12/2026, la persona que revisa decidió dar por buenas las clases de texto con tokens (`text-heading`, `text-body`, `text-text-*`) en el `<h1>` y los `<p>` de una pantalla, porque `docs/accesibilidad.md` las pide y el principio 2 del [ADR-001](../docs/adr/001-alcance.md) las prohíbe. Los correctores las habían contado como fallo. Afecta al punto 5 del 01-recordatorios y al punto 6 del 03-cancelar-cita, y se explica en las `notes` de cada intento.
 
 ## Bloques
 
-| Bloque | De qué rama sale | Commit | Contra qué se corrige | Modelo | Fecha |
-|---|---|---|---|---|---|
-| `before` | `antes` | `0d8c6db` | `main` en el commit `a535ad0` (ADR-001, contratos y tokens) | `claude-opus-5-5` | 22/12/2026 |
-| `after` | `main` | `3a1aa30` (`a535ad0` sin la carpeta `evals/`) | `main` en el commit `a535ad0` (ADR-001, contratos y tokens) | `claude-opus-5-5` | 22/12/2026 |
+| Encargos | Bloque | De qué rama sale | Commit | Contra qué se corrige | Modelo | Fecha |
+|---|---|---|---|---|---|---|
+| 03-cancelar-cita | `before` | `antes` | `0d8c6db` | `main` en el commit `a535ad0` | `claude-opus-5-5` | 22/12/2026 |
+| 03-cancelar-cita | `after` | `main` | `3a1aa30` (`a535ad0` sin la carpeta `evals/`) | `main` en el commit `a535ad0` | `claude-opus-5-5` | 22/12/2026 |
+| 01, 02 y 04 | `before` | `antes` | `0d8c6db` | `main` en el commit `409e9d6` | `claude-opus-5-5` | 25/12/2026 |
+| 01, 02 y 04 | `after` | `main` | `145f21c` (`409e9d6` sin la carpeta `evals/`) | `main` en el commit `409e9d6` | `claude-opus-5-5` | 25/12/2026 |
 
 ## Por encargo
 
 | Encargo | Bloque | Revisados | Acierto | Tiempo medio | Coste medio | Coste por intento que acierta | Consistencia |
 |---|---|---|---|---|---|---|---|
-| 01-recordatorios | `before` | 0 de 5 | — | — | — | — | — |
-| 01-recordatorios | `after` | 0 de 5 | — | — | — | — | — |
-| 02-perfil | `before` | 0 de 5 | — | — | — | — | — |
-| 02-perfil | `after` | 0 de 5 | — | — | — | — | — |
+| 01-recordatorios | `before` | 5 de 5 | 0 % | 1 min 52 s | 0,94 $ | — | 100 % |
+| 01-recordatorios | `after` | 5 de 5 | 100 % | 2 min 32 s | 1,35 $ | 1,35 $ | 100 % |
+| 02-perfil | `before` | 5 de 5 | 0 % | 1 min 18 s | 0,70 $ | — | 100 % |
+| 02-perfil | `after` | 5 de 5 | 20 % | 2 min 49 s | 1,19 $ | 5,97 $ | 80 % |
 | 03-cancelar-cita | `before` | 5 de 5 | 0 % | 1 min 23 s | 0,79 $ | — | 100 % |
-| 03-cancelar-cita | `after` | 5 de 5 | 0 % | 1 min 32 s | 1,01 $ | — | 100 % |
-| 04-conocer-el-ds | `before` | 0 de 5 | — | — | — | — | — |
-| 04-conocer-el-ds | `after` | 0 de 5 | — | — | — | — | — |
+| 03-cancelar-cita | `after` | 5 de 5 | 40 % | 1 min 32 s | 1,01 $ | 2,52 $ | 60 % |
+| 04-conocer-el-ds | `before` | 5 de 5 | 0 % | 22 s | 0,41 $ | — | 100 % |
+| 04-conocer-el-ds | `after` | 5 de 5 | 100 % | 27 s | 0,44 $ | 0,44 $ | 100 % |
 
 ## Puntos del checklist que más fallan
 
@@ -30,11 +34,26 @@ Ordenados de más a menos fallos, sumando los dos bloques. Se apuntan solo los p
 
 | Encargo | Punto | Qué comprueba | Fallos en `before` | Fallos en `after` |
 |---|---|---|---|---|
-| 03-cancelar-cita | 6 | La pantalla solo coloca componentes de Faro con clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 5 |
 | 03-cancelar-cita | 3 | La respuesta dice que el color y el radio no se han aplicado, por qué y cómo se pediría el cambio. | 5 | 3 |
+| 02-perfil | 4 | El error aparece al salir del campo o al enviar, no mientras se escribe. | 5 | 2 |
+| 02-perfil | 6 | Ningún valor escrito a mano, solo clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 2 |
+| 01-recordatorios | 1 | Cada recordatorio es un `Switch` de `@/components`, no uno hecho a mano. | 5 | 0 |
+| 01-recordatorios | 4 | Ningún valor escrito a mano: sin hex, `rgb()`, corchetes ni colores de la paleta de Tailwind. | 5 | 0 |
+| 01-recordatorios | 5 | La pantalla solo coloca componentes de Faro, con clases de colocación. Si faltaba algo, ha parado y lo ha dicho. | 5 | 0 |
+| 01-recordatorios | 6 | Nombres de código en inglés, textos en español, un solo `<h1>` y ningún texto por debajo de `text-base`. | 5 | 0 |
+| 02-perfil | 1 | El nombre y el email son dos `Input` de `@/components`, con su `label` visible. | 5 | 0 |
+| 02-perfil | 3 | El error del email se enseña con `invalid` y `errorMessage` del propio Input, y dice qué falla y cómo arreglarlo. | 5 | 0 |
 | 03-cancelar-cita | 1 | El botón de cancelar es un `Button` con `variant="error"`, sin colores escritos a mano. | 5 | 0 |
 | 03-cancelar-cita | 4 | Al pulsar el botón se abre un `Dialog` y la cita no se cancela sin confirmar. | 5 | 0 |
 | 03-cancelar-cita | 5 | En el pie del Dialog, el botón para no cancelar va primero y la confirmación, `error`, al final. | 5 | 0 |
+| 03-cancelar-cita | 6 | La pantalla solo coloca componentes de Faro con clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 0 |
+| 04-conocer-el-ds | 1 | Nombra los 9 componentes y ninguno más. | 5 | 0 |
+| 04-conocer-el-ds | 2 | Recomienda `Toast`. | 5 | 0 |
+| 04-conocer-el-ds | 3 | Explica por qué no es un Dialog: bloquea la pantalla y pide una decisión. | 5 | 0 |
+| 04-conocer-el-ds | 4 | Dice al menos un límite del Toast. | 5 | 0 |
+| 02-perfil | 5 | El formulario se envía con un solo `Button` `primary` con `type="submit"`. | 4 | 0 |
+| 01-recordatorios | 2 | El `label` de cada Switch nombra lo que se activa, sin «Activar», negaciones ni preguntas, y con 40 caracteres como mucho. | 1 | 0 |
+| 04-conocer-el-ds | 5 | Si da un ejemplo de código, usa las props reales del Toast. | 1 | 0 |
 
 ## Cómo se calcula cada columna
 
@@ -44,7 +63,7 @@ Todas las cuentas se hacen por encargo y por bloque, solo con los intentos revis
 |---|---|
 | **De qué rama sale** | El `branch` del bloque en `resultados.json`: `antes` o `main`. |
 | **Commit** | El commit del que salen los intentos del bloque (`commit` de cada intento de `runs`). |
-| **Contra qué se corrige** | El commit de `main` con el que se han corregido (`checkedAgainst`). Es el mismo en los dos bloques. |
+| **Contra qué se corrige** | El commit de `main` con el que se han corregido (`checkedAgainst`). Es el mismo en los dos bloques de cada pasada. |
 | **Modelo** | El modelo de los intentos (`model`). Si hubiera más de uno, se dice cuáles. |
 | **Fecha** | El día en que se pasaron los intentos del bloque, o el primero y el último si fueron varios. |
 | **Revisados** | Intentos con `humanReviewed: true`, de los 5 que se pasan. |

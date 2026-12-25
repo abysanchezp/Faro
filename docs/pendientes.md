@@ -49,6 +49,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Documentación
 
+- **El ADR-001 y `docs/accesibilidad.md` se contradicen en las clases de texto de las pantallas.** El principio 2 del ADR-001 solo deja clases de colocación, y `docs/accesibilidad.md` (línea 188) dice que el tamaño de los títulos lo dan los tokens (`text-heading`…). Faro no tiene un componente para títulos ni para párrafos. En los evals se han dado por buenas (decisión del 25/12/2026, en `evals/resultados.md`). Falta un ADR que lo resuelva: o componentes de texto (`Heading` y `Text`), o permitir esas clases solo en etiquetas de texto.
 - **El principio 3 del [ADR-001](adr/001-alcance.md) busca una fila `| X | ✅ |` en `docs/componentes.md`.** Desde el ADR-004, esa tabla la genera `npm run checks` y la fila empieza por el estado (`| X | beta | ✅ …`). Hay que ajustar la frase cuando se revise el ADR-001.
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.
 - **Las páginas «Primitivos» y «Semánticos» de Storybook no enseñan los tokens nuevos** de grosor de trazo, movimiento y ancho máximo. Solo aparecen en la sección de tokens de componente. Hay que añadirles una sección propia.
@@ -56,6 +57,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Repositorio
 
+- **Los intentos de los evals que lanza otra sesión reciben el encargo como un aviso del sistema,** no como un mensaje de una persona. En los evals 01, 02 y 04, uno de 30 se paró a pedir confirmación y hubo que repetirlo, y otros cuatro lo notaron. Hay que decir en `evals/README.md` que el encargo lo pegue una persona, o que se revise cada intento por si se ha parado por esto.
 
 - **npm avisa de 3 problemas de seguridad** (1 crítico y 2 moderados) en herramientas de desarrollo, no en la app: `cross-spawn`, que viene de ESLint, y `glob` y `minimatch`, que vienen de Storybook. `npm audit fix` (sin `--force`) dice que los arregla; hay que probarlo en su propia PR.
 - **Proteger la rama `antes`** en GitHub, para que nadie la cambie por error.

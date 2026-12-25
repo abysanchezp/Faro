@@ -20,8 +20,8 @@ interface ModuloPantalla {
 
 // Busca automáticamente todas las pantallas de src/screens/.
 // Para añadir una pantalla nueva basta con crear el archivo: aparece sola en el menú.
-// Las historias de Storybook de las pantallas (citas.stories.tsx) no son pantallas.
-const modulos = import.meta.glob<ModuloPantalla>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
+// Las historias de Storybook (citas.stories.tsx) y las pruebas (citas.test.tsx) de las pantallas no son pantallas.
+const modulos = import.meta.glob<ModuloPantalla>(['./screens/*.tsx', '!./screens/*.stories.tsx', '!./screens/*.test.tsx'], { eager: true })
 
 const pantallas: Pagina[] = Object.entries(modulos)
   .map(([archivo, modulo]) => {

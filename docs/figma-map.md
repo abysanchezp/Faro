@@ -4,7 +4,7 @@
 
 Qué propiedad de Figma le toca a cada prop del código y cómo se llaman las capas de cada componente. Todo lo que acaba en Figma (las propiedades, sus tipos, sus valores y las capas) va en inglés, igual que en el código.
 
-- **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final.
+- **Las propiedades van en el mismo orden que las props del contrato.** `state`, que solo existe en Figma, va al final. En Figma, las variantes van siempre detrás de las demás propiedades (Figma no deja mezclarlas): cada grupo sigue el orden de esta tabla.
 - **El valor por defecto solo se fija en las variantes,** como lo pone la skill `components-to-figma`: el de las `args` de la historia principal (`PorDefecto`) y, si no lo dice, el `default` del contrato (`false` en una booleana sin valor por defecto). El de los textos, los iconos y las booleanas que enseñan una parte lo elige diseño.
 - **Un nombre con un punto al final** (`hint.`, `iconStart.`) es la booleana que enseña u oculta la propiedad que se llama igual sin el punto. Figma no deja que dos propiedades se llamen igual.
 - **Las capas son las partes de `anatomy` del contrato**, en camelCase, como las props: `icon-start` es `iconStart`. La parte `root` es el propio componente.

@@ -157,8 +157,8 @@
         { "name": "children", "type": "TEXT", "default": "Lo encontrarás en tu historial." },
         { "name": "heading.", "type": "BOOLEAN", "default": true },
         { "name": "heading", "type": "TEXT", "default": "Entrenamiento guardado" },
-        { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" },
-        { "name": "onClose", "type": "BOOLEAN", "default": false }
+        { "name": "onClose", "type": "BOOLEAN", "default": false },
+        { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" }
       ]
     }
   ]

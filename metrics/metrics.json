@@ -369,6 +369,366 @@
           "deprecated": null
         }
       }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "3870275",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "errors": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "errors": 0
+        },
+        "contracts": {
+          "passed": true,
+          "errors": 0
+        },
+        "accessibility": {
+          "passed": true,
+          "errors": 0
+        },
+        "drift": {
+          "passed": true,
+          "errors": 0
+        }
+      },
+      "states": {
+        "draft": 7,
+        "beta": 0,
+        "stable": 2,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Button": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
+          "deprecated": null
+        },
+        "Card": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": false,
+              "missing": [
+                "Ninguna historia enseña headingLevel=2.",
+                "Ninguna historia enseña headingLevel=4.",
+                "Ninguna historia enseña headingLevel=5.",
+                "Ninguna historia enseña headingLevel=6."
+              ]
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/card.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Dialog": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/dialog.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [
+            "03-cancelar-cita",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        },
+        "FieldMessage": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Input": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Switch": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "01-recordatorios"
+          ],
+          "deprecated": null
+        },
+        "Textarea": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Toast": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).",
+                "el eval 04-conocer-el-ds todavía no se ha pasado (o no lo ha revisado una persona)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/toast.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [
+            "02-perfil",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        }
+      }
     }
   ]
 }

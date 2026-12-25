@@ -6,7 +6,9 @@
 //     tokens que ya no existen.
 //   - Componentes: cada componente de src/components está en figma/components.json, con su id y su
 //     clave de Figma, y las propiedades que guardó components-to-figma (nombre, tipo, valores, valor
-//     por defecto y orden) son las que dice docs/figma-map.md para ese componente.
+//     por defecto y orden) son las que dice docs/figma-map.md para ese componente. El orden se
+//     compara por grupos (las propiedades normales y, detrás, las variantes), porque Figma siempre
+//     pone las variantes al final.
 
 import { componentFiles, componentName, createResult, exists, loadTokens, readJson, readText } from './lib.mjs'
 
@@ -155,11 +157,16 @@ export function componentDrift(name, entry, expected) {
   for (const property of actual) {
     if (!expectedNames.has(property.name)) problems.push(`la propiedad ${property.name} está en Figma, pero no en docs/figma-map.md.`)
   }
+  // Figma pone siempre las propiedades normales (textos, booleanas e iconos) delante y las
+  // variantes detrás, y no deja cambiarlo: ni a mano con la API de plugins ni al crearlas. Por
+  // eso el orden se compara por grupos: primero las que no son variantes y después las variantes,
+  // cada grupo en el orden de docs/figma-map.md.
+  const figmaOrder = [...expected.filter((property) => property.type !== 'VARIANT'), ...expected.filter((property) => property.type === 'VARIANT')]
   const order = (names) => names.filter((name) => expectedNames.has(name) && byName.has(name))
   const actualOrder = order(actual.map((property) => property.name))
-  const expectedOrder = order(expected.map((property) => property.name))
+  const expectedOrder = order(figmaOrder.map((property) => property.name))
   if (actualOrder.join(',') !== expectedOrder.join(',')) {
-    problems.push(`las propiedades van en otro orden: en Figma ${actualOrder.join(', ')}; en docs/figma-map.md ${expectedOrder.join(', ')}.`)
+    problems.push(`las propiedades van en otro orden: en Figma ${actualOrder.join(', ')}; según docs/figma-map.md (primero las normales y después las variantes) ${expectedOrder.join(', ')}.`)
   }
   return problems
 }

@@ -6,14 +6,14 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 | Componente | Estado | 1. Contrato | 2. Historias y pruebas | 3. Solo tokens | 4. Accesibilidad | 5. Evals | Figma |
 |---|---|---|---|---|---|---|---|
-| Badge | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
-| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Card | `draft` | ✅ | ❌ | ✅ | ✅ | — | ❌ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Switch | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Textarea | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 
 ## Qué significa cada estado
@@ -35,15 +35,10 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ## Qué falta
 
-### Badge
-
-- Figma: las propiedades van en otro orden: en Figma children., children, iconStart, iconStart., color, variant, size; en docs/figma-map.md children., children, color, variant, size, iconStart, iconStart..
-
 ### Button
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 0 de 5 intentos (bloque after).
-- Figma: las propiedades van en otro orden: en Figma children, iconStart, iconStart., iconEnd, iconEnd., icon, icon., variant, size, iconOnly, fullWidth, isLoading, disabled, state; en docs/figma-map.md children, variant, size, iconStart, iconStart., iconEnd, iconEnd., icon, icon., iconOnly, fullWidth, isLoading, disabled, state.
 
 ### Card
 
@@ -51,7 +46,6 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=4.
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=5.
 - 2. Historias de todas sus variantes y estados, y pruebas de lógica: Ninguna historia enseña headingLevel=6.
-- Figma: las propiedades van en otro orden: en Figma heading., heading, description., description, icon, icon., footer, children, headingLevel, variant; en docs/figma-map.md heading., heading, headingLevel, description., description, icon, icon., footer, variant, children.
 - Figma: contracts/card.json ha cambiado (2026-12-21) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma.
 
 ### Dialog
@@ -67,15 +61,10 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 ### Input
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil todavía no se ha pasado (o no lo ha revisado una persona).
-- Figma: las propiedades van en otro orden: en Figma label, message, iconStart, iconStart., placeholder., placeholder, value., value, invalid, size, disabled, state; en docs/figma-map.md label, message, invalid, iconStart, iconStart., size, placeholder., placeholder, value., value, disabled, state.
 
 ### Switch
 
 - 5. Los evals que lo usan aciertan: el eval 01-recordatorios todavía no se ha pasado (o no lo ha revisado una persona).
-
-### Textarea
-
-- Figma: las propiedades van en otro orden: en Figma label, message, placeholder., placeholder, value., value, invalid, disabled, state; en docs/figma-map.md label, message, invalid, placeholder., placeholder, value., value, disabled, state.
 
 ### Toast
 

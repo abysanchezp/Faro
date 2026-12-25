@@ -372,7 +372,7 @@
     },
     {
       "date": "2026-12-25",
-      "commit": "54797e3",
+      "commit": "7253a8b",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -396,9 +396,9 @@
         }
       },
       "states": {
-        "draft": 7,
+        "draft": 6,
         "beta": 0,
-        "stable": 2,
+        "stable": 3,
         "deprecated": 0
       },
       "components": {
@@ -473,20 +473,15 @@
           "deprecated": null
         },
         "Card": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
               "missing": []
             },
             "2": {
-              "ok": false,
-              "missing": [
-                "Ninguna historia enseña headingLevel=2.",
-                "Ninguna historia enseña headingLevel=4.",
-                "Ninguna historia enseña headingLevel=5.",
-                "Ninguna historia enseña headingLevel=6."
-              ]
+              "ok": true,
+              "missing": []
             },
             "3": {
               "ok": true,

@@ -2,15 +2,15 @@ import { IconAlertTriangle, IconCheck } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { tabOut, tabTo } from '../stories/keyboard'
 import { Badge, Button } from '@/components'
-import { controlIcono } from '../stories/iconos'
+import { iconControl } from '../stories/icons'
 
-const colores = ['neutral', 'brand', 'success', 'warning', 'error', 'info'] as const
+const colors = ['neutral', 'brand', 'success', 'warning', 'error', 'info'] as const
 
 const meta = {
   title: 'Componentes/Badge',
   component: Badge,
   args: { children: 'Etiqueta' },
-  argTypes: { iconStart: { ...controlIcono, description: 'Icono delante del texto.' } },
+  argTypes: { iconStart: { ...iconControl, description: 'Icono delante del texto.' } },
 } satisfies Meta<typeof Badge>
 
 export default meta
@@ -22,7 +22,7 @@ export const PorDefecto: Story = {}
 export const Colores: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-space-sm">
-      {colores.map((color) => (
+      {colors.map((color) => (
         <Badge key={color} {...args} color={color}>{color}</Badge>
       ))}
     </div>
@@ -34,7 +34,7 @@ export const Variantes: Story = {
     <div className="flex flex-col gap-space-md">
       {(['ghost', 'primary', 'secondary'] as const).map((variant) => (
         <div key={variant} className="flex flex-wrap items-center gap-space-sm">
-          {colores.map((color) => (
+          {colors.map((color) => (
             <Badge key={color} {...args} variant={variant} color={color}>{variant}</Badge>
           ))}
         </div>

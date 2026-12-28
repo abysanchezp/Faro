@@ -13,7 +13,7 @@ import {
 } from '@tabler/icons-react'
 
 // Iconos que se pueden elegir desde los controles de Storybook.
-export const iconos: Record<string, TablerIcon | undefined> = {
+export const icons: Record<string, TablerIcon | undefined> = {
   Ninguno: undefined,
   IconPlus,
   IconTrash,
@@ -27,8 +27,8 @@ export const iconos: Record<string, TablerIcon | undefined> = {
   IconDroplet,
 }
 
-export const controlIcono = {
-  options: Object.keys(iconos),
-  mapping: iconos,
+export const iconControl = {
+  options: Object.keys(icons),
+  mapping: icons,
   control: { type: 'select' },
 } as const

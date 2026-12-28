@@ -13,7 +13,7 @@ import { Badge, Button, Card, Input } from '@/components'
 // componentes actuales de Faro. Las respuestas son de ejemplo: todavía no
 // hay ningún asistente de verdad conectado.
 
-export const titulo = 'Asistente (antes)'
+export const title = 'Asistente (antes)'
 
 interface Mensaje {
   id: number

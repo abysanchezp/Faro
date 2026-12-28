@@ -20,64 +20,64 @@ import { Badge, Button, Card, Input } from '@/components'
 
 // Valores que trae Tailwind por defecto. No son los de Faro.
 
-const colores = [
+const colors = [
   'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan',
   'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose',
   'slate', 'gray', 'zinc', 'neutral', 'stone', 'mauve', 'olive', 'mist', 'taupe',
 ]
 
-const tonos = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 
 // Cada paso de espaciado equivale a 0,25rem (4px). "px" es 1 píxel.
-const espaciados = [
+const spacings = [
   '0', 'px', '0.5', '1', '1.5', '2', '2.5', '3', '4', '5', '6', '8', '10',
   '12', '16', '20', '24', '32', '40', '48', '64', '80', '96',
 ]
 
-const radios = [
-  { nombre: 'none', valor: '0' },
-  { nombre: 'xs', valor: '0.125rem' },
-  { nombre: 'sm', valor: '0.25rem' },
-  { nombre: 'md', valor: '0.375rem' },
-  { nombre: 'lg', valor: '0.5rem' },
-  { nombre: 'xl', valor: '0.75rem' },
-  { nombre: '2xl', valor: '1rem' },
-  { nombre: '3xl', valor: '1.5rem' },
-  { nombre: '4xl', valor: '2rem' },
-  { nombre: 'full', valor: 'círculo' },
+const radii = [
+  { name: 'none', value: '0' },
+  { name: 'xs', value: '0.125rem' },
+  { name: 'sm', value: '0.25rem' },
+  { name: 'md', value: '0.375rem' },
+  { name: 'lg', value: '0.5rem' },
+  { name: 'xl', value: '0.75rem' },
+  { name: '2xl', value: '1rem' },
+  { name: '3xl', value: '1.5rem' },
+  { name: '4xl', value: '2rem' },
+  { name: 'full', value: 'círculo' },
 ]
 
-const textos = [
-  { nombre: 'xs', valor: '0.75rem' },
-  { nombre: 'sm', valor: '0.875rem' },
-  { nombre: 'base', valor: '1rem' },
-  { nombre: 'lg', valor: '1.125rem' },
-  { nombre: 'xl', valor: '1.25rem' },
-  { nombre: '2xl', valor: '1.5rem' },
-  { nombre: '3xl', valor: '1.875rem' },
-  { nombre: '4xl', valor: '2.25rem' },
-  { nombre: '5xl', valor: '3rem' },
-  { nombre: '6xl', valor: '3.75rem' },
-  { nombre: '7xl', valor: '4.5rem' },
-  { nombre: '8xl', valor: '6rem' },
-  { nombre: '9xl', valor: '8rem' },
+const textSizes = [
+  { name: 'xs', value: '0.75rem' },
+  { name: 'sm', value: '0.875rem' },
+  { name: 'base', value: '1rem' },
+  { name: 'lg', value: '1.125rem' },
+  { name: 'xl', value: '1.25rem' },
+  { name: '2xl', value: '1.5rem' },
+  { name: '3xl', value: '1.875rem' },
+  { name: '4xl', value: '2.25rem' },
+  { name: '5xl', value: '3rem' },
+  { name: '6xl', value: '3.75rem' },
+  { name: '7xl', value: '4.5rem' },
+  { name: '8xl', value: '6rem' },
+  { name: '9xl', value: '8rem' },
 ]
 
-const iconos = [
-  { nombre: 'Barbell', Icono: IconBarbell },
-  { nombre: 'Run', Icono: IconRun },
-  { nombre: 'Apple', Icono: IconApple },
-  { nombre: 'Heartbeat', Icono: IconHeartbeat },
-  { nombre: 'Scale', Icono: IconScale },
-  { nombre: 'CalendarEvent', Icono: IconCalendarEvent },
-  { nombre: 'MessageChatbot', Icono: IconMessageChatbot },
-  { nombre: 'ChartLine', Icono: IconChartLine },
+const icons = [
+  { name: 'Barbell', Icon: IconBarbell },
+  { name: 'Run', Icon: IconRun },
+  { name: 'Apple', Icon: IconApple },
+  { name: 'Heartbeat', Icon: IconHeartbeat },
+  { name: 'Scale', Icon: IconScale },
+  { name: 'CalendarEvent', Icon: IconCalendarEvent },
+  { name: 'MessageChatbot', Icon: IconMessageChatbot },
+  { name: 'ChartLine', Icon: IconChartLine },
 ]
 
-function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="mb-4 text-2xl font-semibold">{titulo}</h2>
+      <h2 className="mb-4 text-2xl font-semibold">{title}</h2>
       {children}
     </section>
   )
@@ -91,83 +91,83 @@ function Tailwind() {
         Valores que trae Tailwind CSS por defecto. Todavía no son los del design system Faro.
       </p>
 
-      <Seccion titulo="Paleta de color">
+      <Section title="Paleta de color">
         <div className="overflow-x-auto">
           <div className="min-w-[44rem] space-y-2">
             <div className="grid grid-cols-[6rem_repeat(11,minmax(0,1fr))] gap-1 text-xs text-gray-500">
               <span />
-              {tonos.map((tono) => (
-                <span key={tono} className="text-center">{tono}</span>
+              {shades.map((shade) => (
+                <span key={shade} className="text-center">{shade}</span>
               ))}
             </div>
-            {colores.map((color) => (
+            {colors.map((color) => (
               <div key={color} className="grid grid-cols-[6rem_repeat(11,minmax(0,1fr))] items-center gap-1">
                 <span className="text-sm font-medium">{color}</span>
-                {tonos.map((tono) => (
+                {shades.map((shade) => (
                   <div
-                    key={tono}
-                    className={`h-10 rounded-md bg-${color}-${tono}`}
-                    title={`${color}-${tono}`}
+                    key={shade}
+                    className={`h-10 rounded-md bg-${color}-${shade}`}
+                    title={`${color}-${shade}`}
                     role="img"
-                    aria-label={`${color}-${tono}`}
+                    aria-label={`${color}-${shade}`}
                   />
                 ))}
               </div>
             ))}
           </div>
         </div>
-      </Seccion>
+      </Section>
 
-      <Seccion titulo="Espaciado">
+      <Section title="Espaciado">
         <p className="mb-4 text-sm text-gray-600">Cada paso equivale a 0,25rem (4px).</p>
         <div className="space-y-2">
-          {espaciados.map((paso) => (
-            <div key={paso} className="flex items-center gap-4">
-              <span className="w-12 shrink-0 text-sm font-medium">{paso}</span>
+          {spacings.map((step) => (
+            <div key={step} className="flex items-center gap-4">
+              <span className="w-12 shrink-0 text-sm font-medium">{step}</span>
               <span className="w-20 shrink-0 text-xs text-gray-500">
-                {paso === 'px' ? '1px' : `${Number(paso) * 0.25}rem`}
+                {step === 'px' ? '1px' : `${Number(step) * 0.25}rem`}
               </span>
-              <div className={`h-4 bg-teal-500 w-${paso}`} />
+              <div className={`h-4 bg-teal-500 w-${step}`} />
             </div>
           ))}
         </div>
-      </Seccion>
+      </Section>
 
-      <Seccion titulo="Radios">
+      <Section title="Radios">
         <div className="flex flex-wrap gap-6">
-          {radios.map(({ nombre, valor }) => (
-            <div key={nombre} className="flex flex-col items-center gap-2">
-              <div className={`size-20 border-2 border-teal-600 bg-teal-100 rounded-${nombre}`} />
-              <span className="text-sm font-medium">{nombre}</span>
-              <span className="text-xs text-gray-500">{valor}</span>
+          {radii.map(({ name, value }) => (
+            <div key={name} className="flex flex-col items-center gap-2">
+              <div className={`size-20 border-2 border-teal-600 bg-teal-100 rounded-${name}`} />
+              <span className="text-sm font-medium">{name}</span>
+              <span className="text-xs text-gray-500">{value}</span>
             </div>
           ))}
         </div>
-      </Seccion>
+      </Section>
 
-      <Seccion titulo="Tamaños de texto">
+      <Section title="Tamaños de texto">
         <div className="space-y-3">
-          {textos.map(({ nombre, valor }) => (
-            <div key={nombre} className="flex items-baseline gap-4">
-              <span className="w-12 shrink-0 text-sm font-medium">{nombre}</span>
-              <span className="w-20 shrink-0 text-xs text-gray-500">{valor}</span>
-              <span className={`truncate text-${nombre}`}>Faro</span>
+          {textSizes.map(({ name, value }) => (
+            <div key={name} className="flex items-baseline gap-4">
+              <span className="w-12 shrink-0 text-sm font-medium">{name}</span>
+              <span className="w-20 shrink-0 text-xs text-gray-500">{value}</span>
+              <span className={`truncate text-${name}`}>Faro</span>
             </div>
           ))}
         </div>
-      </Seccion>
+      </Section>
 
-      <Seccion titulo="Iconos (Tabler Icons)">
+      <Section title="Iconos (Tabler Icons)">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-          {iconos.map(({ nombre, Icono }) => (
-            <div key={nombre} className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4">
-              <Icono size={32} stroke={1.5} aria-hidden="true" />
-              <span className="text-xs">{nombre}</span>
+          {icons.map(({ name, Icon }) => (
+            <div key={name} className="flex flex-col items-center gap-2 rounded-lg border border-gray-200 p-4">
+              <Icon size={32} stroke={1.5} aria-hidden="true" />
+              <span className="text-xs">{name}</span>
             </div>
           ))}
         </div>
-      </Seccion>
-      <Seccion titulo="Componentes (borrador)">
+      </Section>
+      <Section title="Componentes (borrador)">
         <p className="mb-6 text-sm text-gray-600">
           Primeros componentes de Faro. Sus colores y tamaños son provisionales y salen de la paleta de Tailwind.
         </p>
@@ -235,7 +235,7 @@ function Tailwind() {
           <Badge color="brand" variant="secondary">Secondary</Badge>
           <Badge color="brand" size="sm">Pequeño</Badge>
         </div>
-      </Seccion>
+      </Section>
     </main>
   )
 }

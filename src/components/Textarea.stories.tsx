@@ -48,11 +48,11 @@ export const Teclado: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const notas = canvas.getByLabelText('Notas')
+    const notesField = canvas.getByLabelText('Notas')
 
-    await tabTo(notas)
+    await tabTo(notesField)
     await userEvent.keyboard('Primera línea{Enter}Segunda línea')
-    await expect(notas).toHaveValue('Primera línea\nSegunda línea')
+    await expect(notesField).toHaveValue('Primera línea\nSegunda línea')
     // El área desactivada se salta y el foco pasa al botón.
     await tabTo(canvas.getByRole('button', { name: 'Guardar' }))
     await tabOut()

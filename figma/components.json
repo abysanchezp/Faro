@@ -7,7 +7,7 @@
       "page": "Badge",
       "id": "28:2",
       "key": "204d3def8f4af172e9f2a9472c02df4955e8d95c",
-      "syncedAt": "2026-12-18T05:06:51Z",
+      "syncedAt": "2026-12-28T06:43:51Z",
       "properties": [
         { "name": "children.", "type": "BOOLEAN", "default": true },
         { "name": "children", "type": "TEXT", "default": "Etiqueta" },
@@ -24,7 +24,7 @@
       "page": "Button",
       "id": "7:1428",
       "key": "4861a30bcb7547d506f05e2255bd929d859d9616",
-      "syncedAt": "2026-12-17T15:45:29Z",
+      "syncedAt": "2026-12-28T06:43:51Z",
       "properties": [
         { "name": "children", "type": "TEXT", "default": "Botón" },
         { "name": "iconStart", "type": "INSTANCE_SWAP", "default": "Plus" },
@@ -48,7 +48,7 @@
       "page": "Card",
       "id": "32:327",
       "key": "13e081ff1167dc4602e81ecd5da76546579905f3",
-      "syncedAt": "2026-12-25T08:13:08Z",
+      "syncedAt": "2026-12-28T06:43:51Z",
       "properties": [
         { "name": "heading.", "type": "BOOLEAN", "default": true },
         { "name": "heading", "type": "TEXT", "default": "Fuerza: tren inferior" },
@@ -81,7 +81,7 @@
       "page": "Input",
       "id": "42:409",
       "key": "21de36a3b08e3a4cf751251aa2ec87c84ce6a9e8",
-      "syncedAt": "2026-12-28T06:39:15Z",
+      "syncedAt": "2026-12-28T06:46:02Z",
       "properties": [
         { "name": "label", "type": "TEXT", "default": "Nombre" },
         { "name": "message", "type": "BOOLEAN", "default": false },

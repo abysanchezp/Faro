@@ -4,70 +4,70 @@ import Tailwind from './pages/Tailwind'
 // Índice de Faro: un menú arriba y, debajo, la página elegida.
 // Cada página tiene su propia dirección con # (por ejemplo, #/antes).
 
-interface Pagina {
+interface Page {
   /** Parte de la dirección después de #/, por ejemplo 'antes'. */
-  ruta: string
+  route: string
   /** Texto del menú. */
-  titulo: string
-  Componente: ComponentType
+  title: string
+  Component: ComponentType
 }
 
-interface ModuloPantalla {
+interface ScreenModule {
   default: ComponentType
   /** Texto opcional para el menú. Si no existe, se usa el nombre del archivo. */
-  titulo?: string
+  title?: string
 }
 
 // Busca automáticamente todas las pantallas de src/screens/.
 // Para añadir una pantalla nueva basta con crear el archivo: aparece sola en el menú.
 // Las historias de Storybook de las pantallas (citas.stories.tsx) no son pantallas.
-const modulos = import.meta.glob<ModuloPantalla>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
+const modules = import.meta.glob<ScreenModule>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
 
-const pantallas: Pagina[] = Object.entries(modulos)
-  .map(([archivo, modulo]) => {
-    const ruta = archivo.replace('./screens/', '').replace('.tsx', '')
-    return { ruta, titulo: modulo.titulo ?? ruta, Componente: modulo.default }
+const screens: Page[] = Object.entries(modules)
+  .map(([file, screenModule]) => {
+    const route = file.replace('./screens/', '').replace('.tsx', '')
+    return { route, title: screenModule.title ?? route, Component: screenModule.default }
   })
-  .sort((a, b) => a.ruta.localeCompare(b.ruta))
+  .sort((a, b) => a.route.localeCompare(b.route))
 
-const paginas: Pagina[] = [{ ruta: 'tailwind', titulo: 'Tailwind', Componente: Tailwind }, ...pantallas]
+const pages: Page[] = [{ route: 'tailwind', title: 'Tailwind', Component: Tailwind }, ...screens]
 
-function leerRuta() {
+function readRoute() {
   return window.location.hash.replace(/^#\/?/, '')
 }
 
 function App() {
-  const [ruta, setRuta] = useState(leerRuta)
+  const [route, setRuta] = useState(readRoute)
 
   useEffect(() => {
-    const alCambiar = () => setRuta(leerRuta())
-    window.addEventListener('hashchange', alCambiar)
-    return () => window.removeEventListener('hashchange', alCambiar)
+    const handleHashChange = () => setRuta(readRoute())
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
   // Sin dirección, o con una que no existe, se muestra la primera página (Tailwind).
-  const actual = paginas.find((pagina) => pagina.ruta === ruta) ?? paginas[0]
-  const { Componente } = actual
+  const current = pages.find((page) => page.route === route) ?? pages[0]
+  const { Component } = current
 
   return (
     <div className="flex h-dvh flex-col bg-background-neutral text-text-neutral">
       <header className="shrink-0 border-b border-border-neutral">
         <nav aria-label="Páginas de Faro" className="flex items-center gap-1 overflow-x-auto px-4 py-2">
           <span className="mr-3 font-semibold">Faro</span>
-          {paginas.map((pagina) => {
-            const activa = pagina.ruta === actual.ruta
+          {pages.map((page) => {
+            const isActive = page.route === current.route
             return (
               <a
-                key={pagina.ruta}
-                href={`#/${pagina.ruta}`}
-                aria-current={activa ? 'page' : undefined}
+                key={page.route}
+                href={`#/${page.route}`}
+                aria-current={isActive ? 'page' : undefined}
                 className={[
                   'rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
                   'focus-visible:focus-ring',
-                  activa ? 'bg-background-neutral-inverted text-text-neutral-inverted' : 'text-text-neutral-subtle hover:bg-background-neutral-hover',
+                  isActive ? 'bg-background-neutral-inverted text-text-neutral-inverted' : 'text-text-neutral-subtle hover:bg-background-neutral-hover',
                 ].join(' ')}
               >
-                {pagina.titulo}
+                {page.title}
               </a>
             )
           })}
@@ -75,7 +75,7 @@ function App() {
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <Componente key={actual.ruta} />
+        <Component key={current.route} />
       </div>
     </div>
   )

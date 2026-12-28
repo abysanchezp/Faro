@@ -1,7 +1,7 @@
 import { IconApple, IconBarbell, IconDroplet, IconPlayerPlay } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { tabOut, tabTo } from '../stories/keyboard'
-import { controlIcono } from '../stories/iconos'
+import { iconControl } from '../stories/icons'
 import { Badge, Button, Card } from '@/components'
 
 const meta = {
@@ -12,17 +12,17 @@ const meta = {
     description: '45 minutos · 6 ejercicios',
     children: <p className="text-body">Sentadillas, zancadas y puente de glúteo.</p>,
   },
-  argTypes: { icon: controlIcono, footer: { control: false }, children: { control: false } },
+  argTypes: { icon: iconControl, footer: { control: false }, children: { control: false } },
 } satisfies Meta<typeof Card>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 // Limita el ancho de las historias que enseñan una sola tarjeta.
-const estrecho: Story['decorators'] = [(Story) => <div className="max-w-size-container-sm"><Story /></div>]
+const narrow: Story['decorators'] = [(Story) => <div className="max-w-size-container-sm"><Story /></div>]
 
 /** Tarjeta por defecto. Prueba a cambiar sus opciones en el panel de controles. */
-export const PorDefecto: Story = { decorators: estrecho }
+export const PorDefecto: Story = { decorators: narrow }
 
 export const Variantes: Story = {
   render: (args) => (
@@ -35,7 +35,7 @@ export const Variantes: Story = {
 }
 
 export const ConIconoYPie: Story = {
-  decorators: estrecho,
+  decorators: narrow,
   name: 'Con icono y pie',
   args: {
     icon: IconBarbell,
@@ -44,7 +44,7 @@ export const ConIconoYPie: Story = {
 }
 
 export const Comida: Story = {
-  decorators: estrecho,
+  decorators: narrow,
   args: {
     variant: 'primary',
     icon: IconApple,
@@ -56,7 +56,7 @@ export const Comida: Story = {
 }
 
 export const SoloContenido: Story = {
-  decorators: estrecho,
+  decorators: narrow,
   name: 'Solo contenido',
   args: {
     heading: undefined,
@@ -70,7 +70,7 @@ export const SoloContenido: Story = {
  * pero lo que lleva dentro sí, en orden y con el anillo doble.
  */
 export const Teclado: Story = {
-  decorators: estrecho,
+  decorators: narrow,
   args: {
     icon: IconBarbell,
     footer: (
@@ -110,7 +110,7 @@ export const NivelDelTitulo: Story = {
  */
 export const TodosLosNiveles: Story = {
   name: 'Todos los niveles del título',
-  decorators: estrecho,
+  decorators: narrow,
   render: (args) => (
     <div className="flex flex-col gap-space-md">
       <Card {...args} headingLevel={2} heading="Plan de la semana" description="Nivel 2" children={undefined} />

@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import { tabOut, tabTo } from '../stories/keyboard'
 import { Button, Input } from '@/components'
-import { controlIcono } from '../stories/iconos'
+import { iconControl } from '../stories/icons'
 
 const meta = {
   title: 'Componentes/Input',
   component: Input,
   args: { label: 'Nombre', placeholder: 'Escribe tu nombre' },
-  argTypes: { iconStart: { ...controlIcono, description: 'Icono delante del texto, dentro del campo.' } },
+  argTypes: { iconStart: { ...iconControl, description: 'Icono delante del texto, dentro del campo.' } },
   decorators: [(Story) => <div className="max-w-size-container-sm"><Story /></div>],
 } satisfies Meta<typeof Input>
 
@@ -66,13 +66,13 @@ export const Teclado: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const nombre = canvas.getByLabelText('Nombre')
-    const correo = canvas.getByLabelText('Correo')
+    const nameField = canvas.getByLabelText('Nombre')
+    const emailField = canvas.getByLabelText('Correo')
 
-    await tabTo(nombre)
+    await tabTo(nameField)
     await userEvent.keyboard('Ana')
-    await expect(nombre).toHaveValue('Ana')
-    await tabTo(correo)
+    await expect(nameField).toHaveValue('Ana')
+    await tabTo(emailField)
     // El campo desactivado se salta y el foco pasa al botón.
     await tabTo(canvas.getByRole('button', { name: 'Enviar' }))
     await tabOut()

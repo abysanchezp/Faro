@@ -25,7 +25,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 - **Las historias de Card no enseñan todos los valores de `headingLevel`** (solo el 3). Por eso Card no cumple el criterio 2 del [ADR-004](adr/004-estado-de-componentes.md).
 - **Card acepta `onClick` y `tabIndex`.** Badge ya los rechaza. Una tarjeta con `onClick` no se podría usar con el teclado.
-- **Nombres internos en español dentro del código.** Por ejemplo, `Variante`, `Tamano`, `tamanos`, `colores`, `resto` o `Icono`. El principio 5 del [ADR-001](adr/001-alcance.md) pide el código en inglés, así que hay que pasarlos.
+- **Los nombres de las historias siguen en español** (`PorDefecto`, `Teclado`, `Variantes`, `ConIcono`…). Son nombres de código, así que el principio 5 del [ADR-001](adr/001-alcance.md) pide pasarlos al inglés, pero los citan los checks (`Teclado`), las skills (`PorDefecto`) y varios documentos: hay que cambiarlos todos a la vez.
 - **La rueda de carga de Button no se para** si la persona pidió menos animaciones en su sistema (movimiento reducido, fuera de las cinco reglas).
 - **Badge no parte su texto en dos líneas.** Con un texto largo, en una pantalla estrecha, podría salirse.
 - **Toast no tiene una zona de avisos fija.** Con `role="status"`, algunos lectores de pantalla no leen un aviso que aparece de golpe. Hace falta una zona (región en vivo) que exista desde que se abre la pantalla y en la que se vayan poniendo los avisos.

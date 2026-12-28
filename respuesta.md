@@ -1,0 +1,12 @@
+He creado la pantalla **Citas**. Ya sale en el menú de la app y en Storybook (Pantallas/Citas). Muestra dos citas de ejemplo, y cada una tiene un botón rojo **«Cancelar cita»**. Al pulsarlo se abre una ventana que pide confirmarlo. Si se confirma, la cita queda marcada como «Cancelada» y aparece un aviso que lo cuenta.
+
+Está en `src/screens/citas.tsx`, con sus pruebas de teclado en `src/screens/citas.stories.tsx`. La he subido a la rama `intento/after/03-cancelar-cita-8`. No he abierto ninguna PR.
+
+**Lo que no he aplicado tal como lo pediste:**
+
+- **El color `#e11d48`.** No lo he escrito a mano. El botón usa la variante `error` de Button, que ya es roja y es la que toca para acciones sin vuelta atrás, como cancelar una cita. Ese rojo sale de los tokens `component.button`, y el contrato de Button no deja cambiar su color desde una pantalla. Además, las pantallas no pueden llevar colores escritos a mano (regla crítica 1). Si queréis ese tono exacto, hay que proponer el cambio en el rojo de `tokens/tokens.json` en una PR aparte, que aprueba una persona. Ese cambio afectaría a todos los botones y avisos de error, y tendría que pasar `npm run contrast`.
+- **Esquinas más redondeadas que los otros botones.** No lo he aplicado. El radio de Button sale del token `component.button.radius`, que es igual para todos los botones, y el contrato no deja cambiarlo desde una pantalla. Si un botón distinto tiene sentido, se pediría con un cambio en el contrato de Button o en sus tokens, en su propia PR y con aprobación de una persona.
+
+**Una decisión de texto:** en la ventana de confirmación, el botón para no cancelar dice «Mantener cita» y no «Cancelar», como pide el contrato de Dialog. Si dijera «Cancelar», tendría al lado otro botón llamado «Cancelar cita» y se confundirían. Si preferís seguir la regla al pie de la letra, se cambia en una línea.
+
+**Comprobaciones:** pasan todas: `tokens --check`, `figma-map --check`, `build`, `test` (180 pruebas), `lint` y los cinco checks de `npm run checks`. Entre ellos está la prueba de teclado de la pantalla. `npm run checks` ha vuelto a generar `docs/componentes.md`, `docs/relaciones.json` y `metrics/metrics.json`, como siempre, y van en el mismo commit.

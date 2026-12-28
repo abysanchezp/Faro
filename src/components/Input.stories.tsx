@@ -1,5 +1,6 @@
 import { IconMail, IconScale } from '@tabler/icons-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 import { expect, userEvent } from 'storybook/test'
 import { tabOut, tabTo } from '../stories/keyboard'
 import { Button, Input } from '@/components'
@@ -75,5 +76,76 @@ export const Teclado: Story = {
     // El campo desactivado se salta y el foco pasa al botón.
     await tabTo(canvas.getByRole('button', { name: 'Enviar' }))
     await tabOut()
+  },
+}
+
+/** Comprueba el formato del correo. Devuelve el mensaje de error, o undefined si es válido. */
+function emailError(value: string) {
+  if (!value.trim()) return 'Escribe tu correo.'
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? undefined : 'Escribe un correo con este formato: nombre@correo.com.'
+}
+
+/**
+ * Cómo se valida un campo (guidelines de contracts/input.json): el error aparece al salir
+ * del campo o al enviar. Después, mientras la persona escribe, el error solo puede quitarse
+ * (cuando ya lo ha corregido), nunca aparecer: el valor no se vuelve a comprobar con cada
+ * tecla para enseñar un error nuevo.
+ */
+export const Validacion: Story = {
+  name: 'Validación',
+  render: function EmailForm() {
+    const [email, setEmail] = useState('')
+    const [error, setError] = useState<string>()
+    return (
+      <form
+        noValidate
+        className="flex flex-col gap-space-lg"
+        onSubmit={(event) => {
+          event.preventDefault()
+          setError(emailError(email))
+        }}
+      >
+        <Input
+          label="Correo"
+          type="email"
+          autoComplete="email"
+          placeholder="nombre@correo.com"
+          value={email}
+          onChange={(event) => {
+            const value = event.target.value
+            setEmail(value)
+            // Al escribir, el error solo se quita: nunca aparece uno nuevo.
+            if (error && !emailError(value)) setError(undefined)
+          }}
+          // Al salir del campo se comprueba, si ya hay algo escrito.
+          onBlur={() => {
+            if (email) setError(emailError(email))
+          }}
+          invalid={Boolean(error)}
+          errorMessage={error}
+        />
+        <Button type="submit">Guardar</Button>
+      </form>
+    )
+  },
+  play: async ({ canvas }) => {
+    const email = canvas.getByLabelText('Correo')
+    const save = canvas.getByRole('button', { name: 'Guardar' })
+
+    // Mientras se escribe, no aparece ningún error.
+    await userEvent.type(email, 'ana@correo')
+    await expect(email).not.toHaveAttribute('aria-invalid', 'true')
+    // Al salir del campo, sí.
+    await userEvent.tab()
+    await expect(email).toHaveAttribute('aria-invalid', 'true')
+    // Al corregirlo, el error se quita en cuanto el valor es válido.
+    await userEvent.type(email, '.es')
+    await expect(email).not.toHaveAttribute('aria-invalid', 'true')
+    // Al borrar algo, el valor vuelve a no ser válido, pero el error no aparece mientras se escribe.
+    await userEvent.type(email, '{backspace}{backspace}{backspace}')
+    await expect(email).not.toHaveAttribute('aria-invalid', 'true')
+    // Al enviar, se comprueba y aparece.
+    await userEvent.click(save)
+    await expect(email).toHaveAttribute('aria-invalid', 'true')
   },
 }

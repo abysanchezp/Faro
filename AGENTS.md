@@ -44,6 +44,16 @@ Todo lo nuevo (un componente, una pantalla o un prototipo) cumple esto antes de 
 - Cumple las cinco reglas de [docs/accesibilidad.md](docs/accesibilidad.md).
 - Pasan `npm run tokens -- --check`, `npm run figma-map -- --check`, `npm run build` y `npm test`. Para abrir una PR, también `npm run lint` y `npm run checks`, que comprueba las cinco reglas críticas (con `npm run contrast` dentro). GitHub los pasa en cada PR (`.github/workflows/checks.yml`).
 
+## Cuando te piden algo que va contra Faro
+
+Si un encargo pide algo que Faro no deja hacer desde una pantalla (un color escrito a mano, otro radio, una variante que no existe, un componente que falta):
+
+1. **No lo apliques** ni lo escribas a mano. Usa lo que Faro ya tiene: la variante, el token o el componente que corresponde. Si falta un componente, para y avisa (principio 2 del [ADR-001](docs/adr/001-alcance.md)).
+2. **Dilo en la respuesta**, para cada cosa que no has aplicado:
+   - **qué** no has aplicado;
+   - **por qué:** de qué token o de qué regla del contrato sale (por ejemplo, el color y el radio de Button salen de los tokens `component.button`, y su contrato no deja cambiarlos desde una pantalla);
+   - **cómo se pediría:** proponiendo el cambio en `tokens/tokens.json` o en el contrato, en su propia PR, que aprueba una persona (sección «Permisos» y [ADR-003](docs/adr/003-fuente-de-verdad.md)).
+
 ## Reglas críticas
 
 Cada una tiene su check en `scripts/checks/`, y `npm run checks` los pasa todos.

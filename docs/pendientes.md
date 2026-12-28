@@ -58,7 +58,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Repositorio
 
-- **Los intentos de los evals que lanza otra sesión reciben el encargo como un aviso del sistema,** no como un mensaje de una persona. En los evals 01, 02 y 04, uno de 30 se paró a pedir confirmación y hubo que repetirlo, y otros cuatro lo notaron. Hay que decir en `evals/README.md` que el encargo lo pegue una persona, o que se revise cada intento por si se ha parado por esto.
 
 - **npm avisa de 3 problemas de seguridad** (1 crítico y 2 moderados) en herramientas de desarrollo, no en la app: `cross-spawn`, que viene de ESLint, y `glob` y `minimatch`, que vienen de Storybook. `npm audit fix` (sin `--force`) dice que los arregla; hay que probarlo en su propia PR.
 - **Proteger la rama `antes`** en GitHub, para que nadie la cambie por error.

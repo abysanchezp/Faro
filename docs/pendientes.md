@@ -49,6 +49,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 
 ## Documentación
 
+- **El ADR-004 cuenta como «Figma desactualizado» cualquier cambio del contrato o del código.** También un cambio que no llega a Figma, como el texto de `guidelines` o un nombre interno del código. Así, un componente `stable` baja a `beta` aunque Figma siga igual, y hay que volver a revisarlo en Figma para actualizar su `syncedAt`. Se podría ajustar el ADR para que solo cuenten los cambios que llegan a Figma (su sección de `docs/figma-map.md` y el aspecto del componente).
 - **El ADR-001 y `docs/accesibilidad.md` se contradicen en las clases de texto de las pantallas.** El principio 2 del ADR-001 solo deja clases de colocación, y `docs/accesibilidad.md` (línea 188) dice que el tamaño de los títulos lo dan los tokens (`text-heading`…). Faro no tiene un componente para títulos ni para párrafos. En los evals se han dado por buenas (decisión del 25/12/2026, en `evals/resultados.md`). Falta un ADR que lo resuelva: o componentes de texto (`Heading` y `Text`), o permitir esas clases solo en etiquetas de texto.
 - **El principio 3 del [ADR-001](adr/001-alcance.md) busca una fila `| X | ✅ |` en `docs/componentes.md`.** Desde el ADR-004, esa tabla la genera `npm run checks` y la fila empieza por el estado (`| X | beta | ✅ …`). Hay que ajustar la frase cuando se revise el ADR-001.
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.

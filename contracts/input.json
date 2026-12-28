@@ -315,7 +315,7 @@
       "Usa hint para el formato o para explicar por qué se pide el dato.",
       "Elige el type del dato (email, number, tel…): cambia el teclado del móvil.",
       "Pon autoComplete en los datos personales (nombre, correo) para que el navegador los rellene.",
-      "Muestra el error al salir del campo o al enviar, no mientras la persona escribe."
+      "Muestra el error al salir del campo o al enviar. Después, mientras la persona escribe, el error solo puede quitarse (cuando ya lo ha corregido), nunca aparecer: no vuelvas a comprobar el valor con cada tecla para enseñar un error nuevo."
     ],
     "dont": [
       "No uses el placeholder como etiqueta ni para dar instrucciones: desaparece al escribir.",

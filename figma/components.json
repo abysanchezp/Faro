@@ -81,7 +81,7 @@
       "page": "Input",
       "id": "42:409",
       "key": "21de36a3b08e3a4cf751251aa2ec87c84ce6a9e8",
-      "syncedAt": "2026-12-21T06:25:42Z",
+      "syncedAt": "2026-12-28T06:39:15Z",
       "properties": [
         { "name": "label", "type": "TEXT", "default": "Nombre" },
         { "name": "message", "type": "BOOLEAN", "default": false },
@@ -117,7 +117,7 @@
       "page": "Textarea",
       "id": "46:269",
       "key": "cfa5536d94fd9cda18d01aa93cb98e551dd007b8",
-      "syncedAt": "2026-12-21T06:41:46Z",
+      "syncedAt": "2026-12-28T06:39:15Z",
       "properties": [
         { "name": "label", "type": "TEXT", "default": "Notas" },
         { "name": "message", "type": "BOOLEAN", "default": false },

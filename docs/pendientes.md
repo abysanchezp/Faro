@@ -30,6 +30,7 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 - **Badge no parte su texto en dos líneas.** Con un texto largo, en una pantalla estrecha, podría salirse.
 - **Toast no tiene una zona de avisos fija.** Con `role="status"`, algunos lectores de pantalla no leen un aviso que aparece de golpe. Hace falta una zona (región en vivo) que exista desde que se abre la pantalla y en la que se vayan poniendo los avisos.
 - **Dialog no bloquea el desplazamiento de la página de detrás.** Con el diálogo abierto, la rueda del ratón o el dedo pueden mover lo de detrás, aunque no se pueda usar.
+- **En la pantalla de citas, el foco se pierde al confirmar una cancelación.** Dialog devuelve el foco al botón que lo abrió, pero ese botón desaparece (la cita pasa a «Cancelada»), así que el foco vuelve al principio de la página. Habría que llevarlo a un sitio con sentido, como el aviso o la propia tarjeta.
 - **Faltan componentes:**
   - los de la pantalla del asistente y de la pantalla «después»;
   - los que citan los contratos como alternativa y aún no existen: enlace (Link), casilla, selector y contador.

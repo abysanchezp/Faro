@@ -6,12 +6,12 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 | Componente | Estado | 1. Contrato | 2. Historias y pruebas | 3. Solo tokens | 4. Accesibilidad | 5. Evals | Figma |
 |---|---|---|---|---|---|---|---|
-| Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Badge | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Card | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
@@ -35,10 +35,19 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ## Qué falta
 
+### Badge
+
+- Figma: src/components/Badge.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma.
+
 ### Button
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
+- Figma: src/components/Button.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-17): vuelve a pasarlo con la skill components-to-figma.
+
+### Card
+
+- Figma: src/components/Card.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-25): vuelve a pasarlo con la skill components-to-figma.
 
 ### Dialog
 
@@ -51,6 +60,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 ### Input
 
 - 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
+- Figma: src/components/Input.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma.
 
 ### Toast
 

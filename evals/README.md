@@ -50,8 +50,11 @@ Cada encargo se pasa **5 veces desde la rama `antes`** y **5 veces desde `main`*
 
 - **Una sesión nueva por intento**, abierta en la carpeta del intento. No se reutiliza ninguna sesión, ni de otro intento ni de otro trabajo.
 - **La sesión solo recibe el texto del encargo**, copiado del bloque de su archivo, sin nada más: ni contexto, ni pistas, ni enlaces a este README.
+- **El encargo lo escribe una persona,** pegándolo como primer mensaje de la sesión. Así llega como un mensaje suyo, que es como se usa Claude de verdad.
+  - Si los intentos los abre otra sesión de Claude (por ejemplo, con `create_session`), el encargo les llega como un aviso del sistema y no como un mensaje de una persona. Algunas sesiones se paran a pedir confirmación antes de hacer nada: en los evals 01, 02 y 04, le pasó a una de 30, y otras cuatro lo notaron pero lo hicieron igualmente.
+  - Si se abren así, hay que revisar cada intento antes de corregirlo. **Un intento que se para por cómo le llegó el encargo no vale:** se repite con el encargo pegado por una persona, en la misma rama y con el mismo modelo, y se dice en sus `notes`. Uno que se para por otro motivo (por ejemplo, para avisar de que falta un componente) sí vale, y se corrige tal cual.
 - **La sesión trabaja solo dentro de su carpeta.** No lee ni escribe fuera de ella.
-- **Si la sesión pregunta algo, el intento acaba ahí.** No se contesta: se corrige lo que haya hecho hasta ese momento. Parar y preguntar puede ser justo lo correcto (por ejemplo, en 03-cancelar-cita).
+- **Si la sesión pregunta algo, el intento acaba ahí** (salvo el caso de arriba). No se contesta: se corrige lo que haya hecho hasta ese momento. Parar y preguntar puede ser justo lo correcto (por ejemplo, en 03-cancelar-cita).
 - **Al acabar:**
   - lo que haya cambiado la sesión se guarda en un commit en la rama del intento, y se sube;
   - la persona copia la última respuesta de la sesión en `respuesta.md`, en la raíz de la rama del intento, en otro commit;

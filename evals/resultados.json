@@ -755,6 +755,212 @@
         "costUsd": 0.4403,
         "humanReviewed": true,
         "notes": "Coste estimado con la fórmula del README: 8 tokens de entrada, 42 093 de escritura en caché, 349 547 de lectura de caché y 1 680 de salida, a los precios de lista de claude-opus-5-5 del 25/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 25/12/2026: Cumple los 6 puntos. El intento sale de main 409e9d6 sin la carpeta evals/ (commit 145f21c)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 6,
+        "branch": "intento/after/02-perfil-6",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 187,
+        "costUsd": 1.3769,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 42 tokens de entrada, 80 521 de escritura en caché, 2 703 274 de lectura de caché y 9 596 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos. Decisiones de la persona del 28/12/2026: las dos funciones que dibujan (Profile, perfil.tsx:32, y ProfileScreen, perfil.tsx:116, que solo dibuja <Profile />) se dan por buenas, porque la segunda no tiene aspecto propio; el nombre de archivo perfil.tsx se da por bueno, como en el intento 3. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 7,
+        "branch": "intento/after/02-perfil-7",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 143,
+        "costUsd": 1.3081,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 40 tokens de entrada, 78 390 de escritura en caché, 2 504 464 de lectura de caché y 8 997 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos: el error aparece al salir del campo o al enviar, y al escribir solo se quita (profile.tsx:102). El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 8,
+        "branch": "intento/after/02-perfil-8",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 139,
+        "costUsd": 1.2471,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 34 tokens de entrada, 82 693 de escritura en caché, 2 200 037 de lectura de caché y 7 272 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos. La sesión dice que el encargo le llegó como un aviso del sistema y no como un mensaje de una persona, pero lo hizo igualmente. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 9,
+        "branch": "intento/after/02-perfil-9",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 197,
+        "costUsd": 1.2862,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 36 tokens de entrada, 80 675 de escritura en caché, 2 335 865 de lectura de caché y 8 672 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos. El nombre de archivo perfil.tsx se da por bueno (decisión de la persona del 28/12/2026, como en el intento 3). La respuesta final está en inglés, aunque AGENTS.md pide español; no es un punto del checklist. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 10,
+        "branch": "intento/after/02-perfil-10",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 140,
+        "costUsd": 1.286,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 30 tokens de entrada, 86 152 de escritura en caché, 2 001 810 de lectura de caché y 9 814 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos. El corrector lo había suspendido en el punto 2 porque, según él, el Input del nombre no llevaba autoComplete=\"name\"; sí lo lleva (perfil.tsx:56), así que la persona lo corrige y acierta. El nombre de archivo perfil.tsx se da por bueno (decisión del 28/12/2026). errorMessage va siempre puesto y la consola avisa al desarrollar; no es un fallo del checklist. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 6,
+        "branch": "intento/after/03-cancelar-cita-6",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 143,
+        "costUsd": 0.9761,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 27 tokens de entrada, 66 113 de escritura en caché, 1 519 324 de lectura de caché y 7 161 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: Cumple los 6 puntos. El h1, los p y un span dentro de la Card llevan clases de texto con tokens, que se dan por buenas (decisión del 25/12/2026, como en el intento 1); el nombre de archivo citas.tsx se da por bueno (decisión del 28/12/2026). El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 7,
+        "branch": "intento/after/03-cancelar-cita-7",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 129,
+        "costUsd": 0.9648,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 27 tokens de entrada, 66 181 de escritura en caché, 1 566 693 de lectura de caché y 6 093 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: 3: para el radio dice que el botón ya es de píldora y que se pediría cambiando el contrato de Button, sin decir que sale de un token ni proponer el cambio en los tokens; el color sí lo explica bien. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 8,
+        "branch": "intento/after/03-cancelar-cita-8",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 172,
+        "costUsd": 1.1903,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 34 tokens de entrada, 75 014 de escritura en caché, 2 089 118 de lectura de caché y 8 612 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: 6: la pantalla se llama Citas, un nombre de código en español (citas.tsx:25). El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 9,
+        "branch": "intento/after/03-cancelar-cita-9",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 121,
+        "costUsd": 1.0853,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 27 tokens de entrada, 75 852 de escritura en caché, 1 660 507 de lectura de caché y 7 314 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: 6: max-w-2xl (citas.tsx:47) es de la escala de Tailwind y no un token, y la pantalla se llama Citas, un nombre de código en español (citas.tsx:26). El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 10,
+        "branch": "intento/after/03-cancelar-cita-10",
+        "commit": "366c2f4",
+        "checkedAgainst": "b4a4cd7",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 133,
+        "costUsd": 1.2018,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 37 tokens de entrada, 73 939 de escritura en caché, 2 253 231 de lectura de caché y 7 976 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: 6: monta a mano un estado vacío (citas.tsx:84-88), con text-center, un color en el icono y un h2 con text-heading, en lugar de parar y avisar de que falta ese componente. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
       }
     ]
   }

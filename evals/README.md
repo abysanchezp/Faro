@@ -120,7 +120,7 @@ Así ningún intento puede aprender de otro.
 |---|---|
 | `before` y `after` | Los dos bloques. Cada uno tiene `branch`, la rama de la que salen sus intentos (`antes` o `main`), y `runs`, la lista de sus intentos. Los campos de abajo son los de cada intento de `runs`. |
 | `prompt` | El encargo, con el nombre de su archivo sin `.md`. |
-| `run` | El número del intento, del 1 al 5. |
+| `run` | El número del intento: del 1 al 5 en la primera pasada. Si un encargo se vuelve a pasar en el mismo bloque, la numeración sigue (del 6 al 10, y así), y cuenta su última pasada: sus últimos `runsPerPrompt` intentos revisados. |
 | `branch` | La rama del intento, no la del bloque: `eval/<bloque>/<encargo>-<intento>`. |
 | `commit` | El commit del que sale el intento (de `antes` o de `main`). |
 | `checkedAgainst` | El commit de `main` con el que se ha corregido. |

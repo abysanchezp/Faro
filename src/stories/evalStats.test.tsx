@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type EvalRun, formatCost, formatDuration, formatPercent, mostFailing, parsePrompt, stats } from './evalStats'
+import { type EvalRun, formatCost, formatDuration, formatPercent, lastPass, mostFailing, parsePrompt, stats } from './evalStats'
 
 function run(overrides: Partial<EvalRun>): EvalRun {
   return {
@@ -89,5 +89,18 @@ describe('formatos', () => {
     expect(formatCost(0.79138)).toBe('0,79 $')
     expect(formatCost(Infinity)).toBe('∞')
     expect(formatPercent(1)).toBe('100 %')
+  })
+})
+
+describe('lastPass', () => {
+  it('se queda con los últimos intentos revisados de cada encargo', () => {
+    const runs = [
+      ...[1, 2, 3, 4].map((n) => run({ run: n })),
+      run({ run: 5, humanReviewed: false }),
+      run({ run: 6 }),
+      run({ prompt: '02-perfil', run: 1 }),
+    ]
+    expect(lastPass(runs, 2).map((r) => `${r.prompt}-${r.run}`)).toEqual(['03-cancelar-cita-4', '03-cancelar-cita-6', '02-perfil-1'])
+    expect(lastPass(runs, 2, '02-perfil')).toHaveLength(1)
   })
 })

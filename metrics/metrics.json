@@ -717,7 +717,7 @@
     },
     {
       "date": "2026-12-28",
-      "commit": "43dbc35",
+      "commit": "de65566",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -741,14 +741,14 @@
         }
       },
       "states": {
-        "draft": 5,
-        "beta": 2,
-        "stable": 2,
+        "draft": 2,
+        "beta": 0,
+        "stable": 7,
         "deprecated": 0
       },
       "components": {
         "Badge": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -774,10 +774,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "src/components/Badge.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [],
           "deprecated": null
@@ -804,16 +802,13 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 02-perfil acierta 1 de 5 intentos (bloque after).",
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "src/components/Button.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-17): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [
             "02-perfil",
@@ -822,7 +817,7 @@
           "deprecated": null
         },
         "Card": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -848,10 +843,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "src/components/Card.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-25): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [],
           "deprecated": null
@@ -878,7 +871,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -893,7 +886,7 @@
           "deprecated": null
         },
         "FieldMessage": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -912,10 +905,8 @@
               "missing": []
             },
             "5": {
-              "ok": false,
-              "missing": [
-                "el eval 02-perfil acierta 1 de 5 intentos (bloque after)."
-              ]
+              "ok": true,
+              "missing": []
             }
           },
           "figma": {
@@ -928,7 +919,7 @@
           "deprecated": null
         },
         "Input": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -947,17 +938,13 @@
               "missing": []
             },
             "5": {
-              "ok": false,
-              "missing": [
-                "el eval 02-perfil acierta 1 de 5 intentos (bloque after)."
-              ]
+              "ok": true,
+              "missing": []
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "src/components/Input.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [
             "02-perfil"
@@ -1031,7 +1018,7 @@
           "deprecated": null
         },
         "Toast": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1050,10 +1037,8 @@
               "missing": []
             },
             "5": {
-              "ok": false,
-              "missing": [
-                "el eval 02-perfil acierta 1 de 5 intentos (bloque after)."
-              ]
+              "ok": true,
+              "missing": []
             }
           },
           "figma": {

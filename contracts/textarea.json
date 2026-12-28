@@ -284,7 +284,7 @@
       "Un label que diga qué se espera que escriba la persona.",
       "Ajusta rows a lo que se espera: 2 para una nota corta, 4 (por defecto) o más para un mensaje.",
       "Si pones maxLength, dilo en el hint: «Hasta 200 letras.».",
-      "Muestra el error al salir del área de texto o al enviar, no mientras la persona escribe."
+      "Muestra el error al salir del área de texto o al enviar. Después, mientras la persona escribe, el error solo puede quitarse (cuando ya lo ha corregido), nunca aparecer: no vuelvas a comprobar el valor con cada tecla para enseñar un error nuevo."
     ],
     "dont": [
       "No lo uses para un dato corto de una línea: es Input.",

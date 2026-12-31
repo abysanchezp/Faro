@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T16:53:16Z",
+  "syncedAt": "2026-12-31T09:22:21Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -5439,6 +5439,116 @@
         "alias": "Semantic/motion/easing/standard",
         "scopes": [],
         "codeSyntax": "var(--ease-switch-transition)"
+      },
+      {
+        "name": "heading/text/neutral/default",
+        "token": "component.heading.text.neutral.default",
+        "id": "VariableID:100:2",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-heading-text-neutral)"
+      },
+      {
+        "name": "heading/font-size/sm",
+        "token": "component.heading.font-size.sm",
+        "id": "VariableID:100:3",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/title",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-heading-sm)"
+      },
+      {
+        "name": "heading/font-size/md",
+        "token": "component.heading.font-size.md",
+        "id": "VariableID:100:4",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/heading",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-heading-md)"
+      },
+      {
+        "name": "heading/font-size/lg",
+        "token": "component.heading.font-size.lg",
+        "id": "VariableID:100:5",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/display",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-heading-lg)"
+      },
+      {
+        "name": "heading/line-height/sm",
+        "token": "component.heading.line-height.sm",
+        "id": "VariableID:100:6",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/title",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-sm--line-height)"
+      },
+      {
+        "name": "heading/line-height/md",
+        "token": "component.heading.line-height.md",
+        "id": "VariableID:100:7",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/heading",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-md--line-height)"
+      },
+      {
+        "name": "heading/line-height/lg",
+        "token": "component.heading.line-height.lg",
+        "id": "VariableID:100:8",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/display",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-lg--line-height)"
+      },
+      {
+        "name": "heading/font-weight/sm",
+        "token": "component.heading.font-weight.sm",
+        "id": "VariableID:100:9",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/title",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-sm--font-weight)"
+      },
+      {
+        "name": "heading/font-weight/md",
+        "token": "component.heading.font-weight.md",
+        "id": "VariableID:100:10",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/heading",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-md--font-weight)"
+      },
+      {
+        "name": "heading/font-weight/lg",
+        "token": "component.heading.font-weight.lg",
+        "id": "VariableID:100:11",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/display",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-heading-lg--font-weight)"
       }
     ]
   },

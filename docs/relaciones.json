@@ -251,6 +251,23 @@
         "children"
       ]
     },
+    "Heading": {
+      "file": "src/components/Heading.tsx",
+      "uses": [],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.heading.font-size.lg",
+        "component.heading.font-size.md",
+        "component.heading.font-size.sm",
+        "component.heading.text.neutral.default"
+      ],
+      "props": [
+        "level",
+        "size",
+        "children"
+      ]
+    },
     "Input": {
       "file": "src/components/Input.tsx",
       "uses": [

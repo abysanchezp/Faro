@@ -720,4 +720,18 @@
 
   --component-switch-transition-duration: var(--semantic-motion-duration-fast);
   --component-switch-transition-easing: var(--semantic-motion-easing-standard);
+
+  --component-heading-text-neutral-default: var(--semantic-color-text-neutral-default);
+
+  --component-heading-font-size-sm: var(--semantic-font-size-title);
+  --component-heading-font-size-md: var(--semantic-font-size-heading);
+  --component-heading-font-size-lg: var(--semantic-font-size-display);
+
+  --component-heading-line-height-sm: var(--semantic-line-height-title);
+  --component-heading-line-height-md: var(--semantic-line-height-heading);
+  --component-heading-line-height-lg: var(--semantic-line-height-display);
+
+  --component-heading-font-weight-sm: var(--semantic-font-weight-title);
+  --component-heading-font-weight-md: var(--semantic-font-weight-heading);
+  --component-heading-font-weight-lg: var(--semantic-font-weight-display);
 }

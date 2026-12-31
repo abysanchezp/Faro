@@ -160,6 +160,20 @@
         { "name": "onClose", "type": "BOOLEAN", "default": false },
         { "name": "color", "type": "VARIANT", "values": ["neutral", "success", "warning", "error", "info"], "default": "success" }
       ]
+    },
+    {
+      "name": "Heading",
+      "file": "src/components/Heading.tsx",
+      "page": "Heading",
+      "id": "117:203",
+      "key": "4dfb4cf5bd36bed3c97cc4d2b5890cd11e162a56",
+      "syncedAt": "2026-12-31T10:42:48Z",
+      "properties": [
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "Tus citas" },
+        { "name": "level", "type": "VARIANT", "values": ["1", "2", "3", "4", "5", "6"], "default": "1" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" }
+      ]
     }
   ]
 }

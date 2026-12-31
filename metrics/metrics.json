@@ -1055,7 +1055,7 @@
     },
     {
       "date": "2026-12-31",
-      "commit": "270ef6e",
+      "commit": "1eb8e78",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1081,7 +1081,7 @@
       "states": {
         "draft": 2,
         "beta": 0,
-        "stable": 7,
+        "stable": 8,
         "deprecated": 0
       },
       "components": {
@@ -1254,6 +1254,39 @@
           "evals": [
             "02-perfil"
           ],
+          "deprecated": null
+        },
+        "Heading": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
           "deprecated": null
         },
         "Input": {

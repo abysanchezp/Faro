@@ -1,0 +1,167 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Heading",
+  "file": "src/components/Heading.tsx",
+  "import": "import { Heading } from '@/components'",
+  "purpose": "Pinta el título de una pantalla o de una sección como un encabezado de verdad (de <h1> a <h6>), con el tamaño, el peso y el color de los tokens. El nivel se elige por la estructura de la pantalla y el tamaño, por separado.",
+  "neverUseFor": [
+    {
+      "case": "El título de una tarjeta, de un diálogo o de un aviso.",
+      "useInstead": "El prop heading de Card, Dialog o Toast, que ya pintan su propio título."
+    },
+    {
+      "case": "Un párrafo, una explicación o cualquier texto que no es un título.",
+      "useInstead": "Text, cuando exista. Mientras tanto, se para y se avisa (principio 2 del ADR-001)."
+    },
+    {
+      "case": "Destacar un texto que no abre ninguna sección, solo para que se vea más grande.",
+      "useInstead": "Un Badge para un estado, o Text cuando exista. Un encabezado sin sección detrás confunde a quien navega por encabezados."
+    },
+    {
+      "case": "Montar un estado vacío, una cabecera o un bloque con icono y título centrados.",
+      "useInstead": "El componente que falta: se para el trabajo y se avisa (principio 2 del ADR-001)."
+    }
+  ],
+  "props": [
+    {
+      "name": "level",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "default": null,
+      "required": true,
+      "description": "Nivel del encabezado (<h1> a <h6>), según la estructura de la pantalla: 1 para el título de la pantalla y uno más por cada sección que va dentro de otra. No cambia el tamaño, que se elige con size.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "default": "md",
+      "required": false,
+      "description": "Tamaño del texto, con los tokens de título: sm (title, 20 px), md (heading, 24 px) y lg (display, 36 px). Va aparte del nivel.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "El texto del título.",
+      "inherited": true
+    },
+    {
+      "name": "title",
+      "type": "never",
+      "default": null,
+      "required": false,
+      "description": "No se acepta: el texto del título va en children. TypeScript da error para que no se confunda con el atributo title de HTML.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador, por ejemplo para que una sección lo use en aria-labelledby.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el título en la pantalla (márgenes, alineación en un flex). Se añaden al final de las del componente.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "h1 | h2 | h3 | h4 | h5 | h6",
+      "optional": false,
+      "description": "El encabezado, con el nivel de level. Lleva el tamaño, el interlineado, el peso y el color del texto."
+    }
+  ],
+  "tokens": [
+    "component.heading.text.neutral.default",
+    "component.heading.font-size.sm",
+    "component.heading.font-size.md",
+    "component.heading.font-size.lg",
+    "component.heading.line-height.sm",
+    "component.heading.line-height.md",
+    "component.heading.line-height.lg",
+    "component.heading.font-weight.sm",
+    "component.heading.font-weight.md",
+    "component.heading.font-weight.lg"
+  ],
+  "a11y": {
+    "role": "heading",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "El título no recibe el foco: Tab pasa al siguiente control. Quien usa un lector de pantalla salta de título en título con sus propias teclas (por ejemplo, H)."
+      }
+    ],
+    "notes": [
+      "Lector de pantalla (regla 4): es un encabezado de verdad. Su nivel se elige por la estructura (un solo nivel 1 por pantalla, sin saltar niveles), nunca por el tamaño. Por eso level es obligatorio y no tiene valor por defecto.",
+      "Contraste (regla 1): su color es text.neutral.default sobre el fondo blanco de la pantalla, la misma pareja que el título de Card en docs/contraste.md.",
+      "Tamaño mínimo (principio 4 del ADR-001): el más pequeño, sm, mide 20 px, por encima de los 16 px.",
+      "Teclado (regla 2): no se usa con el teclado. Su historia Teclado comprueba que Tab pasa de largo.",
+      "Zona táctil (regla 5): no se pulsa."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho, posición en una rejilla o en un flex.",
+      "El nivel (level), según la estructura de la pantalla, y el tamaño (size), entre los tres que ofrece."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño, otro peso u otro color: se cambian en los tokens component.heading.",
+      "Cambiar su tamaño, su color o su alineación del texto desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Pon un solo Heading de level 1 por pantalla: su título, arriba del todo.",
+      "Sube un nivel por cada sección que va dentro de otra (1, 2, 3), sin saltarte ninguno.",
+      "Elige level por la estructura y size por cómo tiene que verse: un título de sección puede ser level 2 y size sm.",
+      "Usa md (por defecto) para el título de una pantalla, sm para los de sección y lg solo para una pantalla de bienvenida o un dato muy destacado.",
+      "Si una Card va bajo un Heading de level 2, dale headingLevel 3."
+    ],
+    "dont": [
+      "No elijas el nivel para que se vea más grande o más pequeño: para eso está size.",
+      "No pongas dos títulos de level 1 en la misma pantalla.",
+      "No le pongas clases de texto (text-…, font-…) con className: el tamaño y el color salen de sus tokens.",
+      "No lo uses para el título de una Card, un Dialog o un Toast: ya lo pintan ellos con heading."
+    ],
+    "combinations": [
+      {
+        "with": "Card",
+        "guidance": "Las tarjetas que van bajo un Heading llevan headingLevel un nivel más que él."
+      },
+      {
+        "with": "Button",
+        "guidance": "Si una sección tiene una acción, el Button va al lado o debajo del Heading, colocado con un flex en la pantalla."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Corto y claro: nombra lo que hay en la pantalla o en la sección («Tus citas», «Esta semana»).",
+      "Mayúscula solo en la primera letra y sin punto final.",
+      "Tono cercano, de tú, sin exclamaciones."
+    ],
+    "examples": [
+      {
+        "correct": "Tus citas",
+        "incorrect": "¡Aquí puedes ver y gestionar todas tus citas!",
+        "why": "El título nombra la pantalla; la explicación va en un párrafo debajo."
+      }
+    ]
+  }
+}

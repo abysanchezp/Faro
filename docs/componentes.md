@@ -11,6 +11,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |

@@ -147,7 +147,7 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `semantic.motion.easing.standard` | `ease-motion-standard` | `--semantic-motion-easing-standard` |
 | `semantic.motion.easing.linear` | `ease-motion-linear` | `--semantic-motion-easing-linear` |
 
-## Componentes (258)
+## Componentes (268)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -409,3 +409,13 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `component.switch.font-weight.label` | `text-switch-label` | `--component-switch-font-weight-label` |
 | `component.switch.transition.duration` | `duration-switch-transition` | `--component-switch-transition-duration` |
 | `component.switch.transition.easing` | `ease-switch-transition` | `--component-switch-transition-easing` |
+| `component.heading.text.neutral.default` | `text-heading-text-neutral` | `--component-heading-text-neutral-default` |
+| `component.heading.font-size.sm` | `text-heading-sm` | `--component-heading-font-size-sm` |
+| `component.heading.font-size.md` | `text-heading-md` | `--component-heading-font-size-md` |
+| `component.heading.font-size.lg` | `text-heading-lg` | `--component-heading-font-size-lg` |
+| `component.heading.line-height.sm` | `text-heading-sm` | `--component-heading-line-height-sm` |
+| `component.heading.line-height.md` | `text-heading-md` | `--component-heading-line-height-md` |
+| `component.heading.line-height.lg` | `text-heading-lg` | `--component-heading-line-height-lg` |
+| `component.heading.font-weight.sm` | `text-heading-sm` | `--component-heading-font-weight-sm` |
+| `component.heading.font-weight.md` | `text-heading-md` | `--component-heading-font-weight-md` |
+| `component.heading.font-weight.lg` | `text-heading-lg` | `--component-heading-font-weight-lg` |

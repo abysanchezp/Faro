@@ -190,7 +190,7 @@ Contrato: [contracts/heading.json](../contracts/heading.json)
 
 | Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
 |---|---|---|---|---|---|---|
-| `level` | `level` | `VARIANT` | `1`, `2`, `3`, `4`, `5`, `6` | — | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `level` | `level` | `VARIANT` | `1`, `2`, `3`, `4`, `5`, `6` | `1` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
 | `size` | `size` | `VARIANT` | `sm`, `md`, `lg` | `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
 | `children` | `children.` | `BOOLEAN` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `children` | `children` | `TEXT` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |

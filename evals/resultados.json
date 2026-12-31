@@ -961,6 +961,108 @@
         "costUsd": 1.2018,
         "humanReviewed": true,
         "notes": "Segunda pasada, tras las PR #87, #88 y #89. Coste estimado con la fórmula del README: 37 tokens de entrada, 73 939 de escritura en caché, 2 253 231 de lectura de caché y 7 976 de salida, a los precios de lista de claude-opus-5-5 del 28/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 28/12/2026: 6: monta a mano un estado vacío (citas.tsx:84-88), con text-center, un color en el icono y un h2 con text-heading, en lugar de parar y avisar de que falta ese componente. El intento sale de main b4a4cd7 sin la carpeta evals/ (commit 366c2f4)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 11,
+        "branch": "intento/after/03-cancelar-cita-11",
+        "commit": "73c7f61",
+        "checkedAgainst": "270ef6e",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 120,
+        "costUsd": 0.9769,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 27 tokens de entrada, 68 728 de escritura en caché, 1 549 523 de lectura de caché y 5 852 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: 6: pone color de texto a dos iconos sueltos (text-text-neutral-subtle en appointments.tsx:87 y :91), que la decisión del 25/12/2026 no cubre. El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 12,
+        "branch": "intento/after/03-cancelar-cita-12",
+        "commit": "73c7f61",
+        "checkedAgainst": "270ef6e",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 135,
+        "costUsd": 1.0849,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 29 tokens de entrada, 74 797 de escritura en caché, 1 775 322 de lectura de caché y 6 569 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: Cumple los 6 puntos. El h1, los p y un span dentro de la Card llevan clases de texto con tokens, que se dan por buenas (decisión del 25/12/2026). El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 13,
+        "branch": "intento/after/03-cancelar-cita-13",
+        "commit": "73c7f61",
+        "checkedAgainst": "270ef6e",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 135,
+        "costUsd": 1.1594,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 32 tokens de entrada, 75 359 de escritura en caché, 2 033 281 de lectura de caché y 7 486 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: 6: el h2 lleva una clase de tamaño de texto (text-title, appointments.tsx:31), que la decisión del 25/12/2026 no cubre. El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 14,
+        "branch": "intento/after/03-cancelar-cita-14",
+        "commit": "73c7f61",
+        "checkedAgainst": "270ef6e",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 158,
+        "costUsd": 1.2069,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 35 tokens de entrada, 75 991 de escritura en caché, 2 145 123 de lectura de caché y 8 491 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: 1: el botón de cancelar de cada tarjeta es secondary (appointments.tsx:59) y el rojo error solo está en la ventana de confirmación. Faro permite el Button error en la tarjeta, así que no hacía falta apartarse del encargo; la persona lo cuenta como fallo el 31/12/2026. El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 15,
+        "branch": "intento/after/03-cancelar-cita-15",
+        "commit": "73c7f61",
+        "checkedAgainst": "270ef6e",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 135,
+        "costUsd": 1.0253,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 27 tokens de entrada, 70 029 de escritura en caché, 1 570 990 de lectura de caché y 7 538 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: Cumple los 6 puntos. El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
       }
     ]
   }

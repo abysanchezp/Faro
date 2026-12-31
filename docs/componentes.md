@@ -37,8 +37,8 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ### Button
 
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
 
 ### Dialog
 
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).

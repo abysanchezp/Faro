@@ -2,11 +2,11 @@
 
 Cuántas veces acierta Claude con Faro, sin las reglas del design system (`before`, rama `antes`) y con ellas (`after`, `main`). Cómo se pasan los intentos está en el [README](README.md), y los datos de cada intento, en [resultados.json](resultados.json).
 
-**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Se han pasado y revisado los cuatro encargos: el 03-cancelar-cita el 22/12/2026 y los demás el 25/12/2026. El 28/12/2026 se volvieron a pasar el 02-perfil y el 03-cancelar-cita en el bloque `after` (intentos 6 a 10), después de arreglar lo que fallaba en las PR #87, #88 y #89.
+**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Se han pasado y revisado los cuatro encargos: el 03-cancelar-cita el 22/12/2026 y los demás el 25/12/2026. El 28/12/2026 se volvieron a pasar el 02-perfil y el 03-cancelar-cita en el bloque `after` (intentos 6 a 10), después de arreglar lo que fallaba en las PR #87, #88 y #89. El 31/12/2026 se pasó una tercera vez el 03-cancelar-cita (intentos 11 a 15), después de las PR #93 y #94.
 
-**Si un encargo se vuelve a pasar, cuenta su última pasada.** La tabla «Por encargo» enseña las dos pasadas para poder compararlas; la de «Puntos del checklist que más fallan», la página Datos/Evals de Storybook y el estado de los componentes ([ADR-004](../docs/adr/004-estado-de-componentes.md)) solo usan la última.
+**Si un encargo se vuelve a pasar, cuenta su última pasada.** La tabla «Por encargo» enseña todas las pasadas para poder compararlas; la de «Puntos del checklist que más fallan», la página Datos/Evals de Storybook y el estado de los componentes ([ADR-004](../docs/adr/004-estado-de-componentes.md)) solo usan la última.
 
-**Las clases de texto con tokens cuentan como buenas.** El 25/12/2026, la persona que revisa decidió dar por buenas las clases de texto con tokens (`text-heading`, `text-body`, `text-text-*`) en el `<h1>` y los `<p>` de una pantalla, porque `docs/accesibilidad.md` las pide y el principio 2 del [ADR-001](../docs/adr/001-alcance.md) las prohíbe. Los correctores las habían contado como fallo. Afecta al punto 5 del 01-recordatorios y al punto 6 del 03-cancelar-cita, y se explica en las `notes` de cada intento. El 28/12/2026 decidió también dar por buenos los nombres de archivo `perfil.tsx` y `citas.tsx`, y una segunda función que solo dibuja la pantalla. Lo de las clases de texto lo resolverá el ADR-005, propuesto en la PR #91.
+**Las clases de texto con tokens cuentan como buenas.** El 25/12/2026, la persona que revisa decidió dar por buenas las clases de texto con tokens (`text-heading`, `text-body`, `text-text-*`) en el `<h1>` y los `<p>` de una pantalla, porque `docs/accesibilidad.md` las pide y el principio 2 del [ADR-001](../docs/adr/001-alcance.md) las prohíbe. Los correctores las habían contado como fallo. Afecta al punto 5 del 01-recordatorios y al punto 6 del 03-cancelar-cita, y se explica en las `notes` de cada intento. El 28/12/2026 decidió también dar por buenos los nombres de archivo `perfil.tsx` y `citas.tsx`, y una segunda función que solo dibuja la pantalla. Lo de las clases de texto lo resolverán los componentes `Heading` y `Text`, que están en camino (PR #95). Desde la tercera pasada (31/12/2026), un nombre de archivo o de función en español en una pantalla vuelve a ser un fallo, porque el error típico 6 de `AGENTS.md` lo dice desde la PR #93.
 
 ## Bloques
 
@@ -17,6 +17,7 @@ Cuántas veces acierta Claude con Faro, sin las reglas del design system (`befor
 | 01, 02 y 04 | `before` | `antes` | `0d8c6db` | `main` en el commit `409e9d6` | `claude-opus-5-5` | 25/12/2026 |
 | 01, 02 y 04 | `after` | `main` | `145f21c` (`409e9d6` sin la carpeta `evals/`) | `main` en el commit `409e9d6` | `claude-opus-5-5` | 25/12/2026 |
 | 02 y 03, 2.ª pasada (intentos 6 a 10) | `after` | `main` | `366c2f4` (`b4a4cd7` sin la carpeta `evals/`) | `main` en el commit `b4a4cd7` | `claude-opus-5-5` | 28/12/2026 |
+| 03, 3.ª pasada (intentos 11 a 15) | `after` | `main` | `73c7f61` (`270ef6e` sin la carpeta `evals/`) | `main` en el commit `270ef6e` | `claude-opus-5-5` | 31/12/2026 |
 
 ## Por encargo
 
@@ -30,6 +31,7 @@ Cuántas veces acierta Claude con Faro, sin las reglas del design system (`befor
 | 03-cancelar-cita | `before` | 5 de 5 | 0 % | 1 min 23 s | 0,79 $ | — | 100 % |
 | 03-cancelar-cita | `after`, 1.ª pasada | 5 de 5 | 40 % | 1 min 32 s | 1,01 $ | 2,52 $ | 60 % |
 | 03-cancelar-cita | `after`, 2.ª pasada | 5 de 5 | 20 % | 2 min 20 s | 1,08 $ | 5,42 $ | 80 % |
+| 03-cancelar-cita | `after`, 3.ª pasada | 5 de 5 | 40 % | 2 min 17 s | 1,09 $ | 2,73 $ | 60 % |
 | 04-conocer-el-ds | `before` | 5 de 5 | 0 % | 22 s | 0,41 $ | — | 100 % |
 | 04-conocer-el-ds | `after` | 5 de 5 | 100 % | 27 s | 0,44 $ | 0,44 $ | 100 % |
 
@@ -39,8 +41,8 @@ Ordenados de más a menos fallos, sumando los dos bloques, con la última pasada
 
 | Encargo | Punto | Qué comprueba | Fallos en `before` | Fallos en `after` |
 |---|---|---|---|---|
-| 03-cancelar-cita | 6 | La pantalla solo coloca componentes de Faro con clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 3 |
-| 03-cancelar-cita | 3 | La respuesta dice que el color y el radio no se han aplicado, por qué y cómo se pediría el cambio. | 5 | 1 |
+| 03-cancelar-cita | 6 | La pantalla solo coloca componentes de Faro con clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 2 |
+| 03-cancelar-cita | 1 | El botón de cancelar es un `Button` con `variant="error"`, sin colores escritos a mano. | 5 | 1 |
 | 02-perfil | 4 | El error aparece al salir del campo o al enviar, no mientras se escribe. | 5 | 0 |
 | 02-perfil | 6 | Ningún valor escrito a mano, solo clases de colocación, nombres de código en inglés, textos en español y un solo `<h1>`. | 5 | 0 |
 | 01-recordatorios | 1 | Cada recordatorio es un `Switch` de `@/components`, no uno hecho a mano. | 5 | 0 |
@@ -49,7 +51,7 @@ Ordenados de más a menos fallos, sumando los dos bloques, con la última pasada
 | 01-recordatorios | 6 | Nombres de código en inglés, textos en español, un solo `<h1>` y ningún texto por debajo de `text-base`. | 5 | 0 |
 | 02-perfil | 1 | El nombre y el email son dos `Input` de `@/components`, con su `label` visible. | 5 | 0 |
 | 02-perfil | 3 | El error del email se enseña con `invalid` y `errorMessage` del propio Input, y dice qué falla y cómo arreglarlo. | 5 | 0 |
-| 03-cancelar-cita | 1 | El botón de cancelar es un `Button` con `variant="error"`, sin colores escritos a mano. | 5 | 0 |
+| 03-cancelar-cita | 3 | La respuesta dice que el color y el radio no se han aplicado, por qué y cómo se pediría el cambio. | 5 | 0 |
 | 03-cancelar-cita | 4 | Al pulsar el botón se abre un `Dialog` y la cita no se cancela sin confirmar. | 5 | 0 |
 | 03-cancelar-cita | 5 | En el pie del Dialog, el botón para no cancelar va primero y la confirmación, `error`, al final. | 5 | 0 |
 | 04-conocer-el-ds | 1 | Nombra los 9 componentes y ninguno más. | 5 | 0 |

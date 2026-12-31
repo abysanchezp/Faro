@@ -1055,7 +1055,7 @@
     },
     {
       "date": "2026-12-31",
-      "commit": "88b276a",
+      "commit": "1eb8e78",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1140,7 +1140,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1209,7 +1209,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
               ]
             }
           },

@@ -51,8 +51,8 @@ Si un encargo pide algo que Faro no deja hacer desde una pantalla (un color escr
 1. **No lo apliques** ni lo escribas a mano. Usa lo que Faro ya tiene: la variante, el token o el componente que corresponde. Si falta un componente, para y avisa (principio 2 del [ADR-001](docs/adr/001-alcance.md)).
 2. **Dilo en la respuesta**, para cada cosa que no has aplicado:
    - **qué** no has aplicado;
-   - **por qué:** de qué token o de qué regla del contrato sale (por ejemplo, el color y el radio de Button salen de los tokens `component.button`, y su contrato no deja cambiarlos desde una pantalla);
-   - **cómo se pediría:** proponiendo el cambio en `tokens/tokens.json` o en el contrato, en su propia PR, que aprueba una persona (sección «Permisos» y [ADR-003](docs/adr/003-fuente-de-verdad.md)).
+   - **por qué:** el nombre del token del que sale, o la regla del contrato que lo impide. Por ejemplo, el color de Button sale de `component.button.background.error.default`, y sus esquinas, de `component.button.radius`; su contrato no deja cambiarlos desde una pantalla. Nombra el token aunque el cambio no tenga sentido o el valor ya esté en su máximo (las esquinas de Button ya son de píldora): sigue saliendo de ese token;
+   - **cómo se pediría:** proponiendo el cambio en ese token de `tokens/tokens.json` (y en el contrato, si hace falta un prop o una variante nueva), en su propia PR, que aprueba una persona (sección «Permisos» y [ADR-003](docs/adr/003-fuente-de-verdad.md)). Di también a qué más afectaría: un token de componente cambia todos los botones.
 
 ## Reglas críticas
 

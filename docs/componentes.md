@@ -11,7 +11,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Heading | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
@@ -43,7 +43,3 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 ### Dialog
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
-
-### Heading
-
-- Figma: no está en Figma: pásalo con la skill components-to-figma.

@@ -1055,7 +1055,7 @@
     },
     {
       "date": "2026-12-31",
-      "commit": "a528f3c",
+      "commit": "88b276a",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1074,14 +1074,14 @@
           "errors": 0
         },
         "drift": {
-          "passed": false,
-          "errors": 1
+          "passed": true,
+          "errors": 0
         }
       },
       "states": {
         "draft": 2,
-        "beta": 1,
-        "stable": 7,
+        "beta": 0,
+        "stable": 8,
         "deprecated": 0
       },
       "components": {
@@ -1257,7 +1257,7 @@
           "deprecated": null
         },
         "Heading": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1283,10 +1283,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "no está en Figma: pásalo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [],
           "deprecated": null

@@ -283,7 +283,7 @@ export const listFiles = (dir, filter) =>
 
 /** src/components/Button.tsx… (sin historias ni pruebas). */
 export const componentFiles = () => listFiles('src/components', (file) => /^[A-Z][A-Za-z0-9]*\.tsx$/.test(file))
-/** src/screens/citas.tsx… (sin historias). */
+/** src/screens/appointments.tsx… (sin historias). */
 export const screenFiles = () => listFiles('src/screens', (file) => /\.tsx$/.test(file) && !/\.(stories|test)\.tsx$/.test(file))
 export const componentName = (file) => file.split('/').pop().replace(/\.tsx$/, '')
 

@@ -122,7 +122,7 @@ Las que un script no puede comprobar del todo están en `guidelines` y `content`
 3. **Forzar un componente para otra función:** Card como estado vacío o Input como campo de chat. Si falta un componente, se propone.
 4. **Tres grises o tres rojos para lo mismo.** Un significado, un token.
 5. **Texto de menos de 16 px** (`text-xs`, `text-sm`).
-6. **Nombres en español en el código** (`Burbuja`, `icono`, `pensando`).
+6. **Nombres en español en el código** (`Burbuja`, `icono`, `pensando`). En una pantalla, también el archivo y su función van en inglés (`appointments.tsx` y `AppointmentsScreen`, no `citas.tsx` ni `Citas`). El nombre en español que se ve en el menú va en `title`: `export const title = 'Citas'`. `antes.tsx` no sirve de modelo: se guarda como ejemplo de lo que no se hace.
 7. **Olvidar `type="submit"`** en el botón que envía un formulario: Button es `type="button"` por defecto.
 8. **Pasar el icono dibujado** (`icon={<IconPlus />}`). Se pasa el componente sin dibujar: `icon={IconPlus}`.
 

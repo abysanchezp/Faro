@@ -20,7 +20,9 @@ interface ScreenModule {
 
 // Busca automáticamente todas las pantallas de src/screens/.
 // Para añadir una pantalla nueva basta con crear el archivo: aparece sola en el menú.
-// Las historias de Storybook de las pantallas (citas.stories.tsx) no son pantallas.
+// El archivo y su función van en inglés (appointments.tsx, AppointmentsScreen), y el texto
+// del menú, en español, va en title: export const title = 'Citas'.
+// Las historias de Storybook de las pantallas (appointments.stories.tsx) no son pantallas.
 const modules = import.meta.glob<ScreenModule>(['./screens/*.tsx', '!./screens/*.stories.tsx'], { eager: true })
 
 const screens: Page[] = Object.entries(modules)

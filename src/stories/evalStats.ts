@@ -65,6 +65,16 @@ export function reviewedRuns(runs: EvalRun[], prompt?: string): EvalRun[] {
   return runs.filter((run) => run.humanReviewed && (prompt === undefined || run.prompt === prompt))
 }
 
+/**
+ * La última pasada de cada encargo: sus últimos runsPerPrompt intentos revisados, por número de intento.
+ * Si un encargo se vuelve a pasar (intentos 6 a 10), solo cuenta la pasada nueva, como en npm run checks.
+ */
+export function lastPass(runs: EvalRun[], runsPerPrompt: number, prompt?: string): EvalRun[] {
+  const byPrompt = new Map<string, EvalRun[]>()
+  for (const run of reviewedRuns(runs, prompt)) byPrompt.set(run.prompt, [...(byPrompt.get(run.prompt) ?? []), run])
+  return [...byPrompt.values()].flatMap((list) => [...list].sort((a, b) => a.run - b.run).slice(-runsPerPrompt))
+}
+
 function mean(values: number[]) {
   return values.reduce((sum, value) => sum + value, 0) / values.length
 }

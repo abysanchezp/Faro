@@ -6,15 +6,15 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 | Componente | Estado | 1. Contrato | 2. Historias y pruebas | 3. Solo tokens | 4. Accesibilidad | 5. Evals | Figma |
 |---|---|---|---|---|---|---|---|
-| Badge | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
-| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| Card | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| FieldMessage | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Qué significa cada estado
 
@@ -35,33 +35,10 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ## Qué falta
 
-### Badge
-
-- Figma: src/components/Badge.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-18): vuelve a pasarlo con la skill components-to-figma.
-
 ### Button
 
-- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
-- Figma: src/components/Button.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-17): vuelve a pasarlo con la skill components-to-figma.
-
-### Card
-
-- Figma: src/components/Card.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-25): vuelve a pasarlo con la skill components-to-figma.
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
 
 ### Dialog
 
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
-
-### FieldMessage
-
-- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
-
-### Input
-
-- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
-- Figma: src/components/Input.tsx ha cambiado (2026-12-28) después de pasarlo a Figma (2026-12-21): vuelve a pasarlo con la skill components-to-figma.
-
-### Toast
-
-- 5. Los evals que lo usan aciertan: el eval 02-perfil acierta 1 de 5 intentos (bloque after).
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).

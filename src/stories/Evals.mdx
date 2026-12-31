@@ -7,7 +7,7 @@ import { EvalLegend, EvalPrompts, EvalTotals } from './Evals'
 
 Cuántas veces acierta Claude con Faro, **antes** (sin las reglas del design system, rama `antes`) y **después** (con ellas, rama `main`). Esta página lee `evals/resultados.json` y los encargos de `evals/prompts/`, y no copia ningún dato: si cambian, cambia la página. Cómo se pasan los intentos y cómo se calcula cada cuenta está en `evals/README.md` y en `evals/resultados.md`.
 
-**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Cada encargo se pasa 5 veces en cada bloque (`runsPerPrompt`), así que cada barra tiene una casilla por intento:
+**Solo cuentan los intentos revisados por una persona** (`humanReviewed: true`). Cada encargo se pasa 5 veces en cada bloque (`runsPerPrompt`), así que cada barra tiene una casilla por intento. Si un encargo se vuelve a pasar, solo cuenta su última pasada:
 
 <Unstyled>
   <EvalLegend />

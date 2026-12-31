@@ -11,6 +11,7 @@ import {
   formatPercent,
   mostFailing,
   parsePrompt,
+  lastPass,
   reviewedRuns,
   stats,
 } from './evalStats'
@@ -193,8 +194,8 @@ export function EvalPrompts() {
   return (
     <div className="flex flex-col gap-space-lg">
       {results.prompts.map((prompt) => {
-        const before = reviewedRuns(results.before.runs, prompt)
-        const after = reviewedRuns(results.after.runs, prompt)
+        const before = lastPass(results.before.runs, total, prompt)
+        const after = lastPass(results.after.runs, total, prompt)
         return (
           <Card key={prompt} heading={promptFile(prompt).title} headingLevel={3} description={`evals/prompts/${prompt}.md`}>
             <div className="flex flex-col gap-space-lg">
@@ -218,8 +219,8 @@ export function EvalPrompts() {
 /** Las cuentas de cada bloque sumando todos los encargos. */
 export function EvalTotals() {
   if (!results) return <NoData />
-  const before = reviewedRuns(results.before.runs).filter((run) => results.prompts.includes(run.prompt))
-  const after = reviewedRuns(results.after.runs).filter((run) => results.prompts.includes(run.prompt))
+  const before = lastPass(results.before.runs, results.runsPerPrompt).filter((run) => results.prompts.includes(run.prompt))
+  const after = lastPass(results.after.runs, results.runsPerPrompt).filter((run) => results.prompts.includes(run.prompt))
   return (
     <StatsTable caption="Total de cada bloque" before={before} after={after} total={results.runsPerPrompt * results.prompts.length} />
   )

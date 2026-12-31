@@ -32,6 +32,25 @@ export const Tamanos: Story = {
   ),
 }
 
+/** Los seis niveles, en orden y sin saltar ninguno, con el mismo tamaño: el nivel no cambia cómo se ve. */
+export const Niveles: Story = {
+  render: () => (
+    <div className="flex flex-col gap-space-md">
+      <Heading level={1} size="sm">Nivel 1</Heading>
+      <Heading level={2} size="sm">Nivel 2</Heading>
+      <Heading level={3} size="sm">Nivel 3</Heading>
+      <Heading level={4} size="sm">Nivel 4</Heading>
+      <Heading level={5} size="sm">Nivel 5</Heading>
+      <Heading level={6} size="sm">Nivel 6</Heading>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      await expect(canvas.getByRole('heading', { level, name: `Nivel ${level}` })).toBeInTheDocument()
+    }
+  },
+}
+
 /**
  * Lectura con lector de pantalla (regla 4 de docs/accesibilidad.md): el nivel sale de la
  * estructura. Un solo nivel 1, las secciones con nivel 2 y las tarjetas de dentro, con nivel 3.

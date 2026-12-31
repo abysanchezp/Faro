@@ -1,6 +1,6 @@
 {
   "$description": "Mapa de Faro: qué componentes usa cada componente, quién lo usa (otros componentes y pantallas de src/screens), cuántas veces aparece y qué tokens usa. Lo genera npm run checks (scripts/checks.mjs) a partir del código; no se edita a mano. Las historias y las pruebas no cuentan. example-screen es src/screens/antes.tsx, que se guarda como ejemplo de lo que no se hace.",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-31",
   "components": {
     "Badge": {
       "file": "src/components/Badge.tsx",
@@ -248,6 +248,23 @@
       ],
       "props": [
         "color",
+        "children"
+      ]
+    },
+    "Heading": {
+      "file": "src/components/Heading.tsx",
+      "uses": [],
+      "usedBy": [],
+      "appearances": 0,
+      "tokens": [
+        "component.heading.font-size.lg",
+        "component.heading.font-size.md",
+        "component.heading.font-size.sm",
+        "component.heading.text.neutral.default"
+      ],
+      "props": [
+        "level",
+        "size",
         "children"
       ]
     },

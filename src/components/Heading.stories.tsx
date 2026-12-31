@@ -1,43 +1,70 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-// Historia provisional para la vista previa de Heading (skill ds-component-creator, paso 4).
-// Monta la anatomía del contrato (un solo encabezado) con los tokens reales de component.heading.
-// Se sustituye por las historias definitivas cuando se construya el componente.
+import { expect } from 'storybook/test'
+import { tabOut } from '../stories/keyboard'
+import { Button, Card, Heading } from '@/components'
 
 const meta = {
   title: 'Componentes/Heading',
-} satisfies Meta
+  component: Heading,
+  args: {
+    level: 1,
+    children: 'Tus citas',
+  },
+  argTypes: { children: { control: 'text' } },
+} satisfies Meta<typeof Heading>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-const sizes = [
-  { size: 'sm', className: 'text-heading-sm text-heading-text-neutral', note: 'title · 20 px · 600' },
-  { size: 'md', className: 'text-heading-md text-heading-text-neutral', note: 'heading · 24 px · 700 (por defecto)' },
-  { size: 'lg', className: 'text-heading-lg text-heading-text-neutral', note: 'display · 36 px · 700' },
-] as const
+export const PorDefecto: Story = {
+  name: 'Por defecto',
+}
 
-export const VistaPrevia: Story = {
-  name: 'Vista previa',
-  render: () => (
-    <div className="flex flex-col gap-space-2xl p-space-xl">
-      <div className="flex flex-col gap-space-lg">
-        {sizes.map(({ size, className, note }) => (
-          <div key={size} className="flex flex-col gap-space-xs">
-            <h2 className={className}>Tus citas de esta semana</h2>
-            <p className="text-body text-text-neutral-subtle">
-              size=&quot;{size}&quot; · {note}
-            </p>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-col gap-space-xs">
-        <p className="text-body text-text-neutral-subtle">El nivel y el tamaño van por separado: una pantalla con su título y una sección.</p>
-        <h1 className="text-heading-md text-heading-text-neutral">Tus citas</h1>
-        <p className="text-body text-text-neutral-subtle">level=1 · size=&quot;md&quot;</p>
-        <h2 className="text-heading-sm text-heading-text-neutral">Esta semana</h2>
-        <p className="text-body text-text-neutral-subtle">level=2 · size=&quot;sm&quot;</p>
-      </div>
+/** Los tres tamaños, con el mismo nivel: el tamaño no cambia el nivel. */
+export const Tamanos: Story = {
+  name: 'Tamaños',
+  render: (args) => (
+    <div className="flex flex-col gap-space-lg">
+      <Heading {...args} level={2} size="sm">Tamaño sm</Heading>
+      <Heading {...args} level={2} size="md">Tamaño md</Heading>
+      <Heading {...args} level={2} size="lg">Tamaño lg</Heading>
     </div>
   ),
+}
+
+/**
+ * Lectura con lector de pantalla (regla 4 de docs/accesibilidad.md): el nivel sale de la
+ * estructura. Un solo nivel 1, las secciones con nivel 2 y las tarjetas de dentro, con nivel 3.
+ */
+export const NivelesEnUnaPantalla: Story = {
+  name: 'Niveles en una pantalla',
+  render: () => (
+    <div className="flex flex-col gap-space-xl">
+      <Heading level={1}>Tus citas</Heading>
+      <section aria-labelledby="this-week" className="flex flex-col gap-space-md">
+        <Heading level={2} size="sm" id="this-week">Esta semana</Heading>
+        <Card heading="Revisión ginecológica" headingLevel={3} description="Jueves, 10:30" />
+      </section>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { level: 1, name: 'Tus citas' })).toBeInTheDocument()
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Esta semana' })).toBeInTheDocument()
+    await expect(canvas.getByRole('region', { name: 'Esta semana' })).toBeInTheDocument()
+  },
+}
+
+/** Teclado (regla 2): el título no recibe el foco. Tab pasa de largo hasta el botón. */
+export const Teclado: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-space-md">
+      <Heading {...args} />
+      <Button>Pedir cita</Button>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab()
+    await expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'Pedir cita' }))
+    await tabOut()
+  },
 }

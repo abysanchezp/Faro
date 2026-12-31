@@ -1,6 +1,6 @@
 {
   "$description": "Mapa de Faro: qué componentes usa cada componente, quién lo usa (otros componentes y pantallas de src/screens), cuántas veces aparece y qué tokens usa. Lo genera npm run checks (scripts/checks.mjs) a partir del código; no se edita a mano. Las historias y las pruebas no cuentan. example-screen es src/screens/antes.tsx, que se guarda como ejemplo de lo que no se hace.",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-31",
   "components": {
     "Badge": {
       "file": "src/components/Badge.tsx",
@@ -10,9 +10,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 2
         }
       ],
-      "appearances": 1,
+      "appearances": 3,
       "tokens": [
         "component.badge.background.brand.default",
         "component.badge.background.brand.subtle",
@@ -91,9 +96,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 3
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 3
         }
       ],
-      "appearances": 5,
+      "appearances": 8,
       "tokens": [
         "component.button.background.brand.default",
         "component.button.background.brand.hover",
@@ -155,9 +165,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
         }
       ],
-      "appearances": 1,
+      "appearances": 2,
       "tokens": [
         "component.card.background.brand.subtle",
         "component.card.background.neutral.default",
@@ -195,8 +210,14 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.dialog.background.neutral.default",
         "component.dialog.background.overlay",
@@ -377,8 +398,14 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.toast.background.neutral.default",
         "component.toast.border-width",

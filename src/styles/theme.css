@@ -441,6 +441,16 @@
   --text-heading-md--font-weight: var(--component-heading-font-weight-md);
   --text-heading-lg--font-weight: var(--component-heading-font-weight-lg);
 
+  /* component.text */
+  --color-text-text-neutral: var(--component-text-text-neutral-default);
+  --color-text-text-neutral-subtle: var(--component-text-text-neutral-subtle);
+  --text-text-sm: var(--component-text-font-size-sm);
+  --text-text-md: var(--component-text-font-size-md);
+  --text-text-sm--line-height: var(--component-text-line-height-sm);
+  --text-text-md--line-height: var(--component-text-line-height-md);
+  --text-text-sm--font-weight: var(--component-text-font-weight-sm);
+  --text-text-md--font-weight: var(--component-text-font-weight-md);
+
   /* Ruedas de carga: giran con la duración y la curva de sus tokens. */
   --animate-button-spinner: spin var(--component-button-spinner-duration) var(--component-button-spinner-easing) infinite;
 }

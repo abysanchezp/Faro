@@ -1423,6 +1423,412 @@
           "deprecated": null
         }
       }
+    },
+    {
+      "date": "2027-01-02",
+      "commit": "850284b",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "errors": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "errors": 0
+        },
+        "contracts": {
+          "passed": true,
+          "errors": 0
+        },
+        "accessibility": {
+          "passed": true,
+          "errors": 0
+        },
+        "drift": {
+          "passed": true,
+          "errors": 0
+        }
+      },
+      "states": {
+        "draft": 2,
+        "beta": 1,
+        "stable": 8,
+        "deprecated": 0
+      },
+      "components": {
+        "Badge": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Button": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
+          "deprecated": null
+        },
+        "Card": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Dialog": {
+          "state": "draft",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": false,
+              "missing": [
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "03-cancelar-cita",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        },
+        "FieldMessage": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Heading": {
+          "state": "beta",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "contracts/heading.json ha cambiado (2027-01-02) después de pasarlo a Figma (2026-12-31): vuelve a pasarlo con la skill components-to-figma."
+            ]
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Input": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil"
+          ],
+          "deprecated": null
+        },
+        "Switch": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "01-recordatorios"
+          ],
+          "deprecated": null
+        },
+        "Text": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Textarea": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [],
+          "deprecated": null
+        },
+        "Toast": {
+          "state": "stable",
+          "criteria": {
+            "1": {
+              "ok": true,
+              "missing": []
+            },
+            "2": {
+              "ok": true,
+              "missing": []
+            },
+            "3": {
+              "ok": true,
+              "missing": []
+            },
+            "4": {
+              "ok": true,
+              "missing": []
+            },
+            "5": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          },
+          "evals": [
+            "02-perfil",
+            "04-conocer-el-ds"
+          ],
+          "deprecated": null
+        }
+      }
     }
   ]
 }

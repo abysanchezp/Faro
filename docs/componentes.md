@@ -11,9 +11,10 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Heading | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Text | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
@@ -43,3 +44,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 ### Dialog
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
+
+### Heading
+
+- Figma: contracts/heading.json ha cambiado (2027-01-02) después de pasarlo a Figma (2026-12-31): vuelve a pasarlo con la skill components-to-figma.

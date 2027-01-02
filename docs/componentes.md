@@ -11,10 +11,10 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Heading | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Text | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Text | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
@@ -42,5 +42,13 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
 
 ### Dialog
+
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
+
+### Heading
+
+- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
+
+### Text
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).

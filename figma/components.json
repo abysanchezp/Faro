@@ -167,12 +167,26 @@
       "page": "Heading",
       "id": "117:203",
       "key": "4dfb4cf5bd36bed3c97cc4d2b5890cd11e162a56",
-      "syncedAt": "2026-12-31T10:42:48Z",
+      "syncedAt": "2027-01-02T08:49:41Z",
       "properties": [
         { "name": "children.", "type": "BOOLEAN", "default": true },
         { "name": "children", "type": "TEXT", "default": "Tus citas" },
         { "name": "level", "type": "VARIANT", "values": ["1", "2", "3", "4", "5", "6"], "default": "1" },
         { "name": "size", "type": "VARIANT", "values": ["sm", "md", "lg"], "default": "md" }
+      ]
+    },
+    {
+      "name": "Text",
+      "file": "src/components/Text.tsx",
+      "page": "Text",
+      "id": "124:10",
+      "key": "cd3b20b8cf83ef76b9d4fb37c98b6c37927e55e5",
+      "syncedAt": "2027-01-02T08:49:41Z",
+      "properties": [
+        { "name": "children.", "type": "BOOLEAN", "default": true },
+        { "name": "children", "type": "TEXT", "default": "Puedes cambiar la cita hasta 24 horas antes." },
+        { "name": "variant", "type": "VARIANT", "values": ["primary", "secondary"], "default": "primary" },
+        { "name": "size", "type": "VARIANT", "values": ["sm", "md"], "default": "md" }
       ]
     }
   ]

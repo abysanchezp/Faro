@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T09:22:21Z",
+  "syncedAt": "2027-01-02T08:20:35Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -5549,6 +5549,94 @@
           "FONT_WEIGHT"
         ],
         "codeSyntax": "var(--text-heading-lg--font-weight)"
+      },
+      {
+        "name": "text/text/neutral/default",
+        "token": "component.text.text.neutral.default",
+        "id": "VariableID:106:2",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/default",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-text-neutral)"
+      },
+      {
+        "name": "text/text/neutral/subtle",
+        "token": "component.text.text.neutral.subtle",
+        "id": "VariableID:106:3",
+        "type": "COLOR",
+        "alias": "Semantic/color/text/neutral/subtle",
+        "scopes": [
+          "TEXT_FILL"
+        ],
+        "codeSyntax": "var(--color-text-text-neutral-subtle)"
+      },
+      {
+        "name": "text/font-size/sm",
+        "token": "component.text.font-size.sm",
+        "id": "VariableID:106:4",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-text-sm)"
+      },
+      {
+        "name": "text/font-size/md",
+        "token": "component.text.font-size.md",
+        "id": "VariableID:106:5",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/body",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-text-md)"
+      },
+      {
+        "name": "text/line-height/sm",
+        "token": "component.text.line-height.sm",
+        "id": "VariableID:106:6",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-text-sm--line-height)"
+      },
+      {
+        "name": "text/line-height/md",
+        "token": "component.text.line-height.md",
+        "id": "VariableID:106:7",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/body",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-text-md--line-height)"
+      },
+      {
+        "name": "text/font-weight/sm",
+        "token": "component.text.font-weight.sm",
+        "id": "VariableID:106:8",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-text-sm--font-weight)"
+      },
+      {
+        "name": "text/font-weight/md",
+        "token": "component.text.font-weight.md",
+        "id": "VariableID:106:9",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/body",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-text-md--font-weight)"
       }
     ]
   },

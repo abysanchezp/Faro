@@ -14,6 +14,7 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Text | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 

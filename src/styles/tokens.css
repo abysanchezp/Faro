@@ -734,4 +734,16 @@
   --component-heading-font-weight-sm: var(--semantic-font-weight-title);
   --component-heading-font-weight-md: var(--semantic-font-weight-heading);
   --component-heading-font-weight-lg: var(--semantic-font-weight-display);
+
+  --component-text-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-text-text-neutral-subtle: var(--semantic-color-text-neutral-subtle);
+
+  --component-text-font-size-sm: var(--semantic-font-size-caption);
+  --component-text-font-size-md: var(--semantic-font-size-body);
+
+  --component-text-line-height-sm: var(--semantic-line-height-caption);
+  --component-text-line-height-md: var(--semantic-line-height-body);
+
+  --component-text-font-weight-sm: var(--semantic-font-weight-caption);
+  --component-text-font-weight-md: var(--semantic-font-weight-body);
 }

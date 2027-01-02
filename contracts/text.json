@@ -1,0 +1,164 @@
+{
+  "$schema": "./contract.schema.json",
+  "name": "Text",
+  "file": "src/components/Text.tsx",
+  "import": "import { Text } from '@/components'",
+  "purpose": "Pinta un párrafo de una pantalla (<p>) con el tamaño, el interlineado, el peso y el color de los tokens: el texto que explica, cuenta o acompaña a un título. Con variant se elige si es el texto principal o el secundario, y con size, si es cuerpo o nota.",
+  "neverUseFor": [
+    {
+      "case": "El título de una pantalla o de una sección.",
+      "useInstead": "Heading, con el nivel que le toque por la estructura."
+    },
+    {
+      "case": "La descripción de una tarjeta, de un diálogo o el mensaje de un aviso.",
+      "useInstead": "El prop description de Card o de Dialog, o el children de Toast, que ya pintan su propio texto."
+    },
+    {
+      "case": "La ayuda o el error de un campo de formulario.",
+      "useInstead": "El prop hint o errorMessage de Input y Textarea, que une el texto con el campo (FieldMessage)."
+    },
+    {
+      "case": "Un estado corto, como «Confirmada» o «Pendiente».",
+      "useInstead": "Badge, con el color de su rol."
+    },
+    {
+      "case": "Un texto que se pulsa o que lleva a otra pantalla.",
+      "useInstead": "Button, o el componente de enlace que falta: se para y se avisa (principio 2 del ADR-001)."
+    },
+    {
+      "case": "Una lista, una tabla o un texto en rojo, verde o con otro color de rol.",
+      "useInstead": "El componente que falta: se para el trabajo y se avisa (principio 2 del ADR-001)."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary'",
+      "default": "primary",
+      "required": false,
+      "description": "Cuánto peso tiene el texto: primary es el texto principal (text.neutral.default) y secondary, el secundario, más suave (text.neutral.subtle), para ayudas, descripciones y datos de apoyo como una hora.",
+      "inherited": false
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "default": "md",
+      "required": false,
+      "description": "Estilo del texto: md es el cuerpo (body) y sm, la nota (caption). Los dos miden 16 px; sm tiene menos espacio entre líneas, para textos cortos. Va aparte de variant.",
+      "inherited": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "El texto del párrafo.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador, por ejemplo para que otro elemento lo use en aria-describedby.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases extra para colocar el párrafo en la pantalla (márgenes, ancho, posición en un flex). Se añaden al final de las del componente.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "p",
+      "optional": false,
+      "description": "El párrafo. Lleva el tamaño, el interlineado, el peso y el color del texto."
+    }
+  ],
+  "tokens": [
+    "component.text.text.neutral.default",
+    "component.text.text.neutral.subtle",
+    "component.text.font-size.sm",
+    "component.text.font-size.md",
+    "component.text.line-height.sm",
+    "component.text.line-height.md",
+    "component.text.font-weight.sm",
+    "component.text.font-weight.md"
+  ],
+  "a11y": {
+    "role": "paragraph",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "El párrafo no recibe el foco: Tab pasa al siguiente control. Un lector de pantalla lo lee al recorrer la pantalla."
+      }
+    ],
+    "notes": [
+      "Lector de pantalla (regla 4): es un párrafo de verdad (<p>), así que el lector lo lee como texto y no como un título. Si parece un título, no es Text: es Heading.",
+      "Contraste (regla 1): primary es text.neutral.default y secondary, text.neutral.subtle, los dos sobre el fondo blanco de la pantalla; son las mismas parejas que la descripción de Card en docs/contraste.md y pasan los 4,5:1.",
+      "Tamaño mínimo (principio 4 del ADR-001): los dos tamaños miden 16 px. No hay ninguno más pequeño.",
+      "Teclado (regla 2): no se usa con el teclado. Su historia Teclado comprueba que Tab pasa de largo.",
+      "Zona táctil (regla 5): no se pulsa."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Su colocación en la pantalla con className: márgenes, ancho máximo, posición en una rejilla o en un flex.",
+      "El peso (variant) y el estilo (size), entre los que ofrece."
+    ],
+    "mustEscalateToDS": [
+      "Otro tamaño, otro peso u otro color (también un color de rol, como rojo o verde): se cambian en los tokens component.text o se propone un componente.",
+      "Cambiar su tamaño, su color o su peso desde className en una pantalla: no se hace."
+    ]
+  },
+  "guidelines": {
+    "do": [
+      "Usa primary (por defecto) para el texto que hay que leer y secondary para lo que acompaña: una explicación bajo un título, una hora, una ayuda.",
+      "Usa md (por defecto) para los párrafos y sm para notas cortas de una o dos líneas.",
+      "Pon cada idea en su propio Text: un párrafo, una idea.",
+      "Colócalo con className (márgenes, ancho máximo) y deja el tamaño y el color a sus tokens."
+    ],
+    "dont": [
+      "No lo uses como título porque se vea bonito: los títulos son Heading.",
+      "No pongas el texto principal en secondary para que «no pese tanto»: el gris suave es solo para lo secundario.",
+      "No le pongas clases de texto (text-…, font-…) con className.",
+      "No lo metas dentro de un Button, una Card o un Dialog para su texto: ya tienen sus props (children, description)."
+    ],
+    "combinations": [
+      {
+        "with": "Heading",
+        "guidance": "Debajo de un Heading, un Text secondary puede explicar la sección. Van uno debajo del otro, colocados con el espacio de la pantalla."
+      },
+      {
+        "with": "Card",
+        "guidance": "Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla."
+      }
+    ]
+  },
+  "content": {
+    "rules": [
+      "Frases cortas y claras, de una idea cada una.",
+      "Tono cercano, de tú, sin exclamaciones ni tecnicismos.",
+      "Con punto final cuando es una frase completa."
+    ],
+    "examples": [
+      {
+        "correct": "Puedes cambiar la cita hasta 24 horas antes.",
+        "incorrect": "¡¡Recuerda!! Modificaciones permitidas con 24 h de antelación",
+        "why": "Se dice de tú, sin exclamaciones y con palabras de todos los días."
+      }
+    ]
+  }
+}

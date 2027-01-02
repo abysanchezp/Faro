@@ -273,6 +273,27 @@ Contrato: [contracts/switch.json](../contracts/switch.json)
 | `thumb` | No | Círculo que se mueve dentro del carril: a la izquierda desactivado, a la derecha activado. Es decorativo (aria-hidden). |
 | `label` | No | Texto visible (label), a la derecha del carril. |
 
+## Text
+
+Contrato: [contracts/text.json](../contracts/text.json)
+
+### Propiedades
+
+| Prop del código | Propiedad de Figma | Tipo | Valores | Por defecto | Regla | Por qué |
+|---|---|---|---|---|---|---|
+| `variant` | `variant` | `VARIANT` | `primary`, `secondary` | `primary` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `size` | `size` | `VARIANT` | `sm`, `md` | `md` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
+| `children` | `children.` | `BOOLEAN` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `children` | `children` | `TEXT` | — | — | `children-text` | Es el texto del componente: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `id` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+| `className` | — (no pasa a Figma) | — | — | — | `not-in-figma` | Es para el código (identificar el elemento o colocarlo en la pantalla): no se dibuja. |
+
+### Capas
+
+| Capa | Opcional | Qué es |
+|---|---|---|
+| `root` | No | El párrafo. Lleva el tamaño, el interlineado, el peso y el color del texto. |
+
 ## Textarea
 
 Contrato: [contracts/textarea.json](../contracts/textarea.json)

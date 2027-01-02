@@ -48,7 +48,7 @@
       "page": "Card",
       "id": "32:327",
       "key": "13e081ff1167dc4602e81ecd5da76546579905f3",
-      "syncedAt": "2027-01-02T11:35:24Z",
+      "syncedAt": "2027-01-02T11:37:39Z",
       "properties": [
         { "name": "heading.", "type": "BOOLEAN", "default": true },
         { "name": "heading", "type": "TEXT", "default": "Fuerza: tren inferior" },
@@ -183,7 +183,7 @@
       "page": "Text",
       "id": "124:10",
       "key": "cd3b20b8cf83ef76b9d4fb37c98b6c37927e55e5",
-      "syncedAt": "2027-01-02T08:49:41Z",
+      "syncedAt": "2027-01-02T11:55:28Z",
       "properties": [
         { "name": "children.", "type": "BOOLEAN", "default": true },
         { "name": "children", "type": "TEXT", "default": "Puedes cambiar la cita hasta 24 horas antes." },

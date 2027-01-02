@@ -8,13 +8,13 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 |---|---|---|---|---|---|---|---|
 | Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Card | `beta` | ✅ | ✅ | ✅ | ✅ | — | ❌ |
+| Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Heading | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Text | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Text | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
@@ -41,11 +41,6 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
 
-### Card
-
-- Figma: src/components/Card.tsx ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma.
-- Figma: contracts/card.json ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma.
-
 ### Dialog
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
@@ -57,4 +52,3 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 ### Text
 
 - 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after).
-- Figma: contracts/text.json ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma.

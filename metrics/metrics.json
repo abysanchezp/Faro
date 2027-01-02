@@ -1426,7 +1426,7 @@
     },
     {
       "date": "2027-01-02",
-      "commit": "850284b",
+      "commit": "3745625",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1451,8 +1451,8 @@
       },
       "states": {
         "draft": 2,
-        "beta": 1,
-        "stable": 8,
+        "beta": 0,
+        "stable": 9,
         "deprecated": 0
       },
       "components": {
@@ -1628,7 +1628,7 @@
           "deprecated": null
         },
         "Heading": {
-          "state": "beta",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1654,10 +1654,8 @@
             }
           },
           "figma": {
-            "ok": false,
-            "missing": [
-              "contracts/heading.json ha cambiado (2027-01-02) después de pasarlo a Figma (2026-12-31): vuelve a pasarlo con la skill components-to-figma."
-            ]
+            "ok": true,
+            "missing": []
           },
           "evals": [],
           "deprecated": null

@@ -56,6 +56,14 @@
       "inherited": false
     },
     {
+      "name": "details",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Línea corta de datos de apoyo bajo la descripción: el lugar, la duración, el profesional. Va con el estilo de nota (caption) y en gris suave.",
+      "inherited": false
+    },
+    {
       "name": "icon",
       "type": "TablerIcon",
       "default": null,
@@ -111,7 +119,7 @@
       "part": "header",
       "element": "header",
       "optional": true,
-      "description": "Cabecera con el icono, el título y la descripción. Aparece si hay alguno de los tres."
+      "description": "Cabecera con el icono, el título, la descripción y los datos de apoyo. Aparece si hay alguno de ellos."
     },
     {
       "part": "icon-container",
@@ -129,7 +137,7 @@
       "part": "title-group",
       "element": "div",
       "optional": true,
-      "description": "Columna que apila el título y la descripción, al lado del icono. Está siempre que está la cabecera."
+      "description": "Columna que apila el título, la descripción y los datos de apoyo, al lado del icono. Está siempre que está la cabecera."
     },
     {
       "part": "heading",
@@ -142,6 +150,12 @@
       "element": "p",
       "optional": true,
       "description": "Texto corto bajo el título, en gris."
+    },
+    {
+      "part": "details",
+      "element": "p",
+      "optional": true,
+      "description": "Línea de datos de apoyo (details), bajo la descripción, en gris y con el estilo de nota."
     },
     {
       "part": "body",
@@ -176,10 +190,13 @@
     "component.card.icon-container-size",
     "component.card.font-size.title",
     "component.card.font-size.description",
+    "component.card.font-size.details",
     "component.card.line-height.title",
     "component.card.line-height.description",
+    "component.card.line-height.details",
     "component.card.font-weight.title",
     "component.card.font-weight.description",
+    "component.card.font-weight.details",
     "component.card.elevation",
     "component.card.icon-stroke"
   ],
@@ -200,7 +217,7 @@
       "Su icono es decorativo y está oculto (aria-hidden): no lleva texto alternativo porque el título ya dice lo mismo.",
       "La tarjeta no es un control: no le pongas onClick ni tabIndex. Las acciones van en el pie, con Button. Hoy sus tipos todavía los aceptan, a diferencia de Badge, que ya los rechaza.",
       "Teclado (regla 2): pasa su historia Teclado, que recorre los botones del pie con Tab y comprueba que la tarjeta no se queda con el foco.",
-      "Contraste (regla 1): sus 5 parejas pasan en docs/contraste.md: el título y la descripción sobre el fondo blanco y sobre el gris suave de ghost, y el icono sobre su cuadrado de marca. El borde de secondary es decorativo y está exento.",
+      "Contraste (regla 1): sus 5 parejas pasan en docs/contraste.md: el título y la descripción (y details, que usa el mismo gris) sobre el fondo blanco y sobre el gris suave de ghost, y el icono sobre su cuadrado de marca. El borde de secondary es decorativo y está exento.",
       "Zona táctil (regla 5): no se pulsa. Los botones del pie cumplen por sí mismos.",
       "El panel Accessibility de Storybook no marca fallos ni avisos para revisar en ninguna de sus 7 historias, con la regla target-size activada."
     ]
@@ -226,13 +243,15 @@
       "Agrupa contenido de un mismo tema: un entrenamiento, una comida, un resumen de la semana.",
       "Las acciones van en el pie (footer), con Button.",
       "Usa secondary (por defecto) para las tarjetas normales, primary para destacar una sola en la pantalla y ghost para las secundarias.",
-      "Elige headingLevel por la estructura de la pantalla, no por el tamaño."
+      "Elige headingLevel por la estructura de la pantalla, no por el tamaño.",
+      "Para una segunda línea de datos (dónde es, cuánto dura, con quién), usa details; no metas Text en el contenido para imitarla."
     ],
     "dont": [
       "No la hagas clicable entera con onClick: no se podría usar con el teclado. Pon un Button en el pie.",
       "No la uses como estado vacío ni para avisos: le faltan su propósito y su anuncio al lector.",
       "No metas una tarjeta dentro de otra.",
-      "No le cambies el ancho máximo, el borde o el fondo con className para que parezca otra cosa."
+      "No le cambies el ancho máximo, el borde o el fondo con className para que parezca otra cosa.",
+      "No pongas en details frases largas ni acciones: es una línea corta de datos. Las acciones van en el pie."
     ],
     "combinations": [
       {
@@ -249,6 +268,7 @@
     "rules": [
       "El heading es corto y nombra el tema: «Fuerza · Piernas», «Desayuno».",
       "La description es una frase corta con el dato clave: «30 minutos · 3 series».",
+      "details es una línea corta de datos, sin punto final: «Centro de salud Norte · Consulta 3».",
       "Mayúscula solo en la primera letra."
     ],
     "examples": [

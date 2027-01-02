@@ -23,6 +23,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   headingLevel?: 2 | 3 | 4 | 5 | 6
   /** Texto corto bajo el título. */
   description?: ReactNode
+  /** Línea corta de datos de apoyo bajo la descripción: el lugar, la duración, el profesional. */
+  details?: ReactNode
   /** Icono de Tabler opcional junto al título. */
   icon?: TablerIcon
   /** Contenido de la parte inferior, por ejemplo botones. */
@@ -43,6 +45,7 @@ const variantClasses: Record<Variant, string> = {
 export function Card({
   heading,
   description,
+  details,
   icon: Icon,
   footer,
   variant = 'secondary',
@@ -51,7 +54,7 @@ export function Card({
   children,
   ...rest
 }: CardProps) {
-  const hasHeader = heading || description || Icon
+  const hasHeader = heading || description || details || Icon
   const HeadingTag = `h${headingLevel}` as const
 
   return (
@@ -69,6 +72,7 @@ export function Card({
           <div className="flex flex-col gap-card-gap-title">
             {heading && <HeadingTag className="text-card-title">{heading}</HeadingTag>}
             {description && <p className="text-card-description text-card-text-neutral-subtle">{description}</p>}
+            {details && <p className="text-card-details text-card-text-neutral-subtle">{details}</p>}
           </div>
         </header>
       )}

@@ -40,6 +40,26 @@ describe('Card', () => {
     })
   })
 
+  describe('details', () => {
+    it('pinta los datos de apoyo bajo la descripción, en gris y con el estilo de nota', () => {
+      render(<Card heading="Revisión" description="Jueves, 10:30" details="Centro de salud Norte" />)
+      const details = screen.getByText('Centro de salud Norte')
+      expect(details.tagName).toBe('P')
+      expect(details).toHaveClass('text-card-details', 'text-card-text-neutral-subtle')
+      expect(screen.getByText('Jueves, 10:30').nextElementSibling).toBe(details)
+    })
+
+    it('basta para que haya cabecera', () => {
+      render(<Card details="Centro de salud Norte" />)
+      expect(screen.getByRole('article').querySelector('header')).not.toBeNull()
+    })
+
+    it('sin details no hay segunda línea', () => {
+      render(<Card heading="Fuerza" description="30 minutos" />)
+      expect(screen.getByRole('article').querySelectorAll('header p')).toHaveLength(1)
+    })
+  })
+
   describe('icon', () => {
     it('pinta el icono en la cabecera, oculto al lector', () => {
       render(<Card heading="Fuerza" icon={IconBarbell} />)

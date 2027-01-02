@@ -255,10 +255,13 @@
   --spacing-card-icon-container-size: var(--component-card-icon-container-size);
   --text-card-title: var(--component-card-font-size-title);
   --text-card-description: var(--component-card-font-size-description);
+  --text-card-details: var(--component-card-font-size-details);
   --text-card-title--line-height: var(--component-card-line-height-title);
   --text-card-description--line-height: var(--component-card-line-height-description);
+  --text-card-details--line-height: var(--component-card-line-height-details);
   --text-card-title--font-weight: var(--component-card-font-weight-title);
   --text-card-description--font-weight: var(--component-card-font-weight-description);
+  --text-card-details--font-weight: var(--component-card-font-weight-details);
   --shadow-card-elevation: var(--component-card-elevation);
   --icon-stroke-width-card-icon-stroke: var(--component-card-icon-stroke);
 

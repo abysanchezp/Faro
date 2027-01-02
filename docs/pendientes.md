@@ -50,7 +50,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Documentación
 
 - **El ADR-004 cuenta como «Figma desactualizado» cualquier cambio del contrato o del código.** También un cambio que no llega a Figma, como el texto de `guidelines` o un nombre interno del código. Así, un componente `stable` baja a `beta` aunque Figma siga igual, y hay que volver a revisarlo en Figma para actualizar su `syncedAt`. Se podría ajustar el ADR para que solo cuenten los cambios que llegan a Figma (su sección de `docs/figma-map.md` y el aspecto del componente).
-- **Claude mete `Text` dentro de una `Card` para una segunda línea de información** (el lugar de una cita), aunque `contracts/text.json` lo prohíbe: lo hicieron 4 de 5 intentos del eval 03 el 02/01/2027. Hay que decidir si la Card admite esa segunda línea (un prop nuevo, que es un cambio de contrato) o si el check `raw-values` o `prop-map` avisa cuando un `Text` va dentro de otro componente de Faro.
 - **El principio 3 del [ADR-001](adr/001-alcance.md) busca una fila `| X | ✅ |` en `docs/componentes.md`.** Desde el ADR-004, esa tabla la genera `npm run checks` y la fila empieza por el estado (`| X | beta | ✅ …`). Hay que ajustar la frase cuando se revise el ADR-001.
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.
 - **Las páginas «Primitivos» y «Semánticos» de Storybook no enseñan los tokens nuevos** de grosor de trazo, movimiento y ancho máximo. Solo aparecen en la sección de tokens de componente. Hay que añadirles una sección propia.

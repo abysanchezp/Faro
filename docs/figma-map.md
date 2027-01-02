@@ -106,6 +106,8 @@ Contrato: [contracts/card.json](../contracts/card.json)
 | `headingLevel` | `headingLevel` | `VARIANT` | `2`, `3`, `4`, `5`, `6` | `3` | `fixed-values` | Tiene una lista cerrada de valores: en Figma es una variante con el mismo nombre y los mismos valores. |
 | `description` | `description.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `description` | `description` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `details` | `details.` | `BOOLEAN` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
+| `details` | `details` | `TEXT` | — | — | `optional-text` | Es un texto que puede no estar: una booleana con un punto al final lo enseña o lo oculta, y una propiedad de texto lo cambia. |
 | `icon` | `icon` | `INSTANCE_SWAP` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
 | `icon` | `icon.` | `BOOLEAN` | — | — | `icon` | Es un icono: en Figma se elige con un intercambio de instancia. Si es opcional, una booleana con un punto al final lo enseña o lo oculta. |
 | `footer` | `footer` | `BOOLEAN` | — | — | `slot` | Es un hueco para otro contenido: en Figma, una booleana lo enseña o lo oculta. |
@@ -118,12 +120,13 @@ Contrato: [contracts/card.json](../contracts/card.json)
 | Capa | Opcional | Qué es |
 |---|---|---|
 | `root` | No | La tarjeta. Lleva el fondo, el borde o la sombra, el radio y el relleno. |
-| `header` | Sí | Cabecera con el icono, el título y la descripción. Aparece si hay alguno de los tres. |
+| `header` | Sí | Cabecera con el icono, el título, la descripción y los datos de apoyo. Aparece si hay alguno de ellos. |
 | `iconContainer` | Sí | Cuadrado de fondo suave de marca que contiene el icono. |
 | `icon` | Sí | Icono decorativo (aria-hidden). |
-| `titleGroup` | Sí | Columna que apila el título y la descripción, al lado del icono. Está siempre que está la cabecera. |
+| `titleGroup` | Sí | Columna que apila el título, la descripción y los datos de apoyo, al lado del icono. Está siempre que está la cabecera. |
 | `heading` | Sí | Título (heading), con el nivel de headingLevel. |
 | `description` | Sí | Texto corto bajo el título, en gris. |
+| `details` | Sí | Línea de datos de apoyo (details), bajo la descripción, en gris y con el estilo de nota. |
 | `body` | Sí | Contenido principal (children). |
 | `footer` | Sí | Pie con las acciones (footer), que pasan a la línea siguiente si no caben. |
 

@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T08:20:35Z",
+  "syncedAt": "2027-01-02T10:36:44Z",
   "figmaFile": "d5NUUvMax9D0ggqhHj3ymh",
   "collections": {
     "Primitives": [
@@ -3669,6 +3669,17 @@
         "codeSyntax": "var(--text-card-description)"
       },
       {
+        "name": "card/font-size/details",
+        "token": "component.card.font-size.details",
+        "id": "VariableID:112:2",
+        "type": "FLOAT",
+        "alias": "Semantic/font-size/caption",
+        "scopes": [
+          "FONT_SIZE"
+        ],
+        "codeSyntax": "var(--text-card-details)"
+      },
+      {
         "name": "card/line-height/title",
         "token": "component.card.line-height.title",
         "id": "VariableID:6:108",
@@ -3691,6 +3702,17 @@
         "codeSyntax": "var(--text-card-description--line-height)"
       },
       {
+        "name": "card/line-height/details",
+        "token": "component.card.line-height.details",
+        "id": "VariableID:112:3",
+        "type": "FLOAT",
+        "alias": "Semantic/line-height/caption",
+        "scopes": [
+          "LINE_HEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-details--line-height)"
+      },
+      {
         "name": "card/font-weight/title",
         "token": "component.card.font-weight.title",
         "id": "VariableID:6:110",
@@ -3711,6 +3733,17 @@
           "FONT_WEIGHT"
         ],
         "codeSyntax": "var(--text-card-description--font-weight)"
+      },
+      {
+        "name": "card/font-weight/details",
+        "token": "component.card.font-weight.details",
+        "id": "VariableID:112:4",
+        "type": "FLOAT",
+        "alias": "Semantic/font-weight/caption",
+        "scopes": [
+          "FONT_WEIGHT"
+        ],
+        "codeSyntax": "var(--text-card-details--font-weight)"
       },
       {
         "name": "card/icon-stroke",

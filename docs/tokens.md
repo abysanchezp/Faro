@@ -159,7 +159,7 @@ El `<body>` lleva el estilo del cuerpo de texto, y todo texto que no pinta un co
 | `semantic.motion.easing.standard` | `ease-motion-standard` | `--semantic-motion-easing-standard` |
 | `semantic.motion.easing.linear` | `ease-motion-linear` | `--semantic-motion-easing-linear` |
 
-## Componentes (276)
+## Componentes (279)
 
 | Token | Clase de Tailwind | Variable CSS |
 |---|---|---|
@@ -260,10 +260,13 @@ El `<body>` lleva el estilo del cuerpo de texto, y todo texto que no pinta un co
 | `component.card.icon-container-size` | `size-card-icon-container-size` | `--component-card-icon-container-size` |
 | `component.card.font-size.title` | `text-card-title` | `--component-card-font-size-title` |
 | `component.card.font-size.description` | `text-card-description` | `--component-card-font-size-description` |
+| `component.card.font-size.details` | `text-card-details` | `--component-card-font-size-details` |
 | `component.card.line-height.title` | `text-card-title` | `--component-card-line-height-title` |
 | `component.card.line-height.description` | `text-card-description` | `--component-card-line-height-description` |
+| `component.card.line-height.details` | `text-card-details` | `--component-card-line-height-details` |
 | `component.card.font-weight.title` | `text-card-title` | `--component-card-font-weight-title` |
 | `component.card.font-weight.description` | `text-card-description` | `--component-card-font-weight-description` |
+| `component.card.font-weight.details` | `text-card-details` | `--component-card-font-weight-details` |
 | `component.card.elevation` | `shadow-card-elevation` | `--component-card-elevation` |
 | `component.card.icon-stroke` | `stroke-width-card-icon-stroke` | `--component-card-icon-stroke` |
 | `component.badge.background.neutral.subtle` | `bg-badge-background-neutral-subtle` | `--component-badge-background-neutral-subtle` |

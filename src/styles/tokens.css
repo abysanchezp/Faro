@@ -482,12 +482,15 @@
 
   --component-card-font-size-title: var(--semantic-font-size-title);
   --component-card-font-size-description: var(--semantic-font-size-body);
+  --component-card-font-size-details: var(--semantic-font-size-caption);
 
   --component-card-line-height-title: var(--semantic-line-height-title);
   --component-card-line-height-description: var(--semantic-line-height-body);
+  --component-card-line-height-details: var(--semantic-line-height-caption);
 
   --component-card-font-weight-title: var(--semantic-font-weight-title);
   --component-card-font-weight-description: var(--semantic-font-weight-body);
+  --component-card-font-weight-details: var(--semantic-font-weight-caption);
 
   --component-card-elevation: var(--semantic-elevation-md);
 

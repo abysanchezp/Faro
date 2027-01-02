@@ -43,6 +43,19 @@ export const ConIconoYPie: Story = {
   },
 }
 
+/** Con una línea de datos de apoyo (details) bajo la descripción: dónde es la cita y con quién. */
+export const ConDetalles: Story = {
+  decorators: narrow,
+  name: 'Con detalles',
+  args: {
+    heading: 'Revisión ginecológica',
+    description: 'Jueves 14, a las 10:30',
+    details: 'Centro de salud Norte · Consulta 3',
+    children: undefined,
+    footer: <Button size="sm" variant="error">Cancelar cita</Button>,
+  },
+}
+
 export const Comida: Story = {
   decorators: narrow,
   args: {

@@ -1426,7 +1426,7 @@
     },
     {
       "date": "2027-01-02",
-      "commit": "072c91a",
+      "commit": "aa8168f",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1450,9 +1450,9 @@
         }
       },
       "states": {
-        "draft": 2,
+        "draft": 4,
         "beta": 0,
-        "stable": 9,
+        "stable": 7,
         "deprecated": 0
       },
       "components": {
@@ -1628,7 +1628,7 @@
           "deprecated": null
         },
         "Heading": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -1647,9 +1647,9 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1657,7 +1657,11 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "01-recordatorios",
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
           "deprecated": null
         },
         "Input": {
@@ -1727,7 +1731,7 @@
           "deprecated": null
         },
         "Text": {
-          "state": "stable",
+          "state": "draft",
           "criteria": {
             "1": {
               "ok": true,
@@ -1746,9 +1750,9 @@
               "missing": []
             },
             "5": {
-              "ok": null,
+              "ok": false,
               "missing": [
-                "Ningún eval lo usa: este criterio no cuenta."
+                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1756,7 +1760,11 @@
             "ok": true,
             "missing": []
           },
-          "evals": [],
+          "evals": [
+            "01-recordatorios",
+            "02-perfil",
+            "03-cancelar-cita"
+          ],
           "deprecated": null
         },
         "Textarea": {

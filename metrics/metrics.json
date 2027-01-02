@@ -1426,7 +1426,7 @@
     },
     {
       "date": "2027-01-02",
-      "commit": "aa8168f",
+      "commit": "4a09963",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1450,9 +1450,9 @@
         }
       },
       "states": {
-        "draft": 4,
+        "draft": 0,
         "beta": 0,
-        "stable": 7,
+        "stable": 11,
         "deprecated": 0
       },
       "components": {
@@ -1490,7 +1490,7 @@
           "deprecated": null
         },
         "Button": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1509,9 +1509,9 @@
               "missing": []
             },
             "5": {
-              "ok": false,
+              "ok": null,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "Ningún eval lo usa: este criterio no cuenta."
               ]
             }
           },
@@ -1519,10 +1519,7 @@
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "02-perfil",
-            "03-cancelar-cita"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Card": {
@@ -1559,7 +1556,7 @@
           "deprecated": null
         },
         "Dialog": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1578,9 +1575,9 @@
               "missing": []
             },
             "5": {
-              "ok": false,
+              "ok": null,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "Ningún eval lo usa: este criterio no cuenta."
               ]
             }
           },
@@ -1588,10 +1585,7 @@
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "03-cancelar-cita",
-            "04-conocer-el-ds"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "FieldMessage": {
@@ -1614,21 +1608,21 @@
               "missing": []
             },
             "5": {
-              "ok": true,
-              "missing": []
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
             }
           },
           "figma": {
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "02-perfil"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Heading": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1647,9 +1641,9 @@
               "missing": []
             },
             "5": {
-              "ok": false,
+              "ok": null,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "Ningún eval lo usa: este criterio no cuenta."
               ]
             }
           },
@@ -1657,11 +1651,7 @@
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "01-recordatorios",
-            "02-perfil",
-            "03-cancelar-cita"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Input": {
@@ -1684,17 +1674,17 @@
               "missing": []
             },
             "5": {
-              "ok": true,
-              "missing": []
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
             }
           },
           "figma": {
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "02-perfil"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Switch": {
@@ -1717,21 +1707,21 @@
               "missing": []
             },
             "5": {
-              "ok": true,
-              "missing": []
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
             }
           },
           "figma": {
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "01-recordatorios"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Text": {
-          "state": "draft",
+          "state": "stable",
           "criteria": {
             "1": {
               "ok": true,
@@ -1750,9 +1740,9 @@
               "missing": []
             },
             "5": {
-              "ok": false,
+              "ok": null,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "Ningún eval lo usa: este criterio no cuenta."
               ]
             }
           },
@@ -1760,11 +1750,7 @@
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "01-recordatorios",
-            "02-perfil",
-            "03-cancelar-cita"
-          ],
+          "evals": [],
           "deprecated": null
         },
         "Textarea": {
@@ -1820,18 +1806,17 @@
               "missing": []
             },
             "5": {
-              "ok": true,
-              "missing": []
+              "ok": null,
+              "missing": [
+                "Ningún eval lo usa: este criterio no cuenta."
+              ]
             }
           },
           "figma": {
             "ok": true,
             "missing": []
           },
-          "evals": [
-            "02-perfil",
-            "04-conocer-el-ds"
-          ],
+          "evals": [],
           "deprecated": null
         }
       }

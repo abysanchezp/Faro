@@ -91,9 +91,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 3
+        },
+        {
+          "file": "src/screens/profile.tsx",
+          "kind": "screen",
+          "count": 1
         }
       ],
-      "appearances": 5,
+      "appearances": 6,
       "tokens": [
         "component.button.background.brand.default",
         "component.button.background.brand.hover",
@@ -254,8 +259,14 @@
     "Heading": {
       "file": "src/components/Heading.tsx",
       "uses": [],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/profile.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.heading.font-size.lg",
         "component.heading.font-size.md",
@@ -278,9 +289,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/profile.tsx",
+          "kind": "screen",
+          "count": 2
         }
       ],
-      "appearances": 1,
+      "appearances": 3,
       "tokens": [
         "component.input.background.neutral.default",
         "component.input.background.neutral.disabled",
@@ -357,8 +373,14 @@
     "Text": {
       "file": "src/components/Text.tsx",
       "uses": [],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/profile.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.text.font-size.md",
         "component.text.font-size.sm",
@@ -411,8 +433,14 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/profile.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.toast.background.neutral.default",
         "component.toast.border-width",

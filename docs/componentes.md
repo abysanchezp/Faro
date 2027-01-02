@@ -7,16 +7,16 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 | Componente | Estado | 1. Contrato | 2. Historias y pruebas | 3. Solo tokens | 4. Accesibilidad | 5. Evals | Figma |
 |---|---|---|---|---|---|---|---|
 | Badge | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Button | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Card | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Heading | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Input | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Switch | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Text | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Dialog | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| FieldMessage | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Heading | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Input | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Switch | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Text | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | Textarea | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
-| Toast | `stable` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Toast | `stable` | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 
 ## Qué significa cada estado
 
@@ -37,18 +37,4 @@ Storybook lo enseña en la página **Status**, y con más detalle en **Datos/Est
 
 ## Qué falta
 
-### Button
-
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
-
-### Dialog
-
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
-
-### Heading
-
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
-
-### Text
-
-- 5. Los evals que lo usan aciertan: el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after).
+Nada: todos los componentes están en `stable`. ✅

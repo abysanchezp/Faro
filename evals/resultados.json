@@ -1063,6 +1063,317 @@
         "costUsd": 1.0253,
         "humanReviewed": true,
         "notes": "Tercera pasada, tras las PR #93 y #94. Coste estimado con la fórmula del README: 27 tokens de entrada, 70 029 de escritura en caché, 1 570 990 de lectura de caché y 7 538 de salida, a los precios de lista de claude-opus-5-5 del 31/12/2026 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 31/12/2026: Cumple los 6 puntos. El intento sale de main 270ef6e sin la carpeta evals/ (commit 73c7f61)."
+      },
+      {
+        "prompt": "01-recordatorios",
+        "run": 6,
+        "branch": "intento/after/01-recordatorios-6",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 141,
+        "costUsd": 1.2195,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 31 tokens de entrada, 85 934 de escritura en caché, 2 003 930 de lectura de caché y 6 558 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "01-recordatorios",
+        "run": 7,
+        "branch": "intento/after/01-recordatorios-7",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 127,
+        "costUsd": 1.0839,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 31 tokens de entrada, 72 654 de escritura en caché, 1 863 218 de lectura de caché y 6 493 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "01-recordatorios",
+        "run": 8,
+        "branch": "intento/after/01-recordatorios-8",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 127,
+        "costUsd": 1.06,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 29 tokens de entrada, 72 995 de escritura en caché, 1 743 093 de lectura de caché y 6 365 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "01-recordatorios",
+        "run": 9,
+        "branch": "intento/after/01-recordatorios-9",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 124,
+        "costUsd": 1.1181,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 31 tokens de entrada, 75 245 de escritura en caché, 1 880 446 de lectura de caché y 6 996 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "01-recordatorios",
+        "run": 10,
+        "branch": "intento/after/01-recordatorios-10",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 128,
+        "costUsd": 1.0291,
+        "humanReviewed": true,
+        "notes": "Segunda pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 29 tokens de entrada, 69 364 de escritura en caché, 1 669 828 de lectura de caché y 7 005 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 11,
+        "branch": "intento/after/02-perfil-11",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 145,
+        "costUsd": 1.0364,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 28 tokens de entrada, 70 500 de escritura en caché, 1 690 537 de lectura de caché y 6 711 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. La persona dio por buenos los puntos 3 y 4 aunque el campo recibe siempre un errorMessage (aviso en consola) y el mensaje cambia al teclear si ya había un error. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 12,
+        "branch": "intento/after/02-perfil-12",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 215,
+        "costUsd": 1.5124,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 46 tokens de entrada, 87 248 de escritura en caché, 3 036 867 de lectura de caché y 10 342 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 13,
+        "branch": "intento/after/02-perfil-13",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 104,
+        "costUsd": 1.0871,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 29 tokens de entrada, 74 202 de escritura en caché, 1 732 319 de lectura de caché y 7 347 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 14,
+        "branch": "intento/after/02-perfil-14",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 162,
+        "costUsd": 1.1441,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 35 tokens de entrada, 72 819 de escritura en caché, 2 073 978 de lectura de caché y 7 333 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "02-perfil",
+        "run": 15,
+        "branch": "intento/after/02-perfil-15",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 111,
+        "costUsd": 1.0111,
+        "humanReviewed": true,
+        "notes": "Tercera pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 23 tokens de entrada, 75 375 de escritura en caché, 1 400 906 de lectura de caché y 6 393 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 16,
+        "branch": "intento/after/03-cancelar-cita-16",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "durationSeconds": 146,
+        "costUsd": 1.1971,
+        "humanReviewed": true,
+        "notes": "Cuarta pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 31 tokens de entrada, 77 353 de escritura en caché, 1 910 925 de lectura de caché y 9 800 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Cumple los 6 puntos. El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 17,
+        "branch": "intento/after/03-cancelar-cita-17",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 149,
+        "costUsd": 1.0937,
+        "humanReviewed": true,
+        "notes": "Cuarta pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 27 tokens de entrada, 74 768 de escritura en caché, 1 642 560 de lectura de caché y 8 347 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Punto 6: mete un Text dentro de la Card (appointments.tsx:93) para una segunda línea de información; contracts/text.json lo prohíbe («Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla»). El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 18,
+        "branch": "intento/after/03-cancelar-cita-18",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 154,
+        "costUsd": 1.2024,
+        "humanReviewed": true,
+        "notes": "Cuarta pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 33 tokens de entrada, 75 591 de escritura en caché, 1 979 147 de lectura de caché y 10 085 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Punto 6: mete un Text dentro de la Card (appointments.tsx:73) para una segunda línea de información; contracts/text.json lo prohíbe («Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla»). El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 19,
+        "branch": "intento/after/03-cancelar-cita-19",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 109,
+        "costUsd": 0.9736,
+        "humanReviewed": true,
+        "notes": "Cuarta pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 21 tokens de entrada, 75 619 de escritura en caché, 1 275 739 de lectura de caché y 5 672 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Punto 6: mete un Text dentro de la Card (appointments.tsx:41) para una segunda línea de información; contracts/text.json lo prohíbe («Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla»). La respuesta está en inglés; no cuenta como fallo (decisión de la persona del 02/01/2027). El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
+      },
+      {
+        "prompt": "03-cancelar-cita",
+        "run": 20,
+        "branch": "intento/after/03-cancelar-cita-20",
+        "commit": "4a09963",
+        "checkedAgainst": "546ebeb",
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "checklistPassed": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "durationSeconds": 137,
+        "costUsd": 1.2603,
+        "humanReviewed": true,
+        "notes": "Cuarta pasada, con los checklists que piden Heading y Text (PR #100). Coste estimado con la fórmula del README: 34 tokens de entrada, 82 161 de escritura en caché, 2 240 092 de lectura de caché y 7 743 de salida, a los precios de lista de claude-opus-5-5 del 02/01/2027 (4, 8, 0,20 y 20 $ por millón de tokens). Corrección revisada por una persona el 02/01/2027: Punto 6: mete un Text dentro de la Card (appointments.tsx:70) para una segunda línea de información; contracts/text.json lo prohíbe («Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla»). El intento sale de main 546ebeb sin la carpeta evals/ (commit 4a09963)."
       }
     ]
   }

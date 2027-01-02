@@ -1426,7 +1426,7 @@
     },
     {
       "date": "2027-01-02",
-      "commit": "aa8168f",
+      "commit": "546ebeb",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1511,7 +1511,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1580,7 +1580,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1649,7 +1649,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },
@@ -1752,7 +1752,7 @@
             "5": {
               "ok": false,
               "missing": [
-                "el eval 03-cancelar-cita acierta 2 de 5 intentos (bloque after)."
+                "el eval 03-cancelar-cita acierta 1 de 5 intentos (bloque after)."
               ]
             }
           },

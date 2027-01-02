@@ -185,16 +185,18 @@ Lo que TypeScript no puede ver, como un texto vacío (`aria-label=""` o `label="
 
 Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recorre **por encabezados**, como el índice de un libro, y oye **todo lo que tiene texto**. Por eso:
 
-- **Los encabezados van en orden:** un `<h1>` por pantalla (su título) y, debajo, `<h2>` para las secciones y `<h3>` para lo que hay dentro, sin saltarse niveles. El nivel se elige por la estructura, nunca por el tamaño de letra: el tamaño lo dan los tokens (`text-heading`, `text-title`…).
+- **Los encabezados van en orden:** un `<h1>` por pantalla (su título) y, debajo, `<h2>` para las secciones y `<h3>` para lo que hay dentro, sin saltarse niveles. El nivel se elige por la estructura, nunca por el tamaño de letra. En una pantalla, cada título es un `Heading`: el nivel va en `level` y el tamaño, aparte, en `size`. Los párrafos son `Text`. Ninguno de los dos lleva clases de texto.
 - **Los iconos e imágenes con significado tienen texto alternativo:** algo que el lector pueda leer y que diga lo mismo que la imagen.
 - **Los iconos e imágenes decorativos se ocultan,** para que el lector no los anuncie y no repita lo que ya dice el texto.
 
 ### ✅ Correcto
 
 ```tsx
-<h1>Asistente</h1>
-<h2>Entrenamiento de hoy</h2>
-<Card heading="Fuerza: tren inferior" /> {/* Card usa <h3> para su título */}
+<Heading level={1}>Asistente</Heading>
+<Heading level={2} size="sm">Entrenamiento de hoy</Heading>
+{/* level 2 por la estructura; size="sm" porque tiene que verse más pequeño que el título */}
+<Card heading="Fuerza: tren inferior" headingLevel={3} />
+<Text variant="secondary">Tres ejercicios, unos 20 minutos.</Text>
 
 <Badge color="success" iconStart={IconCheck}>Completado</Badge>
 // El icono repite lo que dice el texto: es decorativo y está oculto (aria-hidden).
@@ -209,9 +211,13 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 ### ❌ Incorrecto
 
 ```tsx
-<h1>Asistente</h1>
-<h4>Entrenamiento de hoy</h4>
-// Salta de h1 a h4 porque «el h4 tenía el tamaño que quería».
+<Heading level={1}>Asistente</Heading>
+<Heading level={4}>Entrenamiento de hoy</Heading>
+// Salta del nivel 1 al 4 porque «el 4 tenía el tamaño que quería». El tamaño se elige con size.
+
+<h2 className="text-title">Entrenamiento de hoy</h2>
+<p className="text-body">Tres ejercicios, unos 20 minutos.</p>
+// Título y párrafo sueltos, con clases de texto: en una pantalla son Heading y Text.
 
 <IconAlertTriangle />
 // Icono solo, sin texto, que avisa de algo: el lector no lo anuncia y el aviso se pierde.
@@ -227,7 +233,8 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 
 - [ ] Cada pantalla tiene **un solo `<h1>`**.
 - [ ] Los encabezados bajan de uno en uno (`h1` → `h2` → `h3`), sin saltarse niveles.
-- [ ] El nivel del encabezado se elige por la estructura; su tamaño, por el token de texto.
+- [ ] El nivel del encabezado se elige por la estructura (`level` de Heading, `headingLevel` de Card); su tamaño, aparte, con `size`.
+- [ ] Los títulos y los párrafos de una pantalla son `Heading` y `Text`, sin clases de texto ni `<h1>`…`<h6>` o `<p>` sueltos.
 - [ ] Cada icono o imagen **con significado** tiene texto alternativo (`alt`, `aria-label` o un texto oculto con `sr-only`).
 - [ ] Cada icono **decorativo** lleva `aria-hidden="true"` (los componentes de Faro ya lo hacen) y cada imagen decorativa, `alt=""`.
 - [ ] Lo que cambia en la pantalla sin que la persona lo pida (un mensaje nuevo del asistente, un error) se anuncia al lector (con `role="log"`, `role="alert"` o `aria-live`).
@@ -236,6 +243,8 @@ Quien usa un lector de pantalla no ve la pantalla entera de un vistazo: la recor
 
 | Componente | Cómo cumple esta regla |
 |---|---|
+| `Heading` | Pinta un encabezado de verdad (`<h1>` a `<h6>`). `level` es obligatorio y no tiene valor por defecto, para que siempre se elija por la estructura; el tamaño va aparte, en `size` |
+| `Text` | Pinta un párrafo (`<p>`), que el lector lee como texto y no como título |
 | `Card` | Su título (`heading`) es un encabezado cuyo nivel se elige con `headingLevel` (por defecto, `h3`): un nivel más que el encabezado bajo el que va la tarjeta. Su icono es decorativo y está oculto |
 | `Input` | Con `invalid`, el campo se marca como no válido (`aria-invalid`). Su `errorMessage` se anuncia en cuanto aparece (`role="alert"`) y va unido al campo (`aria-describedby`). Sus iconos son decorativos y están ocultos |
 | `Button` y `Badge` | Sus iconos son decorativos y están ocultos: el nombre lo da el texto o el `aria-label` |

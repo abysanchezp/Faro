@@ -10,9 +10,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 2
         }
       ],
-      "appearances": 1,
+      "appearances": 3,
       "tokens": [
         "component.badge.background.brand.default",
         "component.badge.background.brand.subtle",
@@ -91,9 +96,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 3
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 3
         }
       ],
-      "appearances": 5,
+      "appearances": 8,
       "tokens": [
         "component.button.background.brand.default",
         "component.button.background.brand.hover",
@@ -155,9 +165,14 @@
           "file": "src/screens/antes.tsx",
           "kind": "example-screen",
           "count": 1
+        },
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
         }
       ],
-      "appearances": 1,
+      "appearances": 2,
       "tokens": [
         "component.card.background.brand.subtle",
         "component.card.background.neutral.default",
@@ -195,8 +210,14 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.dialog.background.neutral.default",
         "component.dialog.background.overlay",
@@ -254,8 +275,14 @@
     "Heading": {
       "file": "src/components/Heading.tsx",
       "uses": [],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.heading.font-size.lg",
         "component.heading.font-size.md",
@@ -357,8 +384,14 @@
     "Text": {
       "file": "src/components/Text.tsx",
       "uses": [],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 2
+        }
+      ],
+      "appearances": 2,
       "tokens": [
         "component.text.font-size.md",
         "component.text.font-size.sm",
@@ -411,8 +444,14 @@
       "uses": [
         "Button"
       ],
-      "usedBy": [],
-      "appearances": 0,
+      "usedBy": [
+        {
+          "file": "src/screens/appointments.tsx",
+          "kind": "screen",
+          "count": 1
+        }
+      ],
+      "appearances": 1,
       "tokens": [
         "component.toast.background.neutral.default",
         "component.toast.border-width",

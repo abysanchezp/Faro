@@ -11,11 +11,11 @@
     },
     {
       "case": "Un párrafo, una explicación o cualquier texto que no es un título.",
-      "useInstead": "Text, cuando exista. Mientras tanto, se para y se avisa (principio 2 del ADR-001)."
+      "useInstead": "Text."
     },
     {
       "case": "Destacar un texto que no abre ninguna sección, solo para que se vea más grande.",
-      "useInstead": "Un Badge para un estado, o Text cuando exista. Un encabezado sin sección detrás confunde a quien navega por encabezados."
+      "useInstead": "Un Badge para un estado, o Text. Un encabezado sin sección detrás confunde a quien navega por encabezados."
     },
     {
       "case": "Montar un estado vacío, una cabecera o un bloque con icono y título centrados.",

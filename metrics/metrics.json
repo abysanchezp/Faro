@@ -1426,7 +1426,7 @@
     },
     {
       "date": "2027-01-02",
-      "commit": "546ebeb",
+      "commit": "3acb031",
       "checks": {
         "raw-values": {
           "passed": true,
@@ -1451,8 +1451,8 @@
       },
       "states": {
         "draft": 4,
-        "beta": 0,
-        "stable": 7,
+        "beta": 1,
+        "stable": 6,
         "deprecated": 0
       },
       "components": {
@@ -1526,7 +1526,7 @@
           "deprecated": null
         },
         "Card": {
-          "state": "stable",
+          "state": "beta",
           "criteria": {
             "1": {
               "ok": true,
@@ -1552,8 +1552,11 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": []
+            "ok": false,
+            "missing": [
+              "src/components/Card.tsx ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma.",
+              "contracts/card.json ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma."
+            ]
           },
           "evals": [],
           "deprecated": null
@@ -1757,8 +1760,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": []
+            "ok": false,
+            "missing": [
+              "contracts/text.json ha cambiado (2027-01-02) después de pasarlo a Figma (2027-01-02): vuelve a pasarlo con la skill components-to-figma."
+            ]
           },
           "evals": [
             "01-recordatorios",

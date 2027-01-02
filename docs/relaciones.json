@@ -166,6 +166,7 @@
         "component.card.border.neutral",
         "component.card.elevation",
         "component.card.font-size.description",
+        "component.card.font-size.details",
         "component.card.font-size.title",
         "component.card.gap.content",
         "component.card.gap.footer",
@@ -185,6 +186,7 @@
         "heading",
         "headingLevel",
         "description",
+        "details",
         "icon",
         "footer",
         "variant"

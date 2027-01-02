@@ -11,7 +11,7 @@
     },
     {
       "case": "La descripción de una tarjeta, de un diálogo o el mensaje de un aviso.",
-      "useInstead": "El prop description de Card o de Dialog, o el children de Toast, que ya pintan su propio texto."
+      "useInstead": "El prop description o details de Card, description de Dialog, o el children de Toast, que ya pintan su propio texto."
     },
     {
       "case": "La ayuda o el error de un campo de formulario.",
@@ -134,7 +134,7 @@
       "No lo uses como título porque se vea bonito: los títulos son Heading.",
       "No pongas el texto principal en secondary para que «no pese tanto»: el gris suave es solo para lo secundario.",
       "No le pongas clases de texto (text-…, font-…) con className.",
-      "No lo metas dentro de un Button, una Card o un Dialog para su texto: ya tienen sus props (children, description)."
+      "No lo metas dentro de un Button, una Card o un Dialog para su texto: ya tienen sus props (children, description, details)."
     ],
     "combinations": [
       {
@@ -143,7 +143,7 @@
       },
       {
         "with": "Card",
-        "guidance": "Si una Card necesita más de una descripción, se pide otro prop en la Card; no se meten Text sueltos dentro para imitarla."
+        "guidance": "Si una Card necesita una segunda línea de datos, usa su prop details; no se meten Text dentro de la Card."
       }
     ]
   },

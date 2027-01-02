@@ -94,7 +94,8 @@ axe no lo ve todo: encuentra los fallos que se pueden medir. Los pasos 3 a 6 rev
 ### 6. Regla 4 · Encabezados en orden y texto alternativo
 
 - **Una pantalla tiene un solo `<h1>`,** y los encabezados bajan de uno en uno (`h1` → `h2` → `h3`). En un componente, su encabezado tiene el nivel que le toca donde se usa (en Card, `headingLevel`).
-- **El nivel lo decide la estructura, y el tamaño, el token de texto.** Un encabezado elegido por su tamaño es un fallo.
+- **El nivel lo decide la estructura, y el tamaño va aparte:** en Heading, `level` y `size`. Un encabezado elegido por su tamaño es un fallo.
+- **En una pantalla, los títulos son `Heading` y los párrafos, `Text`:** un `<h1>`…`<h6>` o un `<p>` suelto, o una clase de texto, es un fallo (lo marca también el check `raw-values`).
 - **Cada icono o imagen con significado tiene texto alternativo** (`alt`, `aria-label` o un texto con `sr-only`).
 - **Cada icono decorativo lleva `aria-hidden="true"` y cada imagen decorativa, `alt=""`.**
 - **Lo que cambia sin que la persona lo pida se anuncia** (`role="alert"`, `role="status"`, `role="log"` o `aria-live`).

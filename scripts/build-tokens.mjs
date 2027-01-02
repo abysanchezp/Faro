@@ -217,6 +217,21 @@ for (const { token, themeVar } of themed) {
   seen.set(themeVar, token.path.join('.'))
 }
 
+/**
+ * Estilo de base del texto de la app: lo que lleva el <body> y, por herencia, todo texto que no
+ * pinta un componente. La familia ya la pone --default-font-family del @theme.
+ */
+const baseStyle = [
+  { property: 'font-size', path: ['semantic', 'font-size', 'body'] },
+  { property: 'line-height', path: ['semantic', 'line-height', 'body'] },
+  { property: 'font-weight', path: ['semantic', 'font-weight', 'body'] },
+  { property: 'color', path: ['semantic', 'color', 'text', 'neutral', 'default'] },
+  { property: 'background-color', path: ['semantic', 'color', 'background', 'neutral', 'default'] },
+]
+for (const { path } of baseStyle) {
+  if (!byPath.has(path.join('.'))) errors.push(`Estilo de base del <body>: falta el token ${path.join('.')}.`)
+}
+
 if (errors.length) {
   console.error(`No se han generado los archivos. Hay ${errors.length} problemas en tokens/tokens.json:\n`)
   for (const error of errors) console.error(`  - ${error}`)
@@ -341,6 +356,13 @@ function themeCss() {
     '@utility stroke-width-* {',
     '  stroke-width: --value(--icon-stroke-width-*);',
     '}',
+    '',
+    '/* Estilo de base del texto: el cuerpo (body) en el color principal, sobre el fondo de la pantalla. Todo texto que no pinta un componente lo hereda. */',
+    '@layer base {',
+    '  body {',
+    ...baseStyle.map(({ property, path }) => `    ${property}: var(${cssVar(path)});`),
+    '  }',
+    '}',
   )
   return lines.join('\n') + '\n'
 }
@@ -378,7 +400,17 @@ function tokensMd() {
       `| \`${ring.className}\` | \`${[...ring.color, 'default'].join('.')}\` | \`${[...ring.color, 'inverted'].join('.')}\` | \`${ring.width.join('.')}\` |`,
     )
   }
-  lines.push('')
+  lines.push(
+    '',
+    '## Estilo de base',
+    '',
+    'El `<body>` lleva el estilo del cuerpo de texto, y todo texto que no pinta un componente lo hereda. En las pantallas, los títulos y los párrafos son `Heading` y `Text` (ver `docs/accesibilidad.md`, regla 4): este estilo solo es la red por si se escapa algún texto. La familia es `primitive.font-family.sans`, para toda la app.',
+    '',
+    '| Propiedad | Token |',
+    '|---|---|',
+    ...baseStyle.map(({ property, path }) => `| \`${property}\` | \`${path.join('.')}\` |`),
+    '',
+  )
   for (const layer of ['semantic', 'component']) {
     lines.push(`## ${layer === 'semantic' ? 'Semánticos' : 'Componentes'} (${count(layer)})`, '')
     lines.push('| Token | Clase de Tailwind | Variable CSS |', '|---|---|---|')

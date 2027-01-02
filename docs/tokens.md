@@ -22,6 +22,18 @@ El foco del teclado se marca con un **anillo doble**: uno de color, separado del
 | `focus-ring-textarea` | `component.textarea.border.focus.default` | `component.textarea.border.focus.inverted` | `component.textarea.border-width.focus` |
 | `focus-ring-switch` | `component.switch.border.focus.default` | `component.switch.border.focus.inverted` | `component.switch.border-width.focus` |
 
+## Estilo de base
+
+El `<body>` lleva el estilo del cuerpo de texto, y todo texto que no pinta un componente lo hereda. En las pantallas, los títulos y los párrafos son `Heading` y `Text` (ver `docs/accesibilidad.md`, regla 4): este estilo solo es la red por si se escapa algún texto. La familia es `primitive.font-family.sans`, para toda la app.
+
+| Propiedad | Token |
+|---|---|
+| `font-size` | `semantic.font-size.body` |
+| `line-height` | `semantic.line-height.body` |
+| `font-weight` | `semantic.font-weight.body` |
+| `color` | `semantic.color.text.neutral.default` |
+| `background-color` | `semantic.color.background.neutral.default` |
+
 ## Semánticos (120)
 
 | Token | Clase de Tailwind | Variable CSS |

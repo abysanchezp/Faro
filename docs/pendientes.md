@@ -50,7 +50,6 @@ Lista de lo que queda por resolver en Faro, para retomarlo más adelante. Cuando
 ## Documentación
 
 - **El ADR-004 cuenta como «Figma desactualizado» cualquier cambio del contrato o del código.** También un cambio que no llega a Figma, como el texto de `guidelines` o un nombre interno del código. Así, un componente `stable` baja a `beta` aunque Figma siga igual, y hay que volver a revisarlo en Figma para actualizar su `syncedAt`. Se podría ajustar el ADR para que solo cuenten los cambios que llegan a Figma (su sección de `docs/figma-map.md` y el aspecto del componente).
-- **El texto de la app no tiene un estilo de base.** Falta generar desde los tokens el estilo del `<body>` (familia, tamaño `body` y color `text.neutral.default`), para que un texto fuera de los componentes no salga con el del navegador.
 - **Los checklists de los evals dan por buenas las clases de texto con tokens** (decisión del 25/12/2026, en `evals/resultados.md`). Desde Heading y Text, la regla 4 de `docs/accesibilidad.md` y el check `raw-values` las rechazan en las pantallas. Falta decidir si los checklists cambian para las próximas pasadas.
 - **El principio 3 del [ADR-001](adr/001-alcance.md) busca una fila `| X | ✅ |` en `docs/componentes.md`.** Desde el ADR-004, esa tabla la genera `npm run checks` y la fila empieza por el estado (`| X | beta | ✅ …`). Hay que ajustar la frase cuando se revise el ADR-001.
 - **`docs/audit.md` está desactualizado:** describe los componentes antes de los tokens.

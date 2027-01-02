@@ -503,3 +503,14 @@
 @utility stroke-width-* {
   stroke-width: --value(--icon-stroke-width-*);
 }
+
+/* Estilo de base del texto: el cuerpo (body) en el color principal, sobre el fondo de la pantalla. Todo texto que no pinta un componente lo hereda. */
+@layer base {
+  body {
+    font-size: var(--semantic-font-size-body);
+    line-height: var(--semantic-line-height-body);
+    font-weight: var(--semantic-font-weight-body);
+    color: var(--semantic-color-text-neutral-default);
+    background-color: var(--semantic-color-background-neutral-default);
+  }
+}
